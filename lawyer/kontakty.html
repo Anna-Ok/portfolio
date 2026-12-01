@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакти — Пономаренко Вікторія, Адвокатська канцелярія</title>
+  <meta name="description" content="Зв'яжіться з адвокатською канцелярією Пономаренко Вікторія: м. Павлоград, вул. Промислова, 6. Телефон, email, Telegram, WhatsApp. Безкоштовна консультація." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="logo-spin.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:site_name" content="Пономаренко Вікторія — Адвокатська канцелярія" />
+  <meta property="og:title" content="Контакти — Пономаренко Вікторія, Адвокатська канцелярія" />
+  <meta property="og:description" content="М. Павлоград, вул. Промислова, 6. Телефон, email, Telegram, WhatsApp. Безкоштовна консультація." />
+  <!-- TODO: замінити YOUR-DOMAIN.com на реальний домен сайту -->
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/kontakty.html" />
+  <!-- TODO: додати зображення-прев'ю 1200×630 px -->
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Analytics -->
+  <!-- TODO: вставити сюди код GA4 (gtag.js) -->
+  <!-- TODO: вставити сюди код Meta Pixel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV@100..900,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="mobile-nav.css" />
+  <link rel="stylesheet" href="cta.css" />
+  <link rel="stylesheet" href="lead-form.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+    body {
+      --side: max(clamp(24px, 3vw, 58px), calc((100vw - 1628px) / 2)); font-family: 'Geologica', sans-serif; background: #ededed; color: #1a1a1a; overflow-x: clip; }
+    @media (max-width: 768px) {
+      /* Targets body, not :root — the base --side above is declared on
+         body, and :root (html) never matches body, so a :root override
+         here would silently never apply. This is the actual override. */
+      body { --side: 16px; }
+    }
+
+    /* HERO */
+    .contact-hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 var(--side) 80px;
+    }
+    .contact-manifesto {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(42px, 5.5vw, 80px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: #1a1a1a;
+      max-width: 1400px;
+    }
+    .cm-mobile { display: none; }
+    .rl-outer { display: block; overflow: hidden; padding-bottom: 0.06em; /* prevent descender clipping */ }
+    .rl-inner { display: block; transform: translateY(110%); transition: transform 1.1s cubic-bezier(0.16,1,0.3,1) var(--d,0s); }
+    .contact-hero.in .rl-inner,
+    .contact-row.in .rl-inner { transform: translateY(0); }
+    .contact-cat .rl-inner { transition-duration: 0.9s; }
+
+    /* CONTACT ROWS */
+    .contact-section {
+      padding: 0 var(--side);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .contact-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: start;
+      gap: 0;
+      padding: 64px var(--side);
+      margin-left: calc(-1 * var(--side));
+      margin-right: calc(-1 * var(--side));
+      border-top: 1px solid rgba(26,26,26,.08);
+    }
+    .contact-cat {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.55);
+      padding-top: 14px;
+    }
+    .contact-vals { display: flex; flex-direction: column; gap: 0; text-align: center; }
+    .contact-big {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(36px, 4.5vw, 72px);
+      font-weight: 400;
+      color: #1a1a1a;
+      text-decoration: none;
+      display: block;
+      line-height: 1.15;
+      transition: opacity 0.2s;
+    }
+    a.contact-big:hover { opacity: 0.45; }
+    .contact-plain { transition: opacity 0.2s; }
+    .contact-plain:hover { opacity: 0.45; }
+
+    /* PARALLAX STRIP */
+    .parallax-strip {
+      position: relative;
+      height: 75vh;
+      overflow: hidden;
+    }
+    .parallax-img {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 100%;
+      height: 140%;
+      object-fit: cover;
+      will-change: transform;
+      display: block;
+    }
+
+    /* FOOTER */
+    .site-footer { background: #111; color: #fff; overflow: hidden; position: relative; z-index: 10; }
+    .footer-top { display: grid; grid-template-columns: 340px 1fr 1fr 1fr 1fr; gap: 0 56px; padding: 52px var(--side) 56px; }
+    .footer-brand { display: flex; align-items: flex-start; }
+    .footer-logo-icon { filter: invert(1); margin-top: 2px; }
+    .footer-brand .logo-name { color: #fff; }
+    .footer-brand .logo-sub { color: rgba(255,255,255,0.3); }
+    .footer-col { display: flex; flex-direction: column; }
+    .footer-col-label { font-size: 12px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+    .footer-col a, .footer-col span { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.6); text-decoration: none; line-height: 2; transition: color 0.2s; }
+    .footer-col a:hover, .footer-col a:focus, .footer-col a:active,
+    .footer-col a:hover span, .footer-col a:focus span, .footer-col a:active span { color: #fff; }
+    .footer-big-word { display: flex; justify-content: space-between; align-items: flex-end; overflow: hidden; padding: 0 8px; line-height: 0.82; margin-top: 80px; }
+    .fbw-letter { font-family: 'Geologica', sans-serif; font-weight: 800; color: #fff; display: block; transform: translateY(115%); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.07s); user-select: none; }
+    .site-footer.in .fbw-letter { transform: translateY(0); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .contact-manifesto { font-size: clamp(36px, 4.5vw, 60px); }
+      .contact-big { font-size: clamp(28px, 3.8vw, 56px); }
+      .contact-row { padding: 48px var(--side); }
+      .contact-vals { text-align: left; }
+    }
+
+    @media (max-width: 768px) {
+      .contact-hero { padding: 0 var(--side) 60px; min-height: 100vh; min-height: 100dvh; }
+      /* Match the line spacing used by the reveal text in the 2nd section
+         of the homepage (index.html .rl-inner: line-height 1.02, lines
+         separated by a 3px gap) instead of the tighter 1.04 heading
+         line-height inherited from the base (desktop) rule. */
+      .contact-manifesto { font-size: clamp(32px, 9vw, 60px); line-height: 1.02; }
+      .contact-manifesto .rl-outer { margin-bottom: 3px; }
+      .contact-manifesto .rl-outer:last-child { margin-bottom: 0; }
+      .cm-desktop { display: none; }
+      .cm-mobile { display: block; }
+      .contact-section { padding: 0 var(--side); }
+      .contact-row { grid-template-columns: 1fr; gap: 12px; padding: 36px 0; margin-left: 0; margin-right: 0; }
+      .contact-big { font-size: clamp(22px, 6vw, 44px); }
+      .contact-vals { text-align: left; }
+      .parallax-strip { height: 40vh; }
+
+      /* Footer — single column so narrow address/hours text (e.g. "офіс 4,
+         1 поверх") gets its own full-width line instead of being squeezed
+         against the fixed 340px desktop grid. */
+      .footer-top { grid-template-columns: 1fr; gap: 28px; padding: 36px var(--side) 40px; }
+      .footer-big-word { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <script src="transitions.js"></script>
+
+  <nav class="nav">
+    <a href="index.html" class="logo">
+      <img class="logo-icon" src="logo-spin.svg" alt="" />
+      <div class="logo-text">
+        <div class="logo-name">Пономаренко Вікторія</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Головна</a></li>
+      <li><a href="praktyka.html">Практика</a></li>
+      <li><a href="spravy.html">Справи</a></li>
+      <li><a href="pro-nas.html">Про нас</a></li>
+      <li><a href="kontakty.html" class="active">Контакти</a></li>
+      <li><a href="kontakty.html" class="nav-cta">Консультація</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO MANIFESTO -->
+  <section class="contact-hero" id="contactHero">
+    <h1 class="contact-manifesto cm-desktop">
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.05s">Пономаренко Вікторія —</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.13s">адвокатська канцелярія,</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.21s">що захищає права</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.29s">людей і бізнесу</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.37s">з принциповістю</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.45s">та досвідом у кожній справі.</span></span>
+    </h1>
+    <!-- Mobile: same sentence, hand-split into shorter phrases so each
+         stays on one row at the same (unshrunk) font-size. -->
+    <p class="contact-manifesto cm-mobile">
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.05s">Пономаренко</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.13s">Вікторія —</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.21s">адвокатська</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.29s">канцелярія, що</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.37s">захищає права</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.45s">людей і бізнесу</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.53s">з принциповістю</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.61s">та досвідом у</span></span>
+      <span class="rl-outer"><span class="rl-inner" style="--d:0.69s">кожній справі.</span></span>
+    </p>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="contact-section">
+    <div class="contact-row reveal">
+      <div class="contact-cat"><span class="rl-outer"><span class="rl-inner" style="--d:0s">Телефон</span></span></div>
+      <div class="contact-vals">
+        <a href="tel:+380667046484" class="contact-big"><span class="rl-outer"><span class="rl-inner" style="--d:0.08s">+38 (066) 704-64-84</span></span></a>
+      </div>
+    </div>
+    <div class="contact-row reveal">
+      <div class="contact-cat"><span class="rl-outer"><span class="rl-inner" style="--d:0s">Email</span></span></div>
+      <div class="contact-vals">
+        <a href="mailto:ponomarenkov875@gmail.com" class="contact-big"><span class="rl-outer"><span class="rl-inner" style="--d:0.08s">ponomarenkov875@gmail.com</span></span></a>
+      </div>
+    </div>
+    <div class="contact-row reveal">
+      <div class="contact-cat"><span class="rl-outer"><span class="rl-inner" style="--d:0s">Месенджери</span></span></div>
+      <div class="contact-vals">
+        <a href="#" class="contact-big"><span class="rl-outer"><span class="rl-inner" style="--d:0.08s">Telegram</span></span></a>
+        <a href="#" class="contact-big"><span class="rl-outer"><span class="rl-inner" style="--d:0.16s">WhatsApp</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX IMAGE -->
+  <div class="parallax-strip" id="parallaxStrip">
+    <img class="parallax-img" id="parallaxImg"
+      src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789934457/6f17640a-e3e7-48d5-88ad-6a861a931125_dlkito.png"
+      alt="" loading="lazy" />
+  </div>
+
+  <!-- ADDRESS & HOURS BELOW IMAGE -->
+  <section class="contact-section" id="belowStrip">
+    <div class="contact-row reveal">
+      <div class="contact-cat"><span class="rl-outer"><span class="rl-inner" style="--d:0s">Адреса</span></span></div>
+      <div class="contact-vals">
+        <a href="https://maps.google.com/?q=Павлоград+вул.+Промислова+6" target="_blank" rel="noopener noreferrer" class="contact-big"><span class="rl-outer"><span class="rl-inner" style="--d:0.08s">м. Павлоград, вул. Промислова, 6, 1А, офіс 4, 1 поверх</span></span></a>
+      </div>
+    </div>
+    <div class="contact-row reveal">
+      <div class="contact-cat"><span class="rl-outer"><span class="rl-inner" style="--d:0s">Години</span></span></div>
+      <div class="contact-vals">
+        <span class="contact-big contact-plain"><span class="rl-outer"><span class="rl-inner" style="--d:0.08s">Пн — Пт, 9:00 — 18:00</span></span></span>
+        <span class="contact-big contact-plain"><span class="rl-outer"><span class="rl-inner" style="--d:0.16s">Сб — Нд за домовленістю</span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCROLL CTA -->
+  <div class="cta-scene" id="ctaScene">
+    <div class="cta-sticky" id="ctaSticky">
+      <div class="cta-bg-text">КОНСУЛЬТАЦІЯ</div>
+      <div class="cta-photo-img">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789930867/fa486f37-a5b8-4f7a-9ad0-3c1c91a139ca_m5blsp.png" alt="Адвокат Пономаренко Вікторія" loading="lazy" />
+      </div>
+      <div class="cta-content" id="ctaContent">
+        <h2>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0s">Зв'яжіться</span></span>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0.1s">з нами</span></span>
+        </h2>
+        <a href="#contactForm" class="cta-outline-btn" id="ctaBtn">Отримати консультацію</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="footer.js"></script>
+  <script src="cta.js"></script>
+  <script>
+    // Manifesto clip reveal (re-plays on scroll back up too)
+    (function() {
+      var hero = document.getElementById('contactHero');
+      if (!hero) return;
+      var heroIO = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            hero.classList.add('in');
+          } else {
+            var r = hero.getBoundingClientRect();
+            var fullyOut = r.bottom <= 0 || r.top >= window.innerHeight;
+            if (fullyOut) hero.classList.remove('in');
+          }
+        });
+      }, { threshold: [0, 0.1] });
+      heroIO.observe(hero);
+    })();
+
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+        } else {
+          var r = e.target.getBoundingClientRect();
+          var fullyOut = r.bottom <= 0 || r.top >= window.innerHeight;
+          if (fullyOut) e.target.classList.remove('in');
+        }
+      });
+    }, { threshold: [0, 0.08] });
+    els.forEach(function(el) { io.observe(el); });
+
+    // Parallax
+    (function() {
+      var strip = document.getElementById('parallaxStrip');
+      var img   = document.getElementById('parallaxImg');
+      if (!strip || !img) return;
+      var ticking = false;
+      function update() {
+        var rect = strip.getBoundingClientRect();
+        var progress = -rect.top;
+        img.style.transform = 'translateY(' + (progress * 0.28) + 'px)';
+        ticking = false;
+      }
+      window.addEventListener('scroll', function() {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+      update();
+    })();
+
+    (function() {
+      var footer = document.getElementById('siteFooter');
+      var wordEl = document.getElementById('footerBigWord');
+      if (!footer || !wordEl) return;
+      function fitWord() {
+        var w = footer.offsetWidth;
+        wordEl.style.fontSize = '300px';
+        var tw = wordEl.scrollWidth || w;
+        wordEl.style.fontSize = Math.floor(300 * w / tw * 0.99) + 'px';
+      }
+      fitWord();
+      window.addEventListener('resize', fitWord);
+      new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { if (e.isIntersecting) footer.classList.add('in'); });
+      }, { threshold: 0.1 }).observe(footer);
+    })();
+  </script>
+  <script src="smooth-scroll.js"></script>
+  <script src="header.js"></script>
+  <script src="char-hover.js"></script>
+  <script src="lead-form.js"></script>
+  <script src="nav.js"></script>
+  <script src="spin-cursor.js"></script>
+  <script src="cursor.js"></script>
+  <script src="footer-word.js"></script>
+</body>
+</html>

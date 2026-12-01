@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Про нас — Пономаренко Вікторія, Адвокатська канцелярія</title>
+  <meta name="description" content="Понад 20 років захищаємо права людей і бізнесу. Знайомтеся з командою адвокатської канцелярії Пономаренко Вікторія у Павлограді." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="logo-spin.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:site_name" content="Пономаренко Вікторія — Адвокатська канцелярія" />
+  <meta property="og:title" content="Про нас — Пономаренко Вікторія, Адвокатська канцелярія" />
+  <meta property="og:description" content="Понад 20 років захищаємо права людей і бізнесу. Знайомтеся з командою адвокатської канцелярії." />
+  <!-- TODO: замінити YOUR-DOMAIN.com на реальний домен сайту -->
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/pro-nas.html" />
+  <!-- TODO: додати зображення-прев'ю 1200×630 px -->
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Analytics -->
+  <!-- TODO: вставити сюди код GA4 (gtag.js) -->
+  <!-- TODO: вставити сюди код Meta Pixel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV@100..900,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="mobile-nav.css" />
+  <link rel="stylesheet" href="cta.css" />
+  <link rel="stylesheet" href="lead-form.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+    body {
+      --side: max(clamp(24px, 3vw, 58px), calc((100vw - 1628px) / 2)); font-family: 'Geologica', sans-serif; background: #ededed; color: #1a1a1a; overflow-x: clip; }
+    @media (max-width: 768px) {
+      /* Targets body, not :root — the base --side above is declared on
+         body, and :root (html) never matches body, so a :root override
+         here would silently never apply. This is the actual override. */
+      body { --side: 16px; }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 100px;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 100px;
+      left: 0; right: 0;
+      height: 1px;
+      background: rgba(26,26,26,.08);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-left {
+      /* var(--side) grows to keep a single full-bleed block centered
+         within the site's ~1628px design width on very wide screens — but
+         this column is already only half the viewport (grid-template-
+         columns: 1fr 1fr), so using that same growing value on BOTH sides
+         pushed the text far from the divider/photo on very wide screens
+         (e.g. 4000px), leaving a huge dead gap. The true page edge (left)
+         still uses var(--side) so it lines up with every other section;
+         the inner edge (right, next to the photo) uses a capped value so
+         it stays a comfortable, fixed-feeling gutter instead of also
+         scaling with the whole viewport. */
+      padding: 80px min(var(--side), 58px) 80px var(--side);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      border-right: 1px solid rgba(26,26,26,.08);
+    }
+    .eyebrow { font-size: 12px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(26,26,26,0.55); margin-bottom: 16px; }
+    .hero-title { font-size: clamp(52px, 6.5vw, 100px); font-weight: 600; line-height: 0.95; letter-spacing: -0.02em; margin-bottom: 48px; }
+    .hero-manifesto {
+      font-size: 16px; font-weight: 300; line-height: 1.6;
+      color: rgba(26,26,26,0.6);
+      max-width: 440px;
+      border-top: 1px solid rgba(26,26,26,.08);
+      padding-top: 40px;
+    }
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      /* height:100% has no definite parent height to resolve against here
+         (.hero-right stretches to the grid row, and the row itself is
+         sized BY this same image), so the browser was falling back to the
+         image's own natural aspect ratio — the new photo is taller
+         relative to its width than the old one, so that pushed the whole
+         .hero row past 100vh, making the page scroll past one screen.
+         Cap the rendered height directly so it always fits under the
+         100px top padding within a single viewport, regardless of the
+         source photo's natural proportions. */
+      max-height: calc(100vh - 100px);
+      object-fit: cover;
+      display: block;
+    }
+    /* Large screens only — every smaller screen keeps today's edge-to-
+       edge photo untouched. 1744px is where var(--side) itself stops
+       scaling with the viewport and starts locking content to the
+       site's ~1628px design width instead, so this reuses that same
+       threshold: past it, the photo stops growing with the screen,
+       gets pulled in from the true right edge by var(--side) (matching
+       every other section), and settles at one fixed, comfortable size
+       instead of ballooning into an oversized full-bleed image. */
+    @media (min-width: 1744px) {
+      /* Once the photo is capped to a fixed 900px height (below), the hero
+         no longer needs to keep growing with the viewport on very tall
+         screens (4K / tall monitors) — the base min-height:100vh was still
+         forcing the hero box itself to full viewport height there, which
+         left a large empty gap above the now bottom-anchored text and
+         photo. Cap it at exactly enough for the fixed photo plus the same
+         80px top/bottom breathing room .hero-left already uses. */
+      .hero { min-height: min(100vh, 1060px); }
+      .hero-right {
+        padding-right: var(--side); box-sizing: border-box;
+        display: flex; align-items: flex-end; justify-content: flex-end;
+      }
+      .hero-img { max-width: 814px; max-height: 900px; }
+    }
+
+    /* STATS */
+    .stats-row {
+      /* Full-bleed outer bar — the top/bottom divider lines should still
+         reach the true viewport edges, matching how .history-section's
+         dark background stays edge-to-edge while its content is capped
+         inside .history-inner. */
+      border-top: 1px solid rgba(26,26,26,.08);
+      border-bottom: 1px solid rgba(26,26,26,.08);
+    }
+    .stats-inner {
+      /* var(--side) alone never actually caps this row's total content
+         width — it only pads the first/last cell's OUTER edge, while the
+         grid itself still stretches to 100% of the viewport. With a
+         plain repeat(4,1fr) that huge first/last padding also inflates
+         those two tracks' min-content size unevenly on very wide
+         screens, pulling column widths apart and stretching the numbers
+         far apart with large empty margins. Capping the grid itself at a
+         fixed max-width (same 1700px used by .history-inner) keeps all
+         4 columns genuinely equal and the whole row centered instead. */
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1700px;
+      margin: 0 auto;
+    }
+    .stat-cell {
+      /* var(--side) belongs only on the row's TRUE outer edges (first/
+         last cell) — giving it to every cell's left+right padding meant
+         all 4 cells together carried 8× var(--side), which grows past
+         900px+ on very wide screens. Past ~2171px viewport width that
+         total exceeded the viewport itself, silently pushing the 3rd/4th
+         columns off-screen (clipped by body's overflow-x:clip) instead
+         of just showing a scrollbar. A small fixed gutter is all the
+         interior column boundaries need. */
+      padding: 64px 40px;
+      border-right: 1px solid rgba(26,26,26,.08);
+      /* Grid tracks are already equal-width (1fr each), but the numbers
+         have very different glyph widths (20+ vs 1000+). Left-aligned
+         text sits flush against the same left edge in every column, so
+         the gaps between numbers end up uneven and the row reads as
+         unbalanced even though the columns themselves are even. Centering
+         the content within each equal-width slot fixes that. */
+      text-align: center;
+    }
+    .stat-cell:first-child { padding-left: min(var(--side), 58px); }
+    .stat-cell:last-child { padding-right: min(var(--side), 58px); border-right: none; }
+    .stat-num { font-size: clamp(48px, 5vw, 80px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: #1a1a1a; }
+    .stat-sym { color: #E5623E; }
+    .stat-sym { color: #1a1a1a; }
+
+    /* Clip-slide text animation */
+    .txt-clip { display: block; overflow: hidden; padding-bottom: 0.06em; }
+    .txt-clip-inner {
+      display: block;
+      transform: translateY(108%);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .txt-clip-inner.visible { transform: translateY(0); }
+    .stat-label { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(26,26,26,0.55); margin-top: 12px; }
+
+    /* APPROACH (scroll-animated) */
+    .ap-scene { height: 400vh; position: relative; background: #ededed; }
+    .ap-sticky {
+      position: sticky; top: 0; height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+    .ap-left {
+      display: flex; flex-direction: column;
+      /* var(--side) belongs on the TRUE left edge of the page only. The
+         right side of .ap-left is just the interior boundary between
+         the two columns, not a page edge — giving it the full var(--side)
+         too (which grows past ~900px on very wide screens) was a hard,
+         un-shrinkable padding floor that forced this track wider than
+         its fair 1fr share, squeezing .ap-right into a thin sliver. A
+         small fixed gap here is all the interior boundary needs.
+         Top padding was 48px — .ap-sticky pins to top:0, so this panel
+         sits flush under the fixed nav the whole time it's pinned, and
+         48px is less than the nav's own height (~46-86px depending on
+         vw), so "Наш підхід" collided with the logo. 130px cleared it
+         but left way too much air below the logo — dial back to just
+         enough breathing room past the nav's max height. */
+      padding: 96px 40px 48px var(--side);
+      min-width: 0;
+    }
+    .ap-eyebrow {
+      font-size: 12px; font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(26,26,26,0.55);
+      flex-shrink: 0; margin-bottom: 32px;
+    }
+    .ap-cards-group {
+      flex: 1; display: flex; flex-direction: column;
+    }
+    .ap-card {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      border-top: 1px solid rgba(26,26,26,0.08);
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .ap-card:first-child { border-top: none; }
+    .ap-card.ap-in { opacity: 1; transform: none; }
+    .ap-num { font-size: 12px; letter-spacing: 0.15em; color: rgba(26,26,26,0.55); margin-bottom: 14px; }
+    .ap-title { font-size: 36px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; line-height: 1.1; }
+    .ap-desc { font-size: 14px; line-height: 1.75; color: rgba(26,26,26,0.5); max-width: 380px; }
+    /* Inset the photo from the true right edge of the viewport by the same
+       var(--side) gutter used on the true left edge (.ap-left's own
+       padding) — previously the photo stretched flush to the browser
+       edge, which looked especially heavy/edge-to-edge on wide screens.
+       width:100% on .ap-photo below then naturally matches this narrower
+       content box instead of the full column. */
+    .ap-right {
+      position: relative; overflow: hidden;
+      padding-right: var(--side); box-sizing: border-box;
+      min-width: 0;
+      /* Approx width of this half-column's own content box — used below
+         to size the photo purely off its own width, not the window's
+         height, so it keeps the same proportions on every screen. */
+      --ap-col-w: calc(50vw - var(--side));
+    }
+    .ap-photos-strip { display: flex; flex-direction: column; will-change: transform; }
+    /* Height is derived only from this column's own width (no vh here) —
+       so the photo keeps one fixed, adequate proportion regardless of the
+       window's height, instead of stretching taller on tall windows. */
+    .ap-photo { width: 100%; height: calc(var(--ap-col-w) * 1.3); flex-shrink: 0; overflow: hidden; }
+    /* Height was 200% (i.e. the image scaled up to 2x the container,
+       cropped down via object-fit:cover) purely to give the JS parallax
+       room to travel — but that same 2x scale reads as a hard "zoomed in"
+       crop on every photo. Dial it back to 140% (40% overflow instead of
+       100%) for a much more natural crop; approach.js's IMG_OVERFLOW
+       constant below is kept in sync with this value so the parallax
+       travel shrinks proportionally instead of overshooting the image's
+       now-smaller headroom. */
+    .ap-photo img { width: 100%; height: 140%; object-fit: cover; display: block; will-change: transform; }
+
+    /* APPROACH — MOBILE STACKED LAYOUT (photo grid + stat-style cards) */
+    .apm { display: none; }
+    .apm-eyebrow {
+      font-size: 12px; font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(26,26,26,0.55);
+      margin-bottom: 20px;
+    }
+    .apm-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .apm-photo { aspect-ratio: 1/1; overflow: hidden; }
+    .apm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .apm-cards { display: flex; flex-direction: column; margin-top: 40px; }
+    .apm-card {
+      padding: 28px 0;
+      border-top: 1px solid rgba(26,26,26,0.08);
+    }
+    .apm-card:first-child { border-top: none; padding-top: 0; }
+    .apm-card:last-child { padding-bottom: 0; }
+    /* Staggered reveal — cards fade in one after another, like the
+       desktop pinned scene's sequential card reveal, instead of all
+       popping in together. */
+    .apm-card:nth-child(1) { transition-delay: 0s; }
+    .apm-card:nth-child(2) { transition-delay: 0.15s; }
+    .apm-card:nth-child(3) { transition-delay: 0.3s; }
+    .apm-num { font-size: 12px; letter-spacing: 0.15em; color: rgba(26,26,26,0.55); margin-bottom: 14px; }
+    .apm-title { font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; line-height: 1.1; }
+    .apm-desc {
+      font-size: 14px; line-height: 1.75; letter-spacing: 0;
+      text-transform: none; font-weight: 400; color: rgba(26,26,26,0.5);
+      max-width: none;
+    }
+
+    /* TEAM */
+    .team-section { padding: 120px var(--side); }
+    .section-title { font-size: clamp(36px, 4vw, 60px); font-weight: 700; line-height: 1.0; margin-bottom: 80px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .team-card { background: #fff; overflow: hidden; }
+    .team-photo {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
+      filter: grayscale(20%);
+      transition: filter 0.4s, transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .team-card:hover .team-photo { filter: grayscale(0%); transform: scale(1.03); }
+    .team-info { padding: 28px 28px 32px; }
+    .team-name { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+    .team-role { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(26,26,26,0.55); margin-bottom: 16px; }
+    .team-bio { font-size: 14px; line-height: 1.7; color: rgba(26,26,26,0.55); }
+
+    /* HISTORY */
+    .history-section { background: #111; position: relative; padding: 100px 0; }
+    /* .hcard positions itself with left/top as percentages of this box, so
+       on very wide screens (4K+ monitors) it was stretching to the full
+       viewport width and spreading the fixed-width cards apart into huge,
+       disconnected gaps. Capping the box itself at 1700px (matching the
+       site's ~1628-1700px design width elsewhere) keeps the scatter layout
+       at the same, intentional density regardless of viewport — the dark
+       background (on .history-section, not this box) still spans edge to
+       edge. */
+    .history-inner { position: relative; height: 100vh; overflow: hidden; max-width: 1700px; margin: 0 auto; }
+    .history-eyebrow {
+      /* Relative to the now width-capped .history-inner above, not the
+         raw viewport — cap it the same way so it doesn't drift far from
+         this box's own left edge on very wide screens. */
+      position: absolute; top: 52px; left: min(var(--side), 58px); z-index: 2;
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .hcard {
+      position: absolute;
+      left: var(--x); top: var(--y);
+      max-width: var(--w, 320px);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1) var(--delay, 0s),
+                  transform 0.9s cubic-bezier(0.16,1,0.3,1) var(--delay, 0s);
+    }
+    .history-section.in .hcard { opacity: 1; transform: none; }
+    .hcard-year {
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55); margin-bottom: 10px;
+    }
+    .hcard-title {
+      font-size: var(--fs, 40px); font-weight: 400; color: rgba(255,255,255,0.3);
+      line-height: 1.0; letter-spacing: -0.025em; margin-bottom: 14px;
+      transition: color 0.35s ease;
+    }
+    .hcard-desc { font-size: 16px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.2); max-width: 240px; transition: color 0.35s ease; }
+    .hcard-year { transition: color 0.35s ease; }
+    .hcard:hover .hcard-title { color: #fff; }
+    .hcard:hover .hcard-desc { color: rgba(255,255,255,0.65); }
+    .hcard:hover .hcard-year { color: rgba(255,255,255,0.6); }
+    .htimeline-dot { display: none; }
+
+    /* FOOTER */
+    .site-footer { background: #111; color: #fff; overflow: hidden; position: relative; z-index: 10; }
+    .footer-top { display: grid; grid-template-columns: 340px 1fr 1fr 1fr 1fr; gap: 0 56px; padding: 52px var(--side) 56px; }
+    .footer-brand { display: flex; align-items: flex-start; }
+    .footer-logo-icon { filter: invert(1); margin-top: 2px; }
+    .footer-brand .logo-name { color: #fff; }
+    .footer-brand .logo-sub { color: rgba(255,255,255,0.3); }
+    .footer-col { display: flex; flex-direction: column; }
+    .footer-col-label { font-size: 12px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+    .footer-col a, .footer-col span { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.6); text-decoration: none; line-height: 2; transition: color 0.2s; }
+    .footer-col a:hover, .footer-col a:focus, .footer-col a:active,
+    .footer-col a:hover span, .footer-col a:focus span, .footer-col a:active span { color: #fff; }
+    .footer-big-word { display: flex; justify-content: space-between; align-items: flex-end; overflow: hidden; padding: 0 8px; line-height: 0.82; margin-top: 80px; }
+    .fbw-letter { font-family: 'Geologica', sans-serif; font-weight: 800; color: #fff; display: block; transform: translateY(115%); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.07s); user-select: none; }
+    .site-footer.in .fbw-letter { transform: translateY(0); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      /* Hero */
+      .hero { padding-top: 80px; }
+      .hero-left { padding: 60px var(--side) 60px; }
+      .hero-title { font-size: clamp(44px, 5.5vw, 84px); }
+      .hero-manifesto { font-size: 16px; }
+      /* Stats */
+      .stat-cell { padding: 40px var(--side); }
+      .stat-num { font-size: clamp(40px, 5vw, 72px); }
+      /* Approach */
+      .ap-scene { height: auto; }
+      .ap-sticky { position: static; height: auto; display: block; }
+      .ap-right { height: 50vw; position: relative; }
+      .ap-left { padding: 40px var(--side); }
+      .ap-title { font-size: 28px; }
+      .ap-card { opacity: 1 !important; transform: none !important; }
+      /* Team */
+      .team-section { padding: 80px var(--side); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+      /* History — stack cards vertically at tablet, as a readable timeline */
+      .history-section { height: auto; }
+      .history-inner { height: auto; padding: 64px var(--side) 48px; display: flex; flex-direction: column; }
+      .history-eyebrow { position: static; margin-bottom: 40px; }
+      .htimeline { position: relative; padding-left: 28px; }
+      .htimeline::before {
+        content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px;
+        width: 1px; background: #4a4a4a;
+      }
+      .htimeline-dot {
+        display: block; position: absolute; left: 1px; top: 6px;
+        width: 8px; height: 8px; border-radius: 50%;
+        background: #fff; z-index: 2;
+        transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      .hcard { position: relative !important; left: 0 !important; top: 0 !important;
+               max-width: 100% !important; opacity: 1 !important;
+               transform: none !important; margin-bottom: 64px;
+               transition: none !important; }
+      .hcard::before {
+        content: ''; position: absolute; left: -26px; top: 8px;
+        width: 6px; height: 6px; border-radius: 50%;
+        background: #666; z-index: 1;
+      }
+      .hcard:last-child { margin-bottom: 0; }
+      .hcard-year {
+        color: rgba(255,255,255,0.55) !important;
+        transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hcard-title {
+        font-size: 28px !important; color: rgba(255,255,255,0.35) !important;
+        transition: font-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hcard-desc {
+        font-size: 16px; color: rgba(255,255,255,0.25) !important; max-width: 265px !important;
+        transition: font-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hcard.active .hcard-year { color: rgba(255,255,255,0.6) !important; }
+      .hcard.active .hcard-title { font-size: 54px !important; color: #fff !important; }
+      .hcard.active .hcard-desc { font-size: 20px !important; max-width: 420px !important; color: rgba(255,255,255,0.65) !important; }
+      .history-section.in .hcard { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 768px) {
+      /* Hero */
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; }
+      .hero-left { padding: 80px var(--side) 48px; border-right: none; border-bottom: 1px solid rgba(26,26,26,.08); }
+      .hero-title { font-size: clamp(52px, 13vw, 80px); margin-bottom: 16px; }
+      .hero-manifesto { font-size: 16px; }
+      .hero-right { height: 55vw; }
+
+      /* Stats */
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat-cell { padding: 36px var(--side); border-right: none; }
+      .stat-cell:nth-child(odd) { border-right: 1px solid rgba(26,26,26,.08); }
+      .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-top: 1px solid rgba(26,26,26,.08); }
+      .stat-num { font-size: clamp(36px, 9vw, 64px); }
+
+      /* Approach — replaced by stacked mobile layout below */
+      .ap-scene { display: none; }
+      /* Top padding was 56px — less than the fixed nav's own height on
+         mobile (~66-70px incl. logo + vertical padding), so as this
+         section scrolls up to meet the nav, the "Наш підхід" eyebrow
+         passes visually behind/under the logo for a moment. Push it
+         below the nav's height with room to spare. */
+      .apm { display: block; padding: 140px var(--side) 64px; }
+
+      /* Team */
+      .team-section { padding: 64px var(--side); }
+      .team-grid { grid-template-columns: 1fr; }
+
+      /* History — readable stacked timeline */
+      .history-section { height: auto; padding: 0; }
+      .history-inner { height: auto; padding: 64px var(--side) 48px; display: flex; flex-direction: column; }
+      .history-eyebrow { position: static; margin-bottom: 16px; }
+      .htimeline { position: relative; padding-left: 28px; }
+      .htimeline::before {
+        content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px;
+        width: 1px; background: #4a4a4a;
+      }
+      .htimeline-dot {
+        display: block; position: absolute; left: 1px; top: 4px;
+        width: 8px; height: 8px; border-radius: 50%;
+        background: #fff; z-index: 2;
+        transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      .hcard { position: relative !important; left: 0 !important; top: 0 !important;
+               max-width: 100% !important; opacity: 1 !important;
+               transform: none !important; margin-bottom: 60px;
+               transition: none !important; }
+      .hcard::before {
+        content: ''; position: absolute; left: -26px; top: 6px;
+        width: 6px; height: 6px; border-radius: 50%;
+        background: #666; z-index: 1;
+      }
+      .hcard:last-child { margin-bottom: 0; }
+      .hcard-year {
+        color: rgba(255,255,255,0.55) !important;
+        transition: color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hcard-title {
+        font-size: 26px !important; color: rgba(255,255,255,0.35) !important;
+        transition: font-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hcard-desc {
+        font-size: 16px; color: rgba(255,255,255,0.25) !important; max-width: 300px !important;
+        transition: font-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hcard.active .hcard-year { color: rgba(255,255,255,0.6) !important; }
+      .hcard.active .hcard-title { font-size: 42px !important; color: #fff !important; }
+      .hcard.active .hcard-desc { font-size: 20px !important; max-width: 310px !important; color: rgba(255,255,255,0.65) !important; }
+      .history-section.in .hcard { opacity: 1; transform: none; }
+    }
+
+    /* Footer — single column so narrow address/hours text (e.g. "офіс 4,
+       1 поверх") gets its own full-width line instead of being squeezed
+       against the fixed 340px desktop grid. */
+    @media (max-width: 768px) {
+      .footer-top { grid-template-columns: 1fr; gap: 28px; padding: 36px var(--side) 40px; }
+      .footer-big-word { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <script src="transitions.js"></script>
+
+  <nav class="nav">
+    <a href="index.html" class="logo">
+      <img class="logo-icon" src="logo-spin.svg" alt="" />
+      <div class="logo-text">
+        <div class="logo-name">Пономаренко Вікторія</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Головна</a></li>
+      <li><a href="praktyka.html">Практика</a></li>
+      <li><a href="spravy.html">Справи</a></li>
+      <li><a href="pro-nas.html" class="active">Про нас</a></li>
+      <li><a href="kontakty.html">Контакти</a></li>
+      <li><a href="kontakty.html" class="nav-cta">Консультація</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="eyebrow reveal">Адвокатська канцелярія</div>
+      <h1 class="hero-title"><span class="txt-clip"><span class="txt-clip-inner">Про нас</span></span></h1>
+      <p class="hero-manifesto reveal">Ми не просто юристи. Ми ті, хто стоїть поряд, коли ситуація здається безвихідною. Більше 20 років ми захищаємо права людей і бізнесу — і кожна справа для нас особиста.</p>
+    </div>
+    <div class="hero-right">
+      <img class="hero-img" src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789933283/2a7698e3-dbd5-4c04-9add-fd4052689e4a_hs0lvm.png" alt="Команда" />
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stats-inner">
+      <div class="stat-cell reveal">
+        <div class="stat-num"><span class="txt-clip"><span class="txt-clip-inner" style="transition-delay:0s">20<span class="stat-sym">+</span></span></span></div>
+        <div class="stat-label">Років досвіду</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num"><span class="txt-clip"><span class="txt-clip-inner" style="transition-delay:0.1s">500<span class="stat-sym">+</span></span></span></div>
+        <div class="stat-label">Виграних справ</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num"><span class="txt-clip"><span class="txt-clip-inner" style="transition-delay:0.2s">98<span class="stat-sym">%</span></span></span></div>
+        <div class="stat-label">Позитивних рішень</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num"><span class="txt-clip"><span class="txt-clip-inner" style="transition-delay:0.3s">1000<span class="stat-sym">+</span></span></span></div>
+        <div class="stat-label">Клієнтів нам довіряють</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPROACH (scroll-animated) -->
+  <div class="ap-scene" id="apScene">
+    <div class="ap-sticky" id="apSticky">
+
+      <div class="ap-left">
+        <div class="ap-eyebrow">Наш підхід</div>
+        <div class="ap-cards-group">
+          <div class="ap-card">
+            <div class="ap-num">01</div>
+            <div class="ap-title">Відповідальність</div>
+            <p class="ap-desc">Ми беремо справу лише тоді, коли впевнені, що зможемо допомогти. Жодних порожніх обіцянок — тільки чесна оцінка і реальний результат.</p>
+          </div>
+          <div class="ap-card">
+            <div class="ap-num">02</div>
+            <div class="ap-title">Конфіденційність</div>
+            <p class="ap-desc">Адвокатська таємниця — це не просто зобов'язання за законом. Це основа довіри, без якої неможливий повноцінний захист.</p>
+          </div>
+          <div class="ap-card">
+            <div class="ap-num">03</div>
+            <div class="ap-title">Індивідуальний підхід</div>
+            <p class="ap-desc">Кожна ситуація унікальна. Ми ніколи не використовуємо шаблонних рішень — стратегія будується під конкретного клієнта.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ap-right">
+        <div class="ap-photos-strip" id="apPhotosStrip">
+          <div class="ap-photo">
+            <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789931069/20c20546-d065-4f73-b69f-ab971872ed6a_mekan8.png" alt="Адвокат Пономаренко Вікторія" loading="lazy" />
+          </div>
+          <div class="ap-photo">
+            <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789931086/dfa48fe8-2bc4-4b59-8dd9-68d070432dc9_zowyrq.png" alt="Робота з документами в суді" loading="lazy" />
+          </div>
+          <div class="ap-photo">
+            <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789931104/73c09255-42b5-4443-9642-74f7a5f3d197_f9ccfk.png" alt="Терези правосуддя" loading="lazy" />
+          </div>
+          <div class="ap-photo">
+            <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789931069/20c20546-d065-4f73-b69f-ab971872ed6a_mekan8.png" alt="Адвокат Пономаренко Вікторія" loading="lazy" />
+          </div>
+          <div class="ap-photo">
+            <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789931086/dfa48fe8-2bc4-4b59-8dd9-68d070432dc9_zowyrq.png" alt="Робота з документами в суді" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APPROACH — MOBILE ONLY (photo grid + stacked stat cards) -->
+  <div class="apm" id="apMobile">
+    <div class="apm-eyebrow">Наш підхід</div>
+    <div class="apm-photos">
+      <div class="apm-photo"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656390/portrait-woman-judge-international-day-women-judges_tk2lcx_qs2ush.webp" alt="Адвокат Пономаренко Вікторія" loading="lazy" /></div>
+      <div class="apm-photo"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656389/cropped-image-lawyer-doing-paperwork-courtroom_up9wcy_xzmsxo.webp" alt="Робота з документами в суді" loading="lazy" /></div>
+      <div class="apm-photo"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656390/still-life-with-scales-justice_roqcx2_tzhu8p.webp" alt="Терези правосуддя" loading="lazy" /></div>
+      <div class="apm-photo"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656390/portrait-woman-judge-international-day-women-judges_tk2lcx_qs2ush.webp" alt="Адвокат Пономаренко Вікторія" loading="lazy" /></div>
+    </div>
+    <div class="apm-cards">
+      <div class="apm-card reveal">
+        <div class="apm-num">01</div>
+        <div class="apm-title">Відповідальність</div>
+        <p class="apm-desc">Ми беремо справу лише тоді, коли впевнені, що зможемо допомогти. Жодних порожніх обіцянок — тільки чесна оцінка і реальний результат.</p>
+      </div>
+      <div class="apm-card reveal">
+        <div class="apm-num">02</div>
+        <div class="apm-title">Конфіденційність</div>
+        <p class="apm-desc">Адвокатська таємниця — це не просто зобов'язання за законом. Це основа довіри, без якої неможливий повноцінний захист.</p>
+      </div>
+      <div class="apm-card reveal">
+        <div class="apm-num">03</div>
+        <div class="apm-title">Індивідуальний підхід</div>
+        <p class="apm-desc">Кожна ситуація унікальна. Ми ніколи не використовуємо шаблонних рішень — стратегія будується під конкретного клієнта.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <section class="history-section" id="historySection">
+    <div class="history-inner">
+      <div class="history-eyebrow">Наша Історія</div>
+
+      <div class="htimeline">
+      <div class="htimeline-dot" id="htimelineDot"></div>
+      <div class="hcard" style="--x:27%;--y:5%;--fs:40px;--w:310px;--delay:0.05s">
+        <div class="hcard-year">2003</div>
+        <div class="hcard-title">Заснування<br>Канцелярії</div>
+        <div class="hcard-desc">Заснування кримінальної<br>практики у Києві</div>
+      </div>
+
+      <div class="hcard" style="--x:72%;--y:4%;--fs:40px;--w:300px;--delay:0.15s">
+        <div class="hcard-year">2007</div>
+        <div class="hcard-title">Перша<br>Велика Справа</div>
+        <div class="hcard-desc">Перший резонансний захист —<br>репутація підтверджена</div>
+      </div>
+
+      <div class="hcard" style="--x:4%;--y:30%;--fs:40px;--w:260px;--delay:0.2s">
+        <div class="hcard-year">2010</div>
+        <div class="hcard-title">Команда<br>5 Адвокатів</div>
+        <div class="hcard-desc">Відкриття практик цивільного<br>та сімейного права</div>
+      </div>
+
+      <div class="hcard" style="--x:52%;--y:32%;--fs:40px;--w:300px;--delay:0.1s">
+        <div class="hcard-year">2012</div>
+        <div class="hcard-title">100 Виграних<br>Справ</div>
+        <div class="hcard-desc">Перше велике досягнення —<br>100 успішних захистів</div>
+      </div>
+
+      <div class="hcard" style="--x:27%;--y:48%;--fs:40px;--w:340px;--delay:0.08s">
+        <div class="hcard-year">2015</div>
+        <div class="hcard-title">Найкраща<br>Канцелярія</div>
+        <div class="hcard-desc">Визнання найкращою<br>канцелярією Києва</div>
+      </div>
+
+      <div class="hcard" style="--x:76%;--y:50%;--fs:40px;--w:260px;--delay:0.18s">
+        <div class="hcard-year">2019</div>
+        <div class="hcard-title">500 Справ<br>Захищено</div>
+        <div class="hcard-desc">П'ятисота виграна справа —<br>клієнти з 12 областей України</div>
+      </div>
+
+      <div class="hcard" style="--x:8%;--y:72%;--fs:40px;--w:300px;--delay:0.22s">
+        <div class="hcard-year">2022</div>
+        <div class="hcard-title">Правова<br>Допомога</div>
+        <div class="hcard-desc">Безоплатна допомога 200+<br>родинам захисників</div>
+      </div>
+
+      <div class="hcard" style="--x:54%;--y:72%;--fs:40px;--w:320px;--delay:0.12s">
+        <div class="hcard-year">2025</div>
+        <div class="hcard-title">1 000<br>Клієнтів</div>
+        <div class="hcard-desc">Тисяча клієнтів, які<br>отримали правовий захист</div>
+      </div>
+      </div><!-- htimeline -->
+
+    </div><!-- history-inner -->
+  </section>
+
+  <!-- SCROLL CTA -->
+  <div class="cta-scene" id="ctaScene">
+    <div class="cta-sticky" id="ctaSticky">
+      <div class="cta-bg-text">КОНСУЛЬТАЦІЯ</div>
+      <div class="cta-photo-img">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789930867/fa486f37-a5b8-4f7a-9ad0-3c1c91a139ca_m5blsp.png" alt="" loading="lazy" />
+      </div>
+      <div class="cta-content" id="ctaContent">
+        <h2>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0s">Зв'яжіться</span></span>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0.1s">з нами</span></span>
+        </h2>
+        <a href="kontakty.html" class="cta-outline-btn" id="ctaBtn">Отримати консультацію</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="footer.js"></script>
+  <script src="approach.js"></script>
+  <script src="cta.js"></script>
+  <script>
+    /* ── Reveals ── */
+    var vh0 = window.innerHeight;
+    var els = document.querySelectorAll('.reveal');
+    // Reveals replay every time an element crosses into/out of view, in
+    // either scroll direction — not just once on first appearance.
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { e.target.classList.toggle('in', e.isIntersecting); });
+    }, { threshold: 0.1 });
+    els.forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh0 && r.bottom > 0) { el.classList.add('in'); } /* already in viewport — instant */
+      io.observe(el);
+    });
+
+    /* Clip-slide text animation — also replays both ways on scroll */
+    var clipOuters = document.querySelectorAll('.txt-clip');
+    var clipIo = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        e.target.querySelector('.txt-clip-inner').classList.toggle('visible', e.isIntersecting);
+      });
+    }, { threshold: 0.1 });
+    clipOuters.forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh0 && r.bottom > 0) {
+        el.querySelector('.txt-clip-inner').classList.add('visible'); /* instant */
+      }
+      clipIo.observe(el);
+    });
+
+    // History section — static dark section, cards fade in/out on scroll
+    // in both directions
+    (function() {
+      var sec = document.getElementById('historySection');
+      if (!sec) return;
+
+      new IntersectionObserver(function(entries) {
+        sec.classList.toggle('in', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(sec);
+
+      var cards = Array.from(sec.querySelectorAll('.hcard'));
+      if (cards.length < 2) return;
+
+      // Read initial positions from inline CSS vars
+      var slots = cards.map(function(c) {
+        return {
+          left: c.style.getPropertyValue('--x').trim(),
+          top:  c.style.getPropertyValue('--y').trim()
+        };
+      });
+
+      // Clockwise circular order of slot indices:
+      // top-center(0) → top-right(1) → right-mid(5) → bot-right(7)
+      // → bot-left(6) → left-mid(2) → center-left(4) → center(3) → back
+      var circle = [0, 1, 5, 7, 6, 2, 4, 3];
+
+      // cardAtCircle[j] = index of card currently at circle position j
+      var cardAtCircle = circle.slice(); // initially card[circle[j]] is at circle pos j
+
+      // Apply all positions instantly (no transition)
+      function applyPositions(animate) {
+        cardAtCircle.forEach(function(cardIdx, circPos) {
+          var s = slots[circle[circPos]];
+          var c = cards[cardIdx];
+          c.style.transition = animate
+            ? 'left 1.5s cubic-bezier(0.16,1,0.3,1), top 1.5s cubic-bezier(0.16,1,0.3,1)'
+            : 'none';
+          c.style.left = s.left;
+          c.style.top  = s.top;
+        });
+      }
+
+      // Init without animation
+      applyPositions(false);
+
+      // Rotate clockwise: each card moves to the next circle position
+      function rotate() {
+        var first = cardAtCircle[0];
+        for (var i = 0; i < cardAtCircle.length - 1; i++) {
+          cardAtCircle[i] = cardAtCircle[i + 1];
+        }
+        cardAtCircle[cardAtCircle.length - 1] = first;
+        applyPositions(true);
+      }
+
+      // Rotating every 4s felt fine once it got going, but that same 4s
+      // gap before the very FIRST rotation (right after the cards fade
+      // in) made the whole scene feel static/frozen for a noticeably
+      // long beat. Fire the first rotation much sooner, then settle
+      // into the normal 4s cadence from there.
+      var ROTATE_INTERVAL = 4000;
+      var FIRST_ROTATE_DELAY = 1200;
+      var timer = null;
+      function scheduleRotate(delay) {
+        timer = setTimeout(function () {
+          rotate();
+          timer = setInterval(rotate, ROTATE_INTERVAL);
+        }, delay);
+      }
+      scheduleRotate(FIRST_ROTATE_DELAY);
+
+      cards.forEach(function (c) {
+        c.addEventListener('mouseenter', function () { clearTimeout(timer); clearInterval(timer); });
+        c.addEventListener('mouseleave', function () { scheduleRotate(FIRST_ROTATE_DELAY); });
+      });
+    })();
+
+    // History — mobile/tablet stacked timeline: the card crossing the
+    // viewport's center band grows and brightens; only affects layout
+    // via .hcard.active rules scoped inside the mobile/tablet media
+    // queries, so this is a no-op on desktop's mosaic layout. A single
+    // dot travels along the timeline line, sliding from the previous
+    // active item's position to the new one instead of each item's own
+    // dot just flipping color.
+    (function() {
+      var timeline = document.querySelector('.htimeline');
+      if (!timeline) return;
+      var hcards = Array.from(timeline.querySelectorAll('.hcard'));
+      if (!hcards.length) return;
+      var dot = document.getElementById('htimelineDot');
+
+      function dotTopOffset() {
+        return window.matchMedia('(max-width: 768px)').matches ? 4 : 6;
+      }
+
+      function moveDotTo(card) {
+        if (!dot || !card) return;
+        var y = card.offsetTop + dotTopOffset();
+        dot.style.transform = 'translateY(' + y + 'px)';
+      }
+
+      // Activating/deactivating a card also grows/shrinks its font-size
+      // and desc max-width (0.45s transitions), which keeps reflowing
+      // every card's offsetTop below it. A single synchronous read right
+      // after toggling .active would bake in a stale target, so instead
+      // keep re-reading offsetTop every frame for as long as those
+      // transitions can still be running, letting the dot's own slide
+      // continuously re-aim at the settling position.
+      var settleRAF = null;
+      function settleDotOn(card, duration) {
+        if (settleRAF) cancelAnimationFrame(settleRAF);
+        var start = performance.now();
+        function step(now) {
+          moveDotTo(card);
+          if (now - start < duration) {
+            settleRAF = requestAnimationFrame(step);
+          } else {
+            settleRAF = null;
+          }
+        }
+        settleRAF = requestAnimationFrame(step);
+      }
+
+      var activeCard = null;
+      function setActive(card) {
+        if (activeCard === card) return;
+        if (activeCard) activeCard.classList.remove('active');
+        activeCard = card;
+        if (activeCard) activeCard.classList.add('active');
+        settleDotOn(card, 700);
+      }
+
+      // Dot starts parked on the first item until scroll makes another active.
+      moveDotTo(hcards[0]);
+      window.addEventListener('resize', function() { moveDotTo(activeCard || hcards[0]); });
+
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) setActive(entry.target);
+        });
+      }, { root: null, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+      hcards.forEach(function(c) { io.observe(c); });
+    })();
+
+    // Footer
+    (function() {
+      var footer = document.getElementById('siteFooter');
+      var wordEl = document.getElementById('footerBigWord');
+      if (!footer || !wordEl) return;
+      function fitWord() {
+        var w = footer.offsetWidth;
+        wordEl.style.fontSize = '300px';
+        var tw = wordEl.scrollWidth || w;
+        wordEl.style.fontSize = Math.floor(300 * w / tw * 0.99) + 'px';
+      }
+      fitWord();
+      window.addEventListener('resize', fitWord);
+      new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { footer.classList.toggle('in', e.isIntersecting); });
+      }, { threshold: 0.1 }).observe(footer);
+    })();
+  </script>
+  <script src="header.js"></script>
+  <script src="char-hover.js"></script>
+  <script src="lead-form.js"></script>
+  <script src="smooth-scroll.js"></script>
+  <script src="nav.js"></script>
+  <script src="spin-cursor.js"></script>
+  <script src="cursor.js"></script>
+  <script src="footer-word.js"></script>
+</body>
+</html>

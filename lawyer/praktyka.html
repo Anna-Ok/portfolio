@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Практика — Пономаренко Вікторія, Адвокатська канцелярія</title>
+  <meta name="description" content="Практика адвокатської канцелярії Пономаренко Вікторія: військове, цивільне, сімейне право та інші напрямки. Повний юридичний супровід від консультації до виконання рішення суду." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="logo-spin.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:site_name" content="Пономаренко Вікторія — Адвокатська канцелярія" />
+  <meta property="og:title" content="Практика — Пономаренко Вікторія, Адвокатська канцелярія" />
+  <meta property="og:description" content="Військове, цивільне, сімейне право та інші напрямки. Повний юридичний супровід від консультації до виконання рішення суду." />
+  <!-- TODO: замінити YOUR-DOMAIN.com на реальний домен сайту -->
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/praktyka.html" />
+  <!-- TODO: додати зображення-прев'ю 1200×630 px -->
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Analytics -->
+  <!-- TODO: вставити сюди код GA4 (gtag.js) -->
+  <!-- TODO: вставити сюди код Meta Pixel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV@100..900,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="mobile-nav.css" />
+  <link rel="stylesheet" href="cta.css" />
+  <link rel="stylesheet" href="lead-form.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; overflow-x: hidden; }
+    body {
+      --side: max(clamp(24px, 3vw, 58px), calc((100vw - 1628px) / 2));
+      font-family: 'Geologica', sans-serif;
+      font-variation-settings: "slnt" 0, "CRSV" 0, "SHRP" 0;
+      background: #ededed;
+      color: #1a1a1a;
+      overflow-x: clip;
+    }
+    @media (max-width: 768px) {
+      /* Targets body, not :root — the base --side above is declared on
+         body, and :root (html) never matches body, so a :root override
+         here would silently never apply. This is the actual override. */
+      body { --side: 16px; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 160px var(--side) 100px;
+      border-bottom: 1px solid rgba(26,26,26,.08);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.55);
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: clamp(52px, 7vw, 108px);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+    }
+    .hero-desc {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: rgba(26,26,26,0.6);
+      max-width: 440px;
+      margin-top: 40px;
+    }
+
+    /* ── PARALLAX STRIP ── */
+    .parallax-strip {
+      position: relative;
+      height: 75vh;
+      overflow: hidden;
+    }
+    .parallax-img {
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 100%;
+      height: 140%;
+      object-fit: cover;
+      will-change: transform;
+      display: block;
+    }
+
+    /* ── PRACTICES CARDS ── */
+    .practices { background: #111; }
+
+    .pcard {
+      display: grid;
+      grid-template-columns: 58% 1fr;
+      align-items: center;
+      gap: 0 48px;
+      /* Fixed max-width, centered — was letting var(--side) alone bound the
+         box, but var(--side) keeps growing past ~1100px on very wide
+         monitors, so the card just kept stretching edge-to-edge with it
+         instead of settling at one comfortable reading width. Cap the box
+         itself and center it; use a small non-growing side padding here
+         (not var(--side), which was the earlier problem — combining that
+         growing value with a hard max-width is what previously collapsed
+         the column to ~0 width) so the card still breathes a little past
+         1300px on in-between widths before max-width takes over. */
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 120px clamp(24px, 3vw, 58px);
+      position: relative;
+      transition: background 0.3s;
+    }
+    .pcard::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      /* Match the card's own side padding above (fixed clamp, not
+         var(--side) — see the .pcard comment for why) so the divider still
+         lines up with the text/icon edges at every width. */
+      left: clamp(24px, 3vw, 58px);
+      right: clamp(24px, 3vw, 58px);
+      height: 1px;
+      background: rgba(255,255,255,.08);
+    }
+    /* no hover highlight */
+
+    /* "01 / КАТЕГОРІЯ" */
+    .pcard-body {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .pcard-head {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .pcard.in .pcard-head { opacity: 1; }
+
+    /* Title reveal */
+    .pcard-title {
+      font-size: clamp(44px, 5.4vw, 88px);
+      font-weight: 300;
+      line-height: 0.93;
+      letter-spacing: -0.03em;
+      color: #fff;
+      overflow: hidden;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    .pcard-title-inner {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.05s;
+    }
+    .pcard.in .pcard-title-inner { transform: none; }
+
+    .pcard-desc {
+      font-size: 20px;
+      font-weight: 200;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.42);
+      max-width: 540px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.7s ease 0.18s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.18s;
+    }
+    .pcard.in .pcard-desc { opacity: 1; transform: none; }
+
+    .pcard-services-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pcard-services-label {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      opacity: 0;
+      transition: opacity 0.5s ease 0.25s;
+    }
+    .pcard.in .pcard-services-label { opacity: 1; }
+
+    .pcard-services {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      column-gap: 80px;
+    }
+    .pcard-service {
+      font-size: 16px;
+      font-weight: 200;
+      color: rgba(255,255,255,0.38);
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16,1,0.3,1);
+    }
+    .pcard.in .pcard-service:nth-child(1) { opacity:1; transform:none; transition-delay:0.28s; }
+    .pcard.in .pcard-service:nth-child(2) { opacity:1; transform:none; transition-delay:0.32s; }
+    .pcard.in .pcard-service:nth-child(3) { opacity:1; transform:none; transition-delay:0.35s; }
+    .pcard.in .pcard-service:nth-child(4) { opacity:1; transform:none; transition-delay:0.38s; }
+    .pcard.in .pcard-service:nth-child(5) { opacity:1; transform:none; transition-delay:0.41s; }
+    .pcard.in .pcard-service:nth-child(6) { opacity:1; transform:none; transition-delay:0.44s; }
+
+    .pcard-service::before {
+      content: '—';
+      color: #e5623e;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+    .pcard-icon {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      opacity: 0;
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;
+    }
+    .pcard.in .pcard-icon { opacity: 0.16; }
+    /* no spin animation */
+    .pcard-icon svg { width: 340px; height: 340px; }
+
+    /* ── ICON PATH REVEAL (staggered, re-triggers on scroll back) ── */
+    .pcard-icon svg path {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .pcard.in .pcard-icon svg path:nth-child(1) { opacity: 1; transition-delay: 0.05s; }
+    .pcard.in .pcard-icon svg path:nth-child(2) { opacity: 1; transition-delay: 0.15s; }
+    .pcard.in .pcard-icon svg path:nth-child(3) { opacity: 1; transition-delay: 0.25s; }
+    .pcard.in .pcard-icon svg path:nth-child(4) { opacity: 1; transition-delay: 0.35s; }
+    .pcard.in .pcard-icon svg path:nth-child(5) { opacity: 1; transition-delay: 0.45s; }
+    .pcard.in .pcard-icon svg path:nth-child(6) { opacity: 1; transition-delay: 0.55s; }
+    .pcard.in .pcard-icon svg path:nth-child(7) { opacity: 1; transition-delay: 0.65s; }
+    .pcard.in .pcard-icon svg path:nth-child(8) { opacity: 1; transition-delay: 0.75s; }
+    .pcard.in .pcard-icon svg path:nth-child(9) { opacity: 1; transition-delay: 0.85s; }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .hero { padding: 120px var(--side) 72px; }
+      .pcard { padding: 56px var(--side); gap: 0 32px; }
+      .pcard-icon svg { width: 220px; height: 220px; }
+      .pcard-title { font-size: clamp(40px, 5.5vw, 80px); }
+      .pcard-desc { font-size: 18px; }
+      .pcard-services { column-gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .pcard {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 52px var(--side) 60px;
+        max-width: 100%;
+        gap: 20px;
+      }
+      .pcard-body { width: 100%; }
+      .pcard-icon {
+        order: -1;
+        display: flex;
+        justify-content: flex-start;
+      }
+      /* Match home page's dimmed mobile icon look */
+      .pcard.in .pcard-icon { opacity: 0.5; }
+      .pcard-icon svg {
+        width: 128px;
+        height: 128px;
+      }
+      /* no spin animation */
+      /* line-height: 0.93 (from the base rule) sits tighter than the
+         glyphs need at this size — combined with overflow:hidden (used to
+         mask the slide-up reveal), it was clipping the tops/bottoms of
+         letters like "Т" on phones. Loosen it just for mobile. */
+      .pcard-title { font-size: clamp(40px, 11vw, 72px); line-height: 1.08; }
+      .pcard-desc { font-size: 16px; }
+      .pcard-services {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
+      .pcard-service { font-size: 12px; padding: 6px 0; }
+    }
+
+    /* ── SCROLL CTA ── */
+    /* CTA styles → cta.css */
+
+    /* ── FOOTER ── */
+    .site-footer { background: #111; color: #fff; overflow: hidden; position: relative; z-index: 10; }
+    .footer-top { display: grid; grid-template-columns: 340px 1fr 1fr 1fr 1fr; gap: 0 56px; padding: 52px var(--side) 56px; }
+    .footer-brand { display: flex; align-items: flex-start; }
+    .footer-logo-icon { filter: invert(1); margin-top: 2px; }
+    .footer-brand .logo-name { color: #fff; }
+    .footer-brand .logo-sub { color: rgba(255,255,255,0.3); }
+    .footer-col { display: flex; flex-direction: column; }
+    .footer-col-label { font-size: 12px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+    .footer-col a, .footer-col span { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.6); text-decoration: none; line-height: 2; transition: color 0.2s; }
+    .footer-col a:hover, .footer-col a:focus, .footer-col a:active,
+    .footer-col a:hover span, .footer-col a:focus span, .footer-col a:active span { color: #fff; }
+    .footer-big-word { display: flex; justify-content: space-between; align-items: flex-end; overflow: hidden; padding: 0 8px; line-height: 0.82; margin-top: 80px; }
+    .fbw-letter { font-family: 'Geologica', sans-serif; font-weight: 800; color: #fff; display: block; transform: translateY(115%); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.07s); user-select: none; }
+    .site-footer.in .fbw-letter { transform: translateY(0); }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 120px var(--side) 60px; }
+      .hero-title { font-size: clamp(40px, 10vw, 72px); }
+      /* Desktop .hero-desc has margin-top:40px, sized for the much larger
+         desktop title. On mobile that reads as an oversized gap between
+         the title and the paragraph below it — tighten it to match the
+         sitewide small label-to-content spacing (16px). */
+      .hero-desc { margin-top: 16px; }
+      .practice-item {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 32px 0;
+      }
+      .p-num { display: none; }
+      .p-tags { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+      /* CTA mobile → cta.css */
+
+      /* Footer — single column so narrow address/hours text (e.g. "офіс 4,
+         1 поверх") gets its own full-width line instead of being squeezed
+         against the fixed 340px desktop grid. */
+      .footer-top { grid-template-columns: 1fr; gap: 28px; padding: 36px var(--side) 40px; }
+      .footer-big-word { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <script src="transitions.js"></script>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="logo">
+      <img class="logo-icon" src="logo-spin.svg" alt="" />
+      <div class="logo-text">
+        <div class="logo-name">Пономаренко Вікторія</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Головна</a></li>
+      <li><a href="praktyka.html" class="active">Практика</a></li>
+      <li><a href="spravy.html">Справи</a></li>
+      <li><a href="pro-nas.html">Про нас</a></li>
+      <li><a href="kontakty.html">Контакти</a></li>
+      <li><a href="kontakty.html" class="nav-cta">Консультація</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow reveal">Галузі права</div>
+    <h1 class="hero-title reveal">Практика</h1>
+    <p class="hero-desc reveal">Ми спеціалізуємося на ключових галузях права та надаємо повний юридичний супровід — від консультації до виконання рішення суду.</p>
+  </section>
+
+  <!-- PARALLAX -->
+  <div class="parallax-strip" id="parallaxStrip">
+    <img class="parallax-img" id="parallaxImg"
+      src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1786656390/new-york-city_wzcrhr_ucipaq.webp"
+      alt="" loading="lazy" />
+  </div>
+
+  <!-- PRACTICES -->
+  <section class="practices">
+
+    <!-- 01 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">01 / Військові</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Військові питання,<br>РТЦК та СП</span></h2>
+        <p class="pcard-desc">Оскарження рішень ТЦК та СП, супровід під час мобілізації, отримання відстрочки або бронювання. Захист прав військовослужбовців та членів їхніх сімей на всіх стадіях провадження.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Оскарження рішень ТЦК та СП</span>
+          <span class="pcard-service">Отримання відстрочки</span>
+          <span class="pcard-service">Бронювання працівників</span>
+          <span class="pcard-service">Захист прав військовослужбовців</span>
+          <span class="pcard-service">Супровід під час мобілізації</span>
+          <span class="pcard-service">Представництво в адмінсуді</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M78 322L77.8261 255H42V358H145V322H78Z" fill="white"/>
+          <path d="M322 78L322.174 145H358V42L255 42V78L322 78Z" fill="white"/>
+          <path d="M78 78L145 77.8261L145 42L42 42L42 145H78L78 78Z" fill="white"/>
+          <path d="M322 322L255 322.174L255 358L358 358L358 255H322L322 322Z" fill="white"/>
+          <path d="M158 200.427L200.426 158L242.853 200.427L200.426 242.853L158 200.427Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">02 / Цивільне</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Цивільне право</span></h2>
+        <p class="pcard-desc">Вирішення майнових спорів, захист прав споживачів, стягнення боргів, спадкові питання. Складання та перевірка цивільно-правових договорів будь-якої складності.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Майнові та немайнові спори</span>
+          <span class="pcard-service">Захист прав споживачів</span>
+          <span class="pcard-service">Стягнення боргів</span>
+          <span class="pcard-service">Спадкові питання</span>
+          <span class="pcard-service">Цивільно-правові договори</span>
+          <span class="pcard-service">Відшкодування збитків</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 432 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M186 170H246V230H186V170Z" fill="white"/>
+          <path d="M33.9411 166L67.8822 199.941L33.9411 233.882L0 199.941L33.9411 166Z" fill="white"/>
+          <path d="M397.941 166L431.882 199.941L397.941 233.882L364 199.941L397.941 166Z" fill="white"/>
+          <path d="M106.649 251.861C126.07 292.738 167.734 321 216 321C263.845 321 305.202 293.229 324.837 252.929L363 263.155L365.099 258.159C341.83 317.769 283.848 360 216 360C149.652 360 92.7369 319.615 68.4934 262.086L106.649 251.861Z" fill="white"/>
+          <path d="M216 40C281.837 40 338.385 79.7656 362.94 136.588L324.719 146.828C305.036 106.659 263.749 79 216 79C168.58 79 127.532 106.279 107.69 146L69.424 135.747C94.1714 79.3732 150.488 40 216 40Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">03 / Сімейне</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Сімейне право</span></h2>
+        <p class="pcard-desc">Розлучення та поділ майна, визначення місця проживання дітей, аліменти. Медіація сімейних конфліктів та укладення шлюбних договорів.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Розлучення та поділ майна</span>
+          <span class="pcard-service">Місце проживання дітей</span>
+          <span class="pcard-service">Стягнення аліментів</span>
+          <span class="pcard-service">Шлюбний договір</span>
+          <span class="pcard-service">Медіація конфліктів</span>
+          <span class="pcard-service">Оспорювання батьківства</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M200.941 42L234.882 75.9411L200.941 109.882L167 75.9411L200.941 42Z" fill="white"/>
+          <path d="M177 311H225V359H177V311Z" fill="white"/>
+          <path d="M58.5 344.5L30 316L199.5 146.5L369 316L341.598 344.5L200.438 204L58.5 344.5Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">04 / Банки</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Спори з банками</span></h2>
+        <p class="pcard-desc">Захист від незаконного стягнення боргів, реструктуризація кредитів, оскарження дій банків та колекторів. Супровід у переговорах та судових процесах з фінансовими установами.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Реструктуризація кредитів</span>
+          <span class="pcard-service">Захист від колекторів</span>
+          <span class="pcard-service">Оскарження іпотеки</span>
+          <span class="pcard-service">Списання безнадійних боргів</span>
+          <span class="pcard-service">Переговори з банками</span>
+          <span class="pcard-service">Судові спори з НБУ</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M201.575 167.268L235.163 200.855L201.221 234.796L167.634 201.209L201.575 167.268Z" fill="white"/>
+          <path d="M64.634 91.259L92.8931 63L161.911 132.018L133.652 160.277L64.634 91.259Z" fill="white"/>
+          <path d="M238.634 268.527L266.893 240.268L335.911 309.285L307.652 337.544L238.634 268.527Z" fill="white"/>
+          <path d="M309.286 64.6338L337.545 92.8928L268.527 161.911L240.268 133.652L309.286 64.6338Z" fill="white"/>
+          <path d="M132.018 238.634L160.277 266.893L91.259 335.911L63 307.652L132.018 238.634Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">05 / Трудові</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Трудові спори</span></h2>
+        <p class="pcard-desc">Захист від незаконного звільнення, стягнення заборгованої заробітної плати, поновлення на роботі, оскарження дисциплінарних стягнень через суд.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Незаконне звільнення</span>
+          <span class="pcard-service">Стягнення зарплати</span>
+          <span class="pcard-service">Поновлення на роботі</span>
+          <span class="pcard-service">Дисциплінарні стягнення</span>
+          <span class="pcard-service">Трудові договори</span>
+          <span class="pcard-service">Компенсація моральної шкоди</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 434 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M193 176H240.5V224H193V176Z" fill="white"/>
+          <path d="M193 56H240.5V104H193V56Z" fill="white"/>
+          <path d="M193 296H240.5V344H193V296Z" fill="white"/>
+          <path d="M144.5 287L116 315.5L0 199.5L114.402 85.0978L142.902 112.5L57.5 198.562L144.5 287Z" fill="white"/>
+          <path d="M289 113.598L317.5 85.0977L433.5 201.098L319.098 315.5L290.598 288.098L376 202.036L289 113.598Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">06 / Адміністративне</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Адміністративне право</span></h2>
+        <p class="pcard-desc">Оскарження рішень, дій або бездіяльності органів державної влади та місцевого самоврядування. Захист прав громадян та бізнесу у відносинах з держструктурами.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Оскарження рішень влади</span>
+          <span class="pcard-service">Скарги до НАЗК, НАБУ</span>
+          <span class="pcard-service">Адміністративний суд</span>
+          <span class="pcard-service">Дозвільні процедури</span>
+          <span class="pcard-service">Відмова у держреєстрації</span>
+          <span class="pcard-service">Захист у відносинах з ДПС</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M199.941 28L233.529 61.5876L199.588 95.5287L166 61.9411L199.941 28Z" fill="white"/>
+          <path d="M221 132L221 372H179L179 132H221Z" fill="white"/>
+          <path d="M333 197V307H291V197H333Z" fill="white"/>
+          <path d="M109 197L109 307H67L67 197H109Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">07 / Реєстрація</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Реєстрація підприємств</span></h2>
+        <p class="pcard-desc">Реєстрація ФОП, ТОВ та інших організаційних форм, внесення змін до установчих документів, реорганізація та ліквідація юридичних осіб під ключ.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Реєстрація ФОП та ТОВ</span>
+          <span class="pcard-service">Зміни до статуту</span>
+          <span class="pcard-service">Реорганізація бізнесу</span>
+          <span class="pcard-service">Ліквідація підприємств</span>
+          <span class="pcard-service">Корпоративні договори</span>
+          <span class="pcard-service">Захист від рейдерства</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M223 176.35V223.85H175V176.35H223Z" fill="white"/>
+          <path d="M330.941 56.0366L357.196 82.2912L330.941 108.546L304.686 82.2912L330.941 56.0366Z" fill="white"/>
+          <path d="M67.2544 56.3501L93.509 82.6047L67.2544 108.859L40.9998 82.6047L67.2544 56.3501Z" fill="white"/>
+          <path d="M67.2544 299.35L93.509 325.605L67.2544 351.859L40.9998 325.605L67.2544 299.35Z" fill="white"/>
+          <path d="M329.764 298.35L356.018 324.605L329.764 350.859L303.509 324.605L329.764 298.35Z" fill="white"/>
+          <path d="M398 183.5V217.5L279 217.5V183.5H398Z" fill="white"/>
+          <path d="M120 183.5V217.5L1 217.5L1 183.5H120Z" fill="white"/>
+          <path d="M216.5 399H182.5L182.5 280H216.5L216.5 399Z" fill="white"/>
+          <path d="M216.5 121L182.5 121L182.5 2L216.5 2.00001L216.5 121Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">08 / Документи та суд</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Документи та суд</span></h2>
+        <p class="pcard-desc">Підготовка позовних заяв, скарг, клопотань, договорів та інших правових документів. Повноцінне представництво інтересів клієнта в судах усіх інстанцій.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Позовні заяви та скарги</span>
+          <span class="pcard-service">Апеляція та касація</span>
+          <span class="pcard-service">Договори будь-якої складності</span>
+          <span class="pcard-service">Представництво в суді</span>
+          <span class="pcard-service">Клопотання та заперечення</span>
+          <span class="pcard-service">Виконання рішення суду</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M200 39L233.588 72.5876L199.646 106.529L166.059 72.9411L200 39Z" fill="white"/>
+          <path d="M224 313.014V360.514H176V313.014H224Z" fill="white"/>
+          <path d="M340 275L60 275L60 233L340 233V275Z" fill="white"/>
+          <path d="M281 191L119 191L119 149L281 149V191Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="pcard">
+      <div class="pcard-body">
+        <div class="pcard-head">09 / Запит</div>
+        <h2 class="pcard-title"><span class="pcard-title-inner">Адвокатський запит</span></h2>
+        <p class="pcard-desc">Направлення офіційних адвокатських запитів до державних органів, установ та організацій для отримання необхідної інформації та документів у встановлені законом строки.</p>
+        <div class="pcard-services-block">
+        <div class="pcard-services-label">Послуги</div>
+        <div class="pcard-services">
+          <span class="pcard-service">Запити до держорганів</span>
+          <span class="pcard-service">Отримання документів</span>
+          <span class="pcard-service">Контроль строків відповіді</span>
+          <span class="pcard-service">Оскарження відмов</span>
+          <span class="pcard-service">Запити до банків та установ</span>
+          <span class="pcard-service">Збір доказової бази</span>
+        </div>
+      </div></div>
+      <div class="pcard-icon">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M199.152 171L228.99 200.838L198.838 230.99L169 201.152L199.152 171Z" fill="white"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M218 44C218 121.429 280.634 184.227 358 184.496V219.503C281.301 219.77 219.083 281.492 218.016 358H180.984C179.922 281.825 118.239 220.306 42 219.509V184.49C118.905 183.686 181 121.095 181 44C181 43.3322 180.994 42.6656 180.984 42H218.016C218.006 42.6656 218 43.3322 218 44ZM201.619 127.192C200.81 126.105 199.19 126.105 198.381 127.192C193.483 133.774 178.429 153.642 166.412 165.658C154.396 177.675 134.527 192.73 127.946 197.627C126.859 198.437 126.859 200.057 127.946 200.866C134.528 205.764 154.396 220.818 166.412 232.834C178.429 244.85 193.483 264.719 198.381 271.3C199.19 272.387 200.81 272.387 201.619 271.3C206.517 264.719 221.571 244.85 233.588 232.834C245.604 220.818 265.472 205.764 272.054 200.866C273.141 200.057 273.141 198.437 272.054 197.627C265.473 192.73 245.604 177.675 233.588 165.658C221.571 153.642 206.517 133.774 201.619 127.192Z" fill="white"/>
+        </svg>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SCROLL CTA -->
+  <div class="cta-scene" id="ctaScene">
+    <div class="cta-sticky" id="ctaSticky">
+      <div class="cta-bg-text">КОНСУЛЬТАЦІЯ</div>
+      <div class="cta-photo-img">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789930867/fa486f37-a5b8-4f7a-9ad0-3c1c91a139ca_m5blsp.png" alt="" loading="lazy" />
+      </div>
+      <div class="cta-content" id="ctaContent">
+        <h2>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0s">Зв'яжіться</span></span>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0.1s">з нами</span></span>
+        </h2>
+        <a href="kontakty.html" class="cta-outline-btn" id="ctaBtn">Отримати консультацію</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="footer.js"></script>
+  <script src="cta.js"></script>
+  <script>
+    /* Reveal .reveal elements */
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function(el) { io.observe(el); });
+
+    /* Animate practice cards — toggleable, re-animates on back-scroll.
+       Trigger "in" as soon as the card is 12% visible, but only clear it
+       once the card has FULLY left the viewport (not just dropped below
+       12%) — otherwise a fast scroll/flick removes the class again before
+       the staggered text/services reveal has had time to finish playing. */
+    var pcards = document.querySelectorAll('.pcard');
+    var cardIO = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+        } else {
+          var r = e.target.getBoundingClientRect();
+          var fullyOut = r.bottom <= 0 || r.top >= window.innerHeight;
+          if (fullyOut) { e.target.classList.remove('in'); }
+        }
+      });
+    }, { threshold: [0, 0.12] });
+    pcards.forEach(function(c) { cardIO.observe(c); });
+
+    // Footer
+    (function() {
+      var footer = document.getElementById('siteFooter');
+      var wordEl = document.getElementById('footerBigWord');
+      if (!footer || !wordEl) return;
+      function fitWord() {
+        var w = footer.offsetWidth;
+        wordEl.style.fontSize = '300px';
+        var tw = wordEl.scrollWidth || w;
+        wordEl.style.fontSize = Math.floor(300 * w / tw * 0.99) + 'px';
+      }
+      fitWord();
+      window.addEventListener('resize', fitWord);
+      new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { if (e.isIntersecting) { footer.classList.add('in'); } });
+      }, { threshold: 0.1 }).observe(footer);
+    })();
+
+    // Parallax
+    (function() {
+      var strip = document.getElementById('parallaxStrip');
+      var img   = document.getElementById('parallaxImg');
+      if (!strip || !img) return;
+      var ticking = false;
+      function update() {
+        var rect = strip.getBoundingClientRect();
+        img.style.transform = 'translateY(' + (-rect.top * 0.28) + 'px)';
+        ticking = false;
+      }
+      window.addEventListener('scroll', function() {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+      update();
+    })();
+  </script>
+  <script src="smooth-scroll.js"></script>
+  <script src="header.js"></script>
+  <script src="char-hover.js"></script>
+  <script src="lead-form.js"></script>
+  <script src="nav.js"></script>
+  <script src="spin-cursor.js"></script>
+  <script src="cursor.js"></script>
+  <script src="footer-word.js"></script>
+</body>
+</html>

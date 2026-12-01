@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    ══════════════════════════════════════════════════
+    CASE PAGE TEMPLATE — Пономаренко Вікторія, Адвокатська канцелярія
+    ══════════════════════════════════════════════════
+    To create a new case page:
+      1. Duplicate this file, rename: e.g. sprava-korporatyvna.html
+      2. Replace all [CASE_*] placeholders below
+      3. Update breadcrumb case title
+      4. Update <title> tag and meta description
+      5. Swap hero image src
+      6. Add to spravy.html as a linked card
+      7. Update og:url below to the final published filename
+    ══════════════════════════════════════════════════
+  -->
+  <title>[CASE_TITLE] — Пономаренко Вікторія</title>
+  <meta name="description" content="[CASE_SUMMARY] — адвокатська канцелярія Пономаренко Вікторія." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="logo-spin.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:site_name" content="Пономаренко Вікторія — Адвокатська канцелярія" />
+  <meta property="og:title" content="[CASE_TITLE] — Пономаренко Вікторія" />
+  <meta property="og:description" content="[CASE_SUMMARY]" />
+  <!-- TODO: замінити YOUR-DOMAIN.com та ім'я файлу на реальні перед публікацією -->
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/[CASE_SLUG].html" />
+  <!-- TODO: додати зображення-прев'ю 1200×630 px -->
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV@100..900,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="mobile-nav.css" />
+  <link rel="stylesheet" href="cta.css" />
+  <link rel="stylesheet" href="lead-form.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      --side: max(clamp(24px, 3vw, 58px), calc((100vw - 1628px) / 2));
+      font-family: 'Geologica', sans-serif;
+      background: #ededed;
+      color: #1a1a1a;
+      overflow-x: clip;
+      cursor: none;
+    }
+    @media (max-width: 768px) {
+      /* Targets body, not :root — the base --side above is declared on
+         body, and :root (html) never matches body, so a :root override
+         here would silently never apply. This is the actual override. */
+      body { --side: 16px; }
+    }
+
+    /* ══════════════════════════════
+       BREADCRUMBS
+    ══════════════════════════════ */
+    .breadcrumbs {
+      margin-top: 84px;
+      padding: 0 var(--side);
+      height: 54px;
+      display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid rgba(26,26,26,.08);
+      background: #ededed;
+      position: relative; z-index: 10;
+    }
+    .breadcrumbs a {
+      font-size: 12px; letter-spacing: normal; text-transform: none;
+      color: rgba(26,26,26,.42); text-decoration: none;
+      transition: color .2s;
+    }
+    .breadcrumbs a:hover { color: #1a1a1a; }
+    .breadcrumbs .bc-sep {
+      font-size: 12px; color: rgba(26,26,26,.25); user-select: none; line-height: 1;
+    }
+    .breadcrumbs .bc-current {
+      font-size: 12px; letter-spacing: normal; text-transform: none;
+      color: rgba(26,26,26,.6);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 360px;
+    }
+
+    /* ══════════════════════════════
+       HERO IMAGE
+    ══════════════════════════════ */
+    .case-hero-image {
+      width: 100%; height: 68vh; min-height: 500px;
+      overflow: hidden; position: relative; background: #111;
+    }
+    .case-hero-image img {
+      width: 100%; height: 115%;
+      object-fit: cover; object-position: center 20%;
+      will-change: transform; display: block;
+      transform-origin: center top;
+    }
+
+    /* ══════════════════════════════
+       HERO META (below image)
+    ══════════════════════════════ */
+    .case-hero-meta {
+      padding: 56px var(--side) 44px;
+    }
+    .case-meta-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .case-verdict-tag {
+      display: inline-flex; align-items: center;
+      font-size: 12px; text-transform: uppercase;
+      color: #E5623E; font-weight: 500;
+      background: rgba(229,98,62,.1);
+      border: 1px solid rgba(229,98,62,.35);
+      border-radius: 2px;
+      padding: 6px 12px;
+    }
+    .case-headline {
+      font-size: clamp(38px, 5vw, 72px);
+      font-weight: 600; line-height: 1.0; letter-spacing: -.025em;
+      color: #1a1a1a; max-width: 840px;
+    }
+    .case-intro {
+      font-size: 16px; line-height: 1.82; color: rgba(26,26,26,.6);
+      max-width: 720px;
+      margin-top: 30px;
+    }
+
+    /* ══════════════════════════════
+       HERO LOWER BAND (stats, below the photo)
+    ══════════════════════════════ */
+    .case-hero-lower {
+      padding: 0 var(--side) 0;
+      border-bottom: 1px solid rgba(26,26,26,.08);
+    }
+    /* Stats — big horizontal cards, same reveal language as the
+       "Наш підхід" cards on pro-nas.html: each card fades/slides in
+       on its own, one after another (staggered transition-delay),
+       instead of the whole row appearing at once.
+       Full-bleed: cancels the section's side padding so the grid runs
+       edge-to-edge, and its own bottom border sits flush against the
+       section's border-bottom (no gap below). */
+    .case-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(26,26,26,.08);
+      border: 1px solid rgba(26,26,26,.08);
+      border-bottom: none;
+      margin: 0 calc(-1 * var(--side));
+    }
+    .case-stat {
+      background: #fff;
+      padding: 44px 38px;
+    }
+    /* Cards sit on the grid's grey gap-background, so fading their
+       opacity (the generic .reveal behaviour) lets that grey bleed
+       through mid-transition — looks like a dark smudge/border.
+       Override: keep background solid, animate position only. */
+    .case-stats .case-stat.reveal {
+      opacity: 1;
+      transition: transform .7s cubic-bezier(.16,1,.3,1);
+    }
+    .case-stats .case-stat.reveal.in { transform: none; }
+    .case-stat:nth-child(1) { transition-delay: 0s; }
+    .case-stat:nth-child(2) { transition-delay: 0.12s; }
+    .case-stat:nth-child(3) { transition-delay: 0.24s; }
+    .case-stat:nth-child(4) { transition-delay: 0.36s; }
+    .cs-label {
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(26,26,26,.55); margin-bottom: 16px;
+    }
+    .cs-value {
+      font-size: clamp(22px, 2.1vw, 32px); font-weight: 400; color: #1a1a1a;
+      line-height: 1.15; letter-spacing: -.01em;
+    }
+
+    /* ══════════════════════════════
+       BODY — TWO-COLUMN GRID
+    ══════════════════════════════ */
+    .case-body {
+      padding: 0 var(--side);
+      background: #fff;
+    }
+    .case-body-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0 1px;
+      background: rgba(26,26,26,.08);
+      /* Full-bleed exactly like .case-stats above (cancels .case-body's own
+         side padding), so both grids share the same 4 column boundaries
+         and read as one continuous division running down the whole page.
+         Same border as .case-stats (left/right, same color/width) keeps
+         the outer edges of both grids pixel-identical — border-top is
+         skipped because .case-hero-lower's own border-bottom already
+         closes that seam (avoids a doubled/darker line there). */
+      margin: 0 calc(-1 * var(--side));
+      border: 1px solid rgba(26,26,26,.08);
+      border-top: none;
+    }
+
+    /* ══ SIDEBAR ══ */
+    .case-sidenav {
+      grid-column: 1 / 2;
+      background: #fff;
+      /* .case-body-inner is now full-bleed (flush to viewport edges), so
+         this column needs its own left inset to match the standard
+         page margin used everywhere else (breadcrumbs, headline, etc.) —
+         otherwise the anchor text sits flush against the screen edge. */
+      padding: 80px 0 0 var(--side);
+    }
+    .case-sidenav-sticky {
+      position: sticky;
+      /* Same top offset as .breadcrumbs' margin-top (84px) — the
+         established "clear the fixed nav" gap used everywhere else
+         on the page — so the pinned anchors sit with the same
+         breathing room as the rest of the content, not flush
+         against the header. */
+      top: 84px;
+      padding-top: 16px;
+      transition: opacity .4s ease, transform .4s cubic-bezier(.16,1,.3,1);
+    }
+    /* Crossfade out once the outcome section takes over — otherwise the
+       sidebar's own "Результат" link sits right next to the dark
+       section's own "Результат" label at the white/black boundary,
+       reading as a duplicate. Toggled by the sidebar-tracking script
+       below when the outcome section becomes active. */
+    .case-sidenav-sticky.csn-fade-out {
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+    }
+    .csn-links { list-style: none; }
+    .csn-links li { }
+    /* Anchor indicator — line sits under the link text itself (not a
+       leading dash), same grow-and-darken logic as the section heading's
+       underline, so both indicators read as one consistent language. */
+    .csn-links a {
+      display: block;
+      padding: 11px 0;
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(26,26,26,.32); text-decoration: none;
+      transition: color .2s;
+      position: relative;
+    }
+    .csn-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 4px;
+      width: 24px; height: 1px;
+      background: rgba(26,26,26,.18);
+      transition: width .3s cubic-bezier(.16,1,.3,1), background .2s;
+    }
+    .csn-links a:hover { color: rgba(26,26,26,.75); }
+    .csn-links a:hover::after { background: rgba(26,26,26,.5); }
+    .csn-links a.active { color: #1a1a1a; }
+    .csn-links a.active::after { width: 32px; background: #1a1a1a; }
+
+    /* ══ CONTENT SECTIONS ══ */
+    .case-sections {
+      grid-column: 2 / -1;
+      background: #fff;
+      padding: 80px 0 0 38px;
+    }
+    .case-section {
+      padding: 72px 0;
+      border-top: 1px solid rgba(26,26,26,.08);
+      position: relative;
+    }
+    .case-section:first-child {
+      padding-top: 0; border-top: none;
+    }
+    .sec-eyebrow {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 16px;
+    }
+    .sec-num {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.15em;
+      color: rgba(26,26,26,.55); text-transform: uppercase;
+    }
+    .sec-name {
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(26,26,26,.55);
+    }
+    .sec-rule {
+      flex: 1; height: 1px; background: rgba(26,26,26,.08);
+    }
+    /* Mobile-only section labels (01 Передумови, 02 Виклик, 03 Стратегія) —
+       substitute for the sidebar nav, which is hidden below 768px.
+       Hidden on desktop/tablet since the sidebar already gives that
+       context there. No .sec-rule in the markup, so no line to the right. */
+    .mobile-only-eyebrow { display: none; }
+    .sec-heading {
+      font-size: clamp(24px, 2.6vw, 34px);
+      font-weight: 700; line-height: 1.1; letter-spacing: -.01em;
+      color: #1a1a1a; margin-bottom: 26px; max-width: 540px;
+      position: relative;
+    }
+    .sec-body {
+      font-size: 16px; line-height: 1.88; color: rgba(26,26,26,.62);
+      max-width: 600px;
+    }
+    .sec-body p + p { margin-top: 18px; }
+
+    /* Detail rows — label + description blocks separated by hairlines,
+       used to break enumerated/structured content (e.g. multi-step
+       approaches) out of dense prose paragraphs. */
+    .detail-rows {
+      list-style: none;
+      max-width: 600px;
+      margin: 30px 0;
+      border-top: 1px solid rgba(26,26,26,.08);
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 8px 28px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(26,26,26,.08);
+    }
+    .detail-row-label {
+      font-size: 16px; font-weight: 700; line-height: 1.4;
+      color: #1a1a1a;
+    }
+    .detail-row-desc {
+      font-size: 16px; line-height: 1.65;
+      color: rgba(26,26,26,.62);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      margin: 44px 0;
+      padding: 28px 0 28px 28px;
+      border-left: 2px solid #1a1a1a;
+      font-size: 20px; font-weight: 400; line-height: 1.55;
+      color: #1a1a1a; font-style: italic; max-width: 520px;
+    }
+
+    /* Active sidebar link now also bolds (mirrors reference screenshot) */
+    .csn-links a.active { font-weight: 600; }
+
+    /* ══════════════════════════════
+       OUTCOME — full-bleed dark band
+    ══════════════════════════════ */
+    .case-outcome {
+      background: #111;
+      padding: 96px var(--side);
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      gap: 0 80px;
+      align-items: start;
+      /* full bleed — no extra CSS needed, it's outside .case-body */
+    }
+    /* Desktop only: line the dark band's columns up on the exact same
+       4-column full-bleed grid as .case-body-inner above it (label in
+       col 1 with the same var(--side) inset as .case-sidenav, content
+       starting at col 2 with the same 38px inset as .case-sections) —
+       instead of its own independent 196px/80px measurements, which
+       drift from the grid above at wide widths. */
+    @media (min-width: 1025px) {
+      .case-outcome {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        padding: 96px var(--side) 96px 0;
+      }
+      .outcome-label-col { grid-column: 1 / 2; padding-left: var(--side); }
+      .outcome-content { grid-column: 2 / -1; padding-left: 38px; }
+    }
+    .outcome-label-col { }
+    /* Same "anchor" look as the sidebar's .csn-links a (text + short
+       underline) instead of the old numbered eyebrow + full-width rule —
+       so the "Результат" label reads as the same kind of anchor, just
+       recoloured for the dark background. */
+    .outcome-label {
+      position: relative;
+      display: inline-block;
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.32);
+      padding-bottom: 18px;
+    }
+    .outcome-label::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 24px; height: 1px;
+      background: rgba(255,255,255,.18);
+    }
+
+    .outcome-content { max-width: 640px; }
+    .outcome-content .sec-heading {
+      color: #fff; font-size: clamp(28px, 3vw, 42px);
+      margin-bottom: 32px;
+    }
+    .outcome-content .sec-body { color: rgba(255,255,255,.55); }
+    .outcome-content .sec-body p + p { margin-top: 18px; }
+
+    /* Verdict stamp */
+    .verdict-stamp {
+      margin-top: 48px;
+      padding: 28px 36px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 2px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vs-label {
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+    }
+    .vs-text {
+      font-size: 18px; font-weight: 600; color: #fff; line-height: 1.3;
+    }
+    .vs-sub {
+      font-size: 12px; color: rgba(255,255,255,.42); margin-top: 2px;
+    }
+
+    /* ══════════════════════════════
+       OTHER CASES
+    ══════════════════════════════ */
+    .other-cases {
+      padding: 80px var(--side) 100px;
+    }
+    .oc-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 44px;
+    }
+    .oc-title {
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(26,26,26,.55);
+    }
+    /* Actual bordered pill button — same sizing/weight/tracking family as
+       .svc-cta-btn-outline / "Усі напрямки" on index.html, adapted for this
+       page's light background (dark border/text instead of white). The
+       earlier borderless text+arrow version read as an unstyled stray link
+       rather than a button, so give it a real outline + padding. */
+    .oc-all {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: clamp(13px, 1.2vw, 16px); font-weight: 500; letter-spacing: 0.04em;
+      color: #1a1a1a; text-decoration: none; white-space: nowrap;
+      border: 1px solid rgba(26,26,26,.25);
+      padding: clamp(10px, 1.2vw, 14px) 20px;
+      transition: background .2s, border-color .2s;
+    }
+    .oc-all:hover { background: rgba(26,26,26,.05); border-color: #1a1a1a; }
+    .oc-all .oc-all-arr {
+      display: inline-flex;
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .oc-all:hover .oc-all-arr { transform: translateX(4px); }
+    .oc-all .arr-icon { width: 16px; height: 16px; }
+    /* Simple stroke-only arrow icon (replaces the old "→" text glyph). */
+    .arr-icon { display: block; width: 12px; height: 12px; }
+    .oc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .oc-card {
+      background: #fff;
+      display: flex; flex-direction: column;
+      text-decoration: none; color: inherit;
+      transition: background .2s;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .6s ease calc(var(--d,0)*.08s),
+                  transform .6s cubic-bezier(.16,1,.3,1) calc(var(--d,0)*.08s),
+                  background .2s;
+    }
+    .oc-card.in { opacity: 1; transform: none; }
+    .oc-card:hover { background: #f4f4f4; }
+    .oc-card-img {
+      width: 100%; aspect-ratio: 16/9;
+      overflow: hidden; background: #ddd;
+    }
+    .oc-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s cubic-bezier(.16,1,.3,1);
+      display: block;
+    }
+    .oc-card:hover .oc-card-img img { transform: scale(1.04); }
+    .oc-card-body { padding: 28px 28px 32px; flex: 1; display: flex; flex-direction: column; }
+    .oc-card-tag {
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(26,26,26,.55); margin-bottom: 14px;
+    }
+    .oc-card-title {
+      font-size: 18px; font-weight: 600; line-height: 1.25;
+      color: #1a1a1a; flex: 1; margin-bottom: 20px;
+    }
+    .oc-card-result {
+      display: inline-flex; align-items: center; align-self: flex-start;
+      font-size: 12px; text-transform: uppercase;
+      color: #E5623E; font-weight: 500;
+      background: rgba(229,98,62,.1);
+      border: 1px solid rgba(229,98,62,.35);
+      border-radius: 2px;
+      padding: 6px 12px;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    .site-footer {
+      background: #111; color: #fff; overflow: hidden;
+      position: relative; z-index: 10;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 340px 1fr 1fr 1fr 1fr;
+      gap: 0 56px;
+      padding: 52px var(--side) 56px;
+    }
+    .footer-brand { display: flex; align-items: flex-start; }
+    .footer-logo-icon { filter: invert(1); margin-top: 2px; }
+    .footer-brand .logo-name { color: #fff; }
+    .footer-brand .logo-sub { color: rgba(255,255,255,.3); }
+    .footer-col { display: flex; flex-direction: column; }
+    .footer-col-label { font-size: 12px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 16px; }
+    .footer-col a, .footer-col span { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.6); text-decoration: none; line-height: 2; transition: color .2s; }
+    .footer-col a:hover, .footer-col a:focus, .footer-col a:active { color: #fff; }
+    .footer-big-word { display: flex; justify-content: space-between; align-items: flex-end; overflow: hidden; padding: 0 8px; line-height: .82; margin-top: 80px; }
+    .fbw-letter { font-family: 'Geologica', sans-serif; font-weight: 800; color: #fff; display: block; transform: translateY(115%); transition: transform .9s cubic-bezier(.16,1,.3,1) calc(var(--i)*.07s); user-select: none; }
+    .site-footer.in .fbw-letter { transform: translateY(0); }
+
+    /* ══════════════════════════════
+       REVEAL UTILITY
+    ══════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .32s; }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .case-headline { font-size: clamp(34px, 4.5vw, 60px); }
+      .case-hero-meta { padding: 48px var(--side) 36px; }
+      .case-hero-lower { padding: 0 var(--side) 0; }
+      .case-stats { grid-template-columns: repeat(2, 1fr); }
+      .case-stat { padding: 32px 28px; }
+      .cs-value { font-size: 22px; }
+      .case-body-inner { grid-template-columns: 160px 1fr; gap: 0 48px; background: none; margin: 0; border: none; }
+      .case-sections { padding-left: 0; }
+      .oc-grid { grid-template-columns: repeat(2, 1fr); }
+      .case-outcome { grid-template-columns: 140px 1fr; gap: 0 48px; padding: 72px var(--side); }
+    }
+
+    @media (max-width: 768px) {
+      body { cursor: auto; overflow-wrap: break-word; word-break: break-word; }
+      #cursor { display: none !important; }
+
+      .breadcrumbs { padding: 0 var(--side); margin-top: 72px; }
+      .case-hero-image { height: 50vw; min-height: 200px; }
+      .case-hero-meta { padding: 32px var(--side) 28px; overflow: hidden; }
+      .case-headline { font-size: 32px; }
+      .case-hero-lower {
+        padding: 0 var(--side) 0;
+        overflow: hidden;
+      }
+      .case-intro { font-size: 16px; margin-top: 20px; }
+      .case-stats { grid-template-columns: repeat(2, 1fr); margin: 0 -24px; }
+      .case-stat { padding: 24px 20px; }
+      .cs-label { margin-bottom: 14px; }
+      .cs-value { font-size: 18px; max-width: 100%; overflow-wrap: break-word; }
+      .case-body { padding: 0 var(--side); }
+      .case-body-inner { grid-template-columns: 1fr; gap: 0; background: none; margin: 0; border: none; }
+      .case-sidenav { display: none; }
+      .case-sections { grid-column: 1; padding-left: 0; }
+      .mobile-only-eyebrow { display: flex; }
+      .sec-heading { font-size: clamp(20px, 6vw, 28px); }
+      .sec-body { font-size: 14px; }
+      .detail-row { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+      .detail-row-label, .detail-row-desc { font-size: 14px; }
+      .pull-quote { font-size: 16px; padding: 20px 0 20px 20px; margin: 28px 0; }
+      .case-outcome {
+        grid-template-columns: 1fr;
+        padding: 60px var(--side);
+        gap: 32px;
+        overflow: hidden;
+      }
+      .outcome-content .sec-heading { font-size: clamp(20px, 6vw, 28px); }
+      .verdict-stamp { padding: 20px 24px; width: 100%; box-sizing: border-box; }
+      .vs-text { font-size: 16px; }
+      .other-cases { padding: 60px var(--side) 80px; }
+      .oc-grid { grid-template-columns: 1fr; }
+      .oc-card-body { padding: 20px 20px 24px; }
+      .oc-card-title { font-size: 16px; }
+
+      /* Footer — single column so narrow address/hours text (e.g. "офіс 4,
+         1 поверх") gets its own full-width line instead of being squeezed
+         against the fixed 340px desktop grid. */
+      .footer-top { grid-template-columns: 1fr; gap: 28px; padding: 36px var(--side) 40px; }
+      .footer-big-word { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <script src="transitions.js"></script>
+
+  <!-- Nav: filled by header.js -->
+  <nav class="nav"></nav>
+
+  <!-- ══ BREADCRUMBS ══ -->
+  <nav class="breadcrumbs" aria-label="Навігація">
+    <a href="spravy.html">Справи</a>
+    <span class="bc-sep">/</span>
+    <!-- [CASE_TITLE] — short version for breadcrumb -->
+    <span class="bc-current">Корпоративний спір між акціонерами</span>
+  </nav>
+
+  <!-- ══ HERO META — now above the photo ══ -->
+  <div class="case-hero-meta">
+    <div class="case-meta-top reveal">
+      <!-- [CASE_VERDICT] -->
+      <div class="case-verdict-tag">Позов задоволено</div>
+    </div>
+    <!-- [CASE_TITLE] — full headline -->
+    <h1 class="case-headline reveal reveal-delay-1">
+      Корпоративний спір<br>між акціонерами
+    </h1>
+    <!-- [CASE_INTRO] -->
+    <p class="case-intro reveal reveal-delay-2">
+      Представлення виробничої компанії у багатосторонньому спорі між
+      акціонерами щодо захисту активів, оскарження незаконних корпоративних
+      рішень та реструктуризації системи управління.
+    </p>
+  </div>
+
+  <!-- ══ HERO IMAGE ══ -->
+  <div class="case-hero-image" id="caseHeroImg">
+    <!-- [CASE_IMAGE] — swap src for each case -->
+    <img
+      id="heroParallaxImg"
+      src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656390/portrait-woman-judge-international-day-women-judges_tk2lcx_qs2ush.webp"
+      alt="[CASE_IMAGE_ALT] — коротко опишіть, що на фото"
+    />
+  </div>
+
+  <!-- ══ HERO LOWER — case stats ══ -->
+  <div class="case-hero-lower">
+    <div class="case-stats">
+      <!-- [CASE_STATS] — adjust as needed -->
+      <div class="case-stat reveal">
+        <div class="cs-label">Сфера права</div>
+        <div class="cs-value">Господарське · Корпоративне</div>
+      </div>
+      <div class="case-stat reveal">
+        <div class="cs-label">Тривалість</div>
+        <div class="cs-value">14 місяців</div>
+      </div>
+      <div class="case-stat reveal">
+        <div class="cs-label">Інстанції</div>
+        <div class="cs-value">3 судові інстанції</div>
+      </div>
+      <div class="case-stat reveal">
+        <div class="cs-label">Результат</div>
+        <div class="cs-value">Активи захищено. Угода підписана.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BODY: SIDEBAR + SECTIONS ══ -->
+  <div class="case-body">
+    <div class="case-body-inner">
+
+      <!-- Sidebar navigation -->
+      <aside class="case-sidenav" aria-label="Розділи справи">
+        <div class="case-sidenav-sticky">
+          <ul class="csn-links">
+            <li><a href="#background" class="csn-link">Передумови</a></li>
+            <li><a href="#challenge" class="csn-link">Виклик</a></li>
+            <li><a href="#strategy" class="csn-link">Стратегія</a></li>
+            <li><a href="#outcome" class="csn-link">Результат</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <div class="case-sections">
+
+        <!-- ── 01 Background ── -->
+        <section class="case-section reveal" id="background">
+          <!-- Mobile-only label (sidebar nav is hidden below 768px) -->
+          <div class="sec-eyebrow mobile-only-eyebrow">
+            <span class="sec-num">01</span>
+            <span class="sec-name">Передумови</span>
+          </div>
+          <!-- [SECTION_HEADING] -->
+          <h2 class="sec-heading">Контекст та ситуація клієнта</h2>
+          <!-- [SECTION_BODY] -->
+          <div class="sec-body">
+            <p>
+              Клієнт — виробнича компанія з часткою ринку у виробництві
+              будівельних матеріалів. Між трьома групами акціонерів виник
+              тривалий корпоративний конфлікт щодо розподілу прибутку та
+              контролю над операційним управлінням.
+            </p>
+            <p>
+              Конфлікт супроводжувався взаємними позовами, спробами
+              незаконного виведення активів та паралізуванням роботи
+              наглядової ради. Компанія фактично зупинила операційну
+              діяльність на фоні судових блокувань.
+            </p>
+          </div>
+        </section>
+
+        <!-- ── 02 Challenge ── -->
+        <section class="case-section reveal" id="challenge">
+          <div class="sec-eyebrow mobile-only-eyebrow">
+            <span class="sec-num">02</span>
+            <span class="sec-name">Виклик</span>
+          </div>
+          <!-- [SECTION_HEADING] -->
+          <h2 class="sec-heading">Правова складність і ризики</h2>
+          <!-- [SECTION_BODY] -->
+          <div class="sec-body">
+            <p>
+              Справа мала кілька рівнів правової складності. Одна з груп
+              акціонерів вже встигла перереєструвати частину активів на
+              підставі оспорюваних рішень загальних зборів. Паралельно велись
+              провадження в різних судових інстанціях.
+            </p>
+            <p>
+              Ключовим ризиком була загроза примусового ліквідаційного продажу
+              майна компанії в ході виконавчого провадження, ініційованого
+              третьою стороною конфлікту.
+            </p>
+          </div>
+
+          <!-- Pull quote — highlight the core legal tension -->
+          <blockquote class="pull-quote">
+            <!-- [PULL_QUOTE] -->
+            «Активи вже були перереєстровані. Часу на класичне судове провадження
+            просто не залишалось.»
+          </blockquote>
+        </section>
+
+        <!-- ── 03 Strategy ── -->
+        <section class="case-section reveal" id="strategy">
+          <div class="sec-eyebrow mobile-only-eyebrow">
+            <span class="sec-num">03</span>
+            <span class="sec-name">Стратегія</span>
+          </div>
+          <!-- [SECTION_HEADING] -->
+          <h2 class="sec-heading">Правовий підхід і методологія</h2>
+          <!-- [SECTION_BODY] -->
+          <div class="sec-body">
+            <p>
+              Ми розробили трирівневу правову стратегію, що діяла
+              одночасно в судовій, процесуальній та переговорній площинах.
+            </p>
+          </div>
+
+          <ul class="detail-rows">
+            <li class="detail-row">
+              <span class="detail-row-label">Рівень 1 — Негайні заходи</span>
+              <span class="detail-row-desc">Забезпечувальні заходи для зупинення виконання спірних рішень та арешт майна у рамках судового провадження.</span>
+            </li>
+            <li class="detail-row">
+              <span class="detail-row-label">Рівень 2 — Оскарження рішень</span>
+              <span class="detail-row-desc">Системне оскарження неправомірних корпоративних рішень та реєстраційних дій в усіх трьох судових інстанціях.</span>
+            </li>
+            <li class="detail-row">
+              <span class="detail-row-label">Рівень 3 — Медіація</span>
+              <span class="detail-row-desc">Паралельні переговори з медіаційним посередником для позасудового врегулювання між акціонерними групами.</span>
+            </li>
+          </ul>
+
+          <div class="sec-body">
+            <p>
+              Такий підхід дав змогу зберегти активи компанії ще під час
+              судового розгляду, не чекаючи остаточного рішення.
+            </p>
+          </div>
+        </section>
+
+      </div><!-- /.case-sections -->
+    </div><!-- /.case-body-inner -->
+  </div><!-- /.case-body -->
+
+  <!-- ══ OUTCOME — full-bleed dark ══ -->
+  <div class="case-outcome" id="outcome">
+    <div class="outcome-label-col">
+      <span class="outcome-label reveal">Результат</span>
+    </div>
+    <div class="outcome-content reveal">
+      <!-- [OUTCOME_HEADING] -->
+      <h2 class="sec-heading">Активи захищено. Корпоративну структуру відновлено.</h2>
+      <!-- [OUTCOME_BODY] -->
+      <div class="sec-body">
+        <p>
+          Господарський апеляційний суд скасував спірні рішення загальних
+          зборів та визнав реєстраційні дії незаконними. Активи компанії
+          повернуто попередньому власнику.
+        </p>
+        <p>
+          За результатами медіаційного процесу між трьома групами акціонерів
+          підписано акціонерну угоду, яка врегулювала порядок управління,
+          розподілу прибутку та виходу з бізнесу.
+        </p>
+      </div>
+
+      <!-- Verdict stamp -->
+      <div class="verdict-stamp">
+        <!-- [VERDICT_STAMP] -->
+        <div class="vs-label">Підсумок справи</div>
+        <div class="vs-text">Активи захищено. Акціонерна угода підписана.</div>
+        <div class="vs-sub">Господарський апеляційний суд · 2024</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OTHER CASES ══ -->
+  <section class="other-cases">
+    <div class="oc-header">
+      <div class="oc-title">Інші справи</div>
+      <a href="spravy.html" class="oc-all"><span class="oc-all-text">Всі справи</span> <span class="oc-all-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+    <div class="oc-grid" id="ocGrid">
+
+      <!-- [OTHER_CASE_1] -->
+      <a href="sprava-template.html" class="oc-card" style="--d:0">
+        <div class="oc-card-img">
+          <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656390/portrait-woman-judge-international-day-women-judges_tk2lcx_qs2ush.webp" alt="[OTHER_CASE_1_TITLE]" loading="lazy" />
+        </div>
+        <div class="oc-card-body">
+          <div class="oc-card-tag">Кримінальне право · 2024</div>
+          <div class="oc-card-title">Виправдання у справі про шахрайство в особливо великих розмірах</div>
+          <div class="oc-card-result">Виправдувальний вирок</div>
+        </div>
+      </a>
+
+      <!-- [OTHER_CASE_2] -->
+      <a href="sprava-template.html" class="oc-card" style="--d:1">
+        <div class="oc-card-img">
+          <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656390/portrait-woman-judge-international-day-women-judges_tk2lcx_qs2ush.webp" alt="[OTHER_CASE_2_TITLE]" loading="lazy" />
+        </div>
+        <div class="oc-card-body">
+          <div class="oc-card-tag">Господарське право · 2024</div>
+          <div class="oc-card-title">Стягнення 8,7 млн грн за невиконання договору постачання</div>
+          <div class="oc-card-result">Позов задоволено повністю</div>
+        </div>
+      </a>
+
+      <!-- [OTHER_CASE_3] -->
+      <a href="sprava-template.html" class="oc-card" style="--d:2">
+        <div class="oc-card-img">
+          <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1786656390/portrait-woman-judge-international-day-women-judges_tk2lcx_qs2ush.webp" alt="[OTHER_CASE_3_TITLE]" loading="lazy" />
+        </div>
+        <div class="oc-card-body">
+          <div class="oc-card-tag">Нерухомість · 2023</div>
+          <div class="oc-card-title">Скасування незаконного будівельного дозволу на землях клієнта</div>
+          <div class="oc-card-result">Право власності захищено</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- SCROLL CTA -->
+  <div class="cta-scene" id="ctaScene">
+    <div class="cta-sticky" id="ctaSticky">
+      <div class="cta-bg-text">КОНСУЛЬТАЦІЯ</div>
+      <div class="cta-photo-img">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789930867/fa486f37-a5b8-4f7a-9ad0-3c1c91a139ca_m5blsp.png" alt="" loading="lazy" />
+      </div>
+      <div class="cta-content" id="ctaContent">
+        <h2>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0s">Зв'яжіться</span></span>
+          <span class="cta-rl-outer"><span class="cta-rl-inner" style="--d:0.1s">з нами</span></span>
+        </h2>
+        <a href="kontakty.html" class="cta-outline-btn" id="ctaBtn">Отримати консультацію</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer" id="siteFooter"></footer>
+
+  <script src="footer.js"></script>
+  <script src="cta.js"></script>
+
+  <script>
+  /* ── Scroll reveals ── */
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ── Hero parallax ──
+     RAF-throttled (matches cta.js's own scroll-listener pattern) so this
+     doesn't compete with cta.js on the main thread during scroll. Left
+     un-throttled, this and the sidebar tracker below were firing on every
+     native scroll event alongside cta.js's handler; on mobile that extra
+     per-frame work was enough to make the scroll handler lag behind the
+     actual scroll position, so the CTA's position:fixed sticky (whose
+     translateY offset is recomputed from scroll position every frame)
+     desynced and visibly jumped/lost its pin instead of tracking smoothly. */
+  (function () {
+    var img = document.getElementById('heroParallaxImg');
+    if (!img) return;
+    var ticking = false;
+    function apply() {
+      var s = window.scrollY;
+      img.style.transform = 'translateY(' + (s * 0.28).toFixed(1) + 'px)';
+      ticking = false;
+    }
+    function onScroll() {
+      if (!ticking) { requestAnimationFrame(apply); ticking = true; }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+
+  /* ── Sidebar active section tracking (RAF-throttled — see note above) ── */
+  (function () {
+    var links = document.querySelectorAll('.csn-link');
+    var sectionIds = ['background', 'challenge', 'strategy', 'outcome'];
+    var sections = sectionIds.map(function (id) { return document.getElementById(id); });
+    var ticking = false;
+
+    function getActive() {
+      /* A section only "counts" once its top has scrolled up past this many
+         px from the viewport top. The old fixed 160px meant a section's
+         heading could already be fully visible and read halfway down the
+         screen while the sidebar still showed the *previous* link as
+         active — it only switched once the next section's top nearly
+         reached the very top edge. Tying the line to a third of the
+         viewport height instead makes the anchor update as soon as the
+         section is genuinely on screen, not almost scrolled past. */
+      var lead = window.innerHeight * 0.35;
+      var active = -1;
+      sections.forEach(function (sec, i) {
+        if (!sec) return;
+        if (sec.getBoundingClientRect().top <= lead) active = i;
+      });
+      return active;
+    }
+
+    function update() {
+      var a = getActive();
+      links.forEach(function (link, i) {
+        link.classList.toggle('active', i === a);
+      });
+      // Mirror the same active state onto the section itself (still used
+      // by the sidebar dash indicator).
+      sections.forEach(function (sec, i) {
+        if (sec) sec.classList.toggle('active', i === a);
+      });
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  })();
+
+  /* ── Sidebar crossfade near outcome ──
+     Uses IntersectionObserver against the actual on-screen position of
+     #outcome (with a small 40px rootMargin lead) instead of a hand-rolled
+     "distance to go" calculation — the earlier version compared the
+     outcome section's distance to a full viewport-height-sized threshold,
+     which falsely fired as soon as the *remaining page* was shorter than
+     one screen (e.g. while still at the top of the short Strategy
+     section), hiding the sidebar far too early. This only reacts once
+     the outcome section is genuinely about to enter the viewport. */
+  (function () {
+    var sidenavSticky = document.querySelector('.case-sidenav-sticky');
+    var outcomeEl = document.getElementById('outcome');
+    if (!sidenavSticky || !outcomeEl || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        sidenavSticky.classList.toggle('csn-fade-out', entry.isIntersecting);
+      });
+    }, { rootMargin: '0px 0px 40px 0px', threshold: 0 });
+    io.observe(outcomeEl);
+  })();
+
+  /* ── Other cases reveal ── */
+  (function () {
+    var cards = document.querySelectorAll('.oc-card');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (c) { io.observe(c); });
+  })();
+
+  /* ── Footer reveal ── */
+  (function () {
+    var footer = document.getElementById('siteFooter');
+    if (!footer) return;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) footer.classList.add('in'); });
+    }, { threshold: 0.1 }).observe(footer);
+  })();
+  </script>
+
+  <script src="smooth-scroll.js"></script>
+  <script src="header.js"></script>
+  <script src="char-hover.js"></script>
+  <script src="lead-form.js"></script>
+  <script src="nav.js"></script>
+  <script src="spin-cursor.js"></script>
+  <script src="cursor.js"></script>
+  <script src="footer-word.js"></script>
+</body>
+</html>

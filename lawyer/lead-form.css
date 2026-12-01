@@ -1,0 +1,238 @@
+/* ══════════════════════════════════════════════════
+   LEAD FORM — popup modal (ім'я, прізвище, телефон)
+   Injected by lead-form.js on every page.
+══════════════════════════════════════════════════ */
+
+.lf-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17,17,17,.55);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+.lf-overlay.lf-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .3s ease, visibility 0s linear 0s;
+}
+
+.lf-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 48px 40px 40px;
+  position: relative;
+  transform: translateY(16px) scale(.98);
+  transition: transform .35s cubic-bezier(.16,1,.3,1);
+}
+.lf-overlay.lf-open .lf-modal { transform: translateY(0) scale(1); }
+
+.lf-close {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 32px; height: 32px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(26,26,26,.5);
+  transition: color .2s;
+}
+.lf-close:hover { color: #1a1a1a; }
+.lf-close svg { width: 15px; height: 15px; }
+
+.lf-eyebrow {
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(26,26,26,.4);
+  margin-bottom: 14px;
+}
+.lf-title {
+  font-family: 'Geologica', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: #1a1a1a;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.lf-subtitle {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(26,26,26,.55);
+  margin-bottom: 30px;
+}
+
+.lf-field { margin-bottom: 18px; }
+.lf-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(26,26,26,.45);
+  margin-bottom: 8px;
+}
+.lf-input {
+  display: block;
+  width: 100%;
+  font-family: 'Geologica', sans-serif;
+  font-weight: 350;
+  font-size: 16px;
+  color: #1a1a1a;
+  border: 1px solid rgba(26,26,26,.16);
+  border-radius: 0;
+  padding: 13px 14px;
+  background: #fff;
+  transition: border-color .2s;
+  box-sizing: border-box;
+}
+.lf-input:focus { outline: none; border-color: #1a1a1a; }
+.lf-input.lf-error { border-color: #c0392b; }
+.lf-input::placeholder {
+  color: rgba(26,26,26,.32);
+  font-weight: 350;
+}
+
+.lf-field-msg {
+  font-size: 12px;
+  color: #c0392b;
+  margin-top: 6px;
+  display: none;
+}
+.lf-field-msg.lf-show { display: block; }
+
+.lf-submit {
+  width: 100%;
+  border: 1px solid #1a1a1a;
+  background: #1a1a1a;
+  color: #fff;
+  font-family: 'Geologica', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  padding: 15px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: background .2s, opacity .2s;
+}
+.lf-submit:hover { background: #333; }
+.lf-submit:disabled { opacity: .5; cursor: default; }
+.lf-submit.lf-loading {
+  color: transparent;
+  position: relative;
+}
+.lf-submit.lf-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 16px; height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: lf-spin .7s linear infinite;
+}
+@keyframes lf-spin { to { transform: rotate(360deg); } }
+
+.lf-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(26,26,26,.4);
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* Success state */
+.lf-success { display: none; text-align: center; padding: 12px 0 36px; }
+.lf-success.lf-show { display: block; }
+.lf-success-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+}
+.lf-success-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+}
+.lf-success-text {
+  font-size: 14px;
+  color: rgba(26,26,26,.55);
+  line-height: 1.55;
+}
+
+.lf-header.lf-hide,
+.lf-form.lf-hide { display: none; }
+
+/* Dot cursor works the same inside the modal as everywhere else on the
+   site: shown (via cursor.js) on hover over .lf-close/.lf-submit (both
+   <button>, already matched by cursor.js's SEL), native cursor elsewhere
+   (e.g. text inputs). Any stale state left over from clicking the trigger
+   button is cleared in openModal() itself. */
+
+/* Subpages (praktyka/kontakty/pro-nas/spravy/sprava-template) use a
+   different custom cursor — spin-cursor.js's rotating-dashes #cursor —
+   instead of the dot. It forces the native cursor off everywhere
+   (`*{cursor:none!important}`), so it was showing spinning over the modal's
+   fields with nothing to replace it. Hide it while the modal is open and
+   bring back a normal native cursor inside the modal instead. */
+body.lf-modal-open #cursor { opacity: 0 !important; }
+body.lf-modal-open .lf-overlay * { cursor: auto !important; }
+body.lf-modal-open .lf-close,
+body.lf-modal-open .lf-submit { cursor: pointer !important; }
+
+/* Mobile — bottom sheet instead of a centered floating card: anchored to
+   the bottom edge, full width, square top edge, slides up from below.
+   (The old centered card left dead gray space above/below and could clip
+   its own bottom content off-screen on short phones.) */
+@media (max-width: 768px) {
+  .lf-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .lf-modal {
+    width: 100%;
+    max-width: none;
+    max-height: 88vh;
+    border-radius: 0;
+    padding: 36px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(100%);
+    transition: transform .4s cubic-bezier(.16,1,.3,1);
+  }
+  .lf-overlay.lf-open .lf-modal { transform: translateY(0); }
+
+  /* Drag-handle affordance, standard bottom-sheet convention. */
+  .lf-modal::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(26,26,26,.15);
+  }
+}
+
+@media (max-width: 480px) {
+  .lf-modal { padding: 32px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
+}

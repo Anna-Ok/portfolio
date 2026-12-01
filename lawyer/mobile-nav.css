@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════
+   MOBILE NAV — hamburger + overlay
+   Shared across all pages
+═══════════════════════════════════ */
+
+/* Hamburger button — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 201;
+  flex-shrink: 0;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: #1a1a1a;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+.nav--on-dark .nav-hamburger span { background: #fff; }
+
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Overlay background is always light — force dark logo/× regardless of
+   .nav--on-dark (which may still be set from the hero section underneath) */
+body:has(.nav-mobile-overlay.open) .nav .logo-name,
+body:has(.nav-hamburger.open) .nav .logo-name { color: #1a1a1a !important; }
+body:has(.nav-mobile-overlay.open) .nav .logo-icon,
+body:has(.nav-hamburger.open) .nav .logo-icon { filter: none !important; }
+body:has(.nav-mobile-overlay.open) .nav-hamburger span,
+body:has(.nav-hamburger.open) .nav-hamburger span { background: #1a1a1a !important; }
+
+/* Full-screen overlay */
+.nav-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: #ededed;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.nav-mobile-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.nav-mobile-overlay a {
+  font-family: 'Geologica', sans-serif;
+  font-size: 38px;
+  font-weight: 300;
+  color: #1a1a1a;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transform: translateY(14px);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  line-height: 1;
+}
+.nav-mobile-overlay.open a {
+  transform: translateY(0);
+  opacity: 1;
+}
+.nav-mobile-overlay.open a:nth-child(1) { transition-delay: 0.04s; }
+.nav-mobile-overlay.open a:nth-child(2) { transition-delay: 0.09s; }
+.nav-mobile-overlay.open a:nth-child(3) { transition-delay: 0.14s; }
+.nav-mobile-overlay.open a:nth-child(4) { transition-delay: 0.19s; }
+.nav-mobile-overlay.open a:nth-child(5) { transition-delay: 0.24s; }
+.nav-mobile-overlay.open a:nth-child(6) { transition-delay: 0.30s; }
+.nav-mobile-overlay a.active { opacity: 0.38; }
+.nav-mobile-overlay.open a.active { opacity: 0.38; }
+.nav-mobile-overlay a.nav-cta {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  border: 1px solid rgba(26, 26, 26, 0.38);
+  padding: 16px 32px !important;
+  margin: 0 !important;
+  margin-top: 12px !important;
+}
+
+/* ═══════════════════════════════════
+   TABLET — hamburger + footer 3-col
+═══════════════════════════════════ */
+@media (max-width: 1024px) {
+  .nav-links { display: none !important; }
+  .nav-hamburger { display: flex; }
+  .nav { padding: 18px clamp(20px, 3vw, 40px) !important; }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr 1fr !important;
+    gap: 40px 32px !important;
+    padding: 44px clamp(24px, 3vw, 58px) 40px !important;
+  }
+
+  /* Hide mouse cursor effects — no pointer on touch/tablet */
+  body { cursor: auto !important; }
+  #cursor { display: none !important; }
+}
+
+/* ═══════════════════════════════════
+   MOBILE — logo on top, 2×2 footer below, no big word
+═══════════════════════════════════ */
+@media (max-width: 768px) {
+  .nav { padding: 20px 24px !important; }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 32px 24px !important;
+    padding: 40px 24px !important;
+  }
+  .footer-brand {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 8px !important;
+  }
+  .footer-col span.footer-col-label {
+    font-size: 10px !important;
+    letter-spacing: 0.14em !important;
+    margin-bottom: 12px !important;
+  }
+  .footer-col a, .footer-col span {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+  .footer-big-word { display: none !important; }
+}

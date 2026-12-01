@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пономаренко Вікторія — Адвокатська канцелярія у Павлограді</title>
+  <meta name="description" content="Адвокатська канцелярія Пономаренко Вікторія — захист прав людей і бізнесу у Павлограді. Військове, цивільне, сімейне право та інші практики. Безкоштовна консультація." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="logo-spin.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:site_name" content="Пономаренко Вікторія — Адвокатська канцелярія" />
+  <meta property="og:title" content="Пономаренко Вікторія — Адвокатська канцелярія у Павлограді" />
+  <meta property="og:description" content="Захист прав людей і бізнесу у Павлограді. Військове, цивільне, сімейне право та інші практики. Безкоштовна консультація." />
+  <!-- TODO: замінити YOUR-DOMAIN.com на реальний домен сайту -->
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/index.html" />
+  <!-- TODO: додати зображення-прев'ю 1200×630 px -->
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Analytics -->
+  <!-- TODO: вставити сюди код GA4 (gtag.js) -->
+  <!-- TODO: вставити сюди код Meta Pixel -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV@100..900,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="nav.css" />
+  <link rel="stylesheet" href="mobile-nav.css" />
+  <link rel="stylesheet" href="lead-form.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --side: max(clamp(24px, 3vw, 58px), calc((100vw - 1628px) / 2));
+    }
+    /* Sitewide mobile side padding — 16px instead of the desktop-scaled
+       clamp's 24px floor. :root has higher specificity than a plain
+       `body { --side: ... }` declaration, so this wins regardless of
+       where each page originally sets the variable. */
+    @media (max-width: 768px) {
+      :root { --side: 16px; }
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      background: #ededed;
+      font-family: 'Geologica', sans-serif;
+      font-optical-sizing: auto;
+      cursor: none;
+      overflow-x: clip;
+    }
+
+    /* ══════════════════════════════
+       SECTION 1 — HERO
+    ══════════════════════════════ */
+    .hero-wrap {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+    /* Dashed cross-hair lines */
+    .hero-line-v {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 0;
+      border-left: 1px dashed rgba(26,26,26,0.25);
+      pointer-events: none;
+      z-index: 2;
+      will-change: left;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    .hero-line-h {
+      position: absolute;
+      left: 0; right: 0;
+      height: 0;
+      border-top: 1px dashed rgba(26,26,26,0.25);
+      pointer-events: none;
+      z-index: 2;
+      will-change: top;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Labels that ride the horizontal line */
+    .hero-label-l,
+    .hero-label-r {
+      position: absolute;
+      transform: translateY(calc(-100% - 10px));
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.55);
+      pointer-events: none;
+      z-index: 3;
+      white-space: nowrap;
+      will-change: top;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    .hero-label-l { left: max(58px, 4vw); }
+    .hero-label-r { right: max(58px, 4vw); }
+    .hero-line-v.hidden,
+    .hero-line-h.hidden,
+    .hero-label-l.hidden,
+    .hero-label-r.hidden { opacity: 0; }
+
+    /* Floating image at cursor intersection */
+    /* Mobile-only elements hidden on desktop */
+    .hero-mobile-photo, .hero-mobile-btn,
+    .hero-mobile-caption, .hero-mobile-title,
+    .hero-mobile-gap { display: none; }
+
+    .hero-float-img {
+      position: absolute;
+      height: auto !important;
+      width: 374px;
+      height: 264px;
+      pointer-events: none;
+      z-index: 5;
+      will-change: left, top;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    .hero-float-img.hidden { opacity: 0; }
+    .hero-float-photos {
+      position: relative;
+      width: 286px;
+      height: 204px;
+      overflow: hidden;
+    }
+    .hero-float-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute; top: 0; left: 0;
+      object-fit: cover;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    .hero-float-caption {
+      padding: 10px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hero-float-caption-top {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.55);
+    }
+
+    /* ── HERO LAYOUT ── */
+    .hero-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 0 var(--side) clamp(36px, 2.8vw, 54px); /* резинові відступи */
+      pointer-events: none;
+      z-index: 6;
+    }
+    .hero-title {
+      font-family: 'Geologica', sans-serif;
+      /* Capped at the site's max content width (1628px, same reference
+         --side uses) — 7.5vw of 1628px ≈ 122px. Beyond that width the
+         page itself stops stretching (content stays centered at 1628px),
+         so the title shouldn't keep growing past what it looks like at
+         that width either — it was uncapped before and became huge/
+         overlapped the hero photo on ultra-wide screens. */
+      font-size: clamp(56px, 7.5vw, 122px);
+      font-weight: 300;
+      color: #1a1a1a;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 0.15s forwards;
+    }
+    .hero-title-l1 { display: block; text-align: left; margin-left: -0.07em; }
+    .hero-title-l2 {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-title-l2-text { text-align: right; line-height: 1; padding-bottom: 0.1em; white-space: nowrap; }
+    .hero-lower {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+      opacity: 0;
+      animation: fadeIn 1s 0.3s forwards;
+      pointer-events: all;
+      z-index: 6;
+    }
+    .hero-sub {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(26,26,26,0.5);
+      max-width: 340px;
+      line-height: 1.72;
+      flex-shrink: 0;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      pointer-events: all;
+      flex-shrink: 0;
+    }
+    .btn-pill {
+      display: inline-block;
+      border-radius: 0;
+      background: #e85d26;
+      color: #fff;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 20px 28px;
+      transition: background 0.2s;
+      text-transform: none;
+    }
+    .btn-pill:hover { background: #cf4e1a; }
+    .hero-scroll-hint {
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      color: rgba(26,26,26,0.4);
+      max-width: none;
+      line-height: 1.6;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════
+       SECTION 2 — SPLIT GROW
+       About fills viewport, FAQ peek sits at 76vh.
+       Thin dark line at 76% grows both ways —
+       pushing about up, FAQ peek down.
+    ══════════════════════════════ */
+    .grow-scene {
+      /* height set dynamically via JS (300vh + card travel) */
+      position: relative;
+    }
+    .grow-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    /* About panel — full viewport, slides up during grow */
+    .grow-about {
+      position: absolute;
+      inset: 0;
+      background: #ededed;
+      will-change: transform;
+      z-index: 1;
+    }
+    /* FAQ peek — starts at 76vh, slides down during grow */
+    .grow-faq-peek {
+      position: absolute;
+      top: 76%;
+      left: 0; right: 0; bottom: 0;
+      background: #ededed;
+      padding: clamp(60px, 6.25vw, 120px) var(--side) 0;
+      will-change: transform;
+      z-index: 2;
+    }
+    /* The growing dark line — grows from the 76vh origin */
+    .grow-dark {
+      position: absolute;
+      left: 0; right: 0;
+      background: #111;
+      z-index: 3;
+      height: 2px;
+      opacity: 0;
+      will-change: height, top, opacity;
+    }
+
+    /* Title that appears inside the dark panel — only after dark is full-screen */
+    .grow-dark-title {
+      position: absolute;
+      /* Floor was 48px — on common laptop/DevTools heights (~700-1100px)
+         7vh lands around 50-77px, which sits inside the nav's own height
+         (~66-86px incl. logo), so the eyebrow visually collided with the
+         logo mark. Raise the floor above the nav's max height with room
+         to breathe. */
+      top: clamp(110px, 9vh, 140px);
+      /* Was its own independent clamp() capped at 120px — on wide screens
+         (2000px+) that landed well left of var(--side) (186px at 2000px,
+         growing further beyond), so this title drifted out of alignment
+         with every other section's edge (nav, hero, cards...). Use the
+         same shared guide as the rest of the page instead. */
+      left: var(--side);
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .grow-dark-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .gdt-eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 12px;
+    }
+    .gdt-heading {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 300;
+      color: #ffffff;
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    #water-cv { display: none; }
+
+    /* ── Scroll-reveal text inside grow-about ── */
+    .reveal-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76%; /* match ORIGIN — visible area above the dark line */
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--side);
+    }
+    .reveal-text {
+      width: 100%;
+    }
+    /* Each line sits in place from the start (no slide-in) — instead the
+       words inside it are gray by default and switch to black one by one
+       as the user scrolls through phase 1, like ink filling in as you read. */
+    .rl-outer {
+      display: block;
+      padding-bottom: 0.06em; /* prevent descender clipping */
+    }
+    .rl-inner {
+      display: block;
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(30px, 4.2vw, 60px);
+      font-weight: 300;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+    .rl-word {
+      color: rgba(26,26,26,0.28);
+      transition: color 0.4s ease;
+    }
+    .rl-word.filled {
+      color: #1a1a1a;
+    }
+
+    /* ══════════════════════════════
+       CURSOR
+    ══════════════════════════════ */
+    #cursor {
+      position: fixed;
+      z-index: 10000;
+      pointer-events: none;
+      left: 0; top: 0;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      transition: opacity 0.2s ease;
+    }
+    .c-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0;
+    }
+    .c-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      text-align: center;
+      line-height: 1.5;
+      padding: 0 10px;
+      transition: opacity 0.25s ease;
+    }
+    body.dragging .c-ring { transform: scale(0.8); opacity: 0.7; }
+    body.dragging .c-label { opacity: 0; }
+    .c-spin {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .c-spin-scale {
+      /* Was 70px — every other page renders this same spinner via
+         spin-cursor.js at 34.5px, so the cursor looked noticeably bigger
+         only on the homepage. Match the subpages' size. */
+      width: 34.5px;
+      height: 34.5px;
+      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .c-spin-rotate {
+      width: 100%;
+      height: 100%;
+      animation: cspin 4.5s linear infinite;
+    }
+    .c-spin-rotate img { width: 100%; height: 100%; display: block; filter: invert(1); }
+    body.post-hero .c-ring { opacity: 0; }
+    body.post-hero .c-spin { opacity: 1; }
+    /* крапка активна — ховаємо спінер */
+    body.cursor-dot #cursor { opacity: 0; }
+    @keyframes cspin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ══════════════════════════════
+       SECTION 3 — DARK CARDS (horizontal scroll)
+    ══════════════════════════════ */
+    .cards-section {
+      position: relative;
+      background: #111;
+    }
+    .cards-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #111;
+    }
+    .cards-content {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: clamp(36px, 3.5vw, 68px) var(--side) 0;
+    }
+    .cards-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 44px;
+    }
+    /* ── Cards heading line-reveal ── */
+    .ch-outer {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+    .ch-inner {
+      display: block;
+      transform: translateY(110%);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.6s ease;
+    }
+    .ch-inner.visible { transform: translateY(0); opacity: 1; }
+    .cards-eyebrow {
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 12px;
+    }
+    .cards-eyebrow.visible { opacity: 1; transform: none; }
+    .cards-heading {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 300;
+      color: #ffffff;
+      line-height: 1.08;
+    }
+    /* Cards wrapper inside grow-sticky — appears during phase 3 */
+    .grow-cards-wrap {
+      position: absolute;
+      top: clamp(200px, 20vh, 240px);
+      left: clamp(24px, 4vw, 72px); right: clamp(24px, 4vw, 72px);
+      /* The progress strip sits only ~84px up from the very bottom
+         (cards-prog-strip's own 48px offset + its ~36px height), while
+         the title needs ~185px of headroom above the top. Mirroring
+         "top" here (the old value) left a big dead zone below the card
+         that the top gap never got — the card looked centered in its OWN
+         box, but that box wasn't centered between the title and the
+         strip, so the gap to the title read as much smaller/near-zero
+         next to the gap to the strip. Match bottom to the strip's real
+         position instead so both visible gaps end up close to equal. */
+      bottom: clamp(120px, 13vh, 150px);
+      z-index: 6;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      /* Solid backing behind the cards themselves — so any sub-pixel
+         rounding gap between sliding cards shows more #111, never a
+         seam of whatever sits further back in the stack. */
+      background: #111;
+    }
+    .grow-cards-wrap.active {
+      opacity: 1;
+      pointer-events: none;
+    }
+    /* Fade the peeking edge cards into black instead of a hard clip —
+       overflow:hidden on the wrap was cutting the neighbouring card's
+       icon off with a sharp edge; these sit on top of the track and
+       blend it into #111 near both sides. */
+    .grow-cards-wrap::before,
+    .grow-cards-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(60px, 8vw, 160px);
+      z-index: 20;
+      pointer-events: none;
+    }
+    .grow-cards-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, #111 0%, rgba(17,17,17,0) 100%);
+    }
+    .grow-cards-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, #111 0%, rgba(17,17,17,0) 100%);
+    }
+    .cards-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      gap: 200px;
+      will-change: transform;
+    }
+    .cards-prog-strip {
+      position: absolute;
+      bottom: 48px; left: 0; right: 0;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--side);
+      gap: 20px;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .cards-prog-strip.active { opacity: 1; }
+    .cards-prog-track {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .cards-prog-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      background: rgba(255,255,255,0.65);
+      width: 0%;
+      transition: width 0.15s linear;
+    }
+    .cards-prog-count {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.55);
+      white-space: nowrap;
+    }
+    .svc-card {
+      position: relative;
+      flex: 0 0 70%;
+      width: 70%;
+      min-width: 700px;
+      max-width: 900px;
+      height: 100%;
+      background: #111;
+      display: grid;
+      grid-template-columns: 58% 1fr;
+      align-items: center;
+      align-content: center;
+      gap: 0 18px;
+      padding: 44px 40px;
+    }
+    .svc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .svc-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .svc-card.in .svc-num { opacity: 1; transform: none; }
+    .svc-title {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(28px, 3.2vw, 54px);
+      font-weight: 300;
+      color: #ffffff;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      overflow: hidden;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    .svc-title-inner {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+    }
+    .svc-card.in .svc-title-inner { transform: none; }
+    /* Mobile-only manual break inside the CTA card title (see markup) —
+       hidden by default so desktop keeps its single-line/natural wrap. */
+    .svc-title-br { display: none; }
+    .svc-desc {
+      font-size: 20px;
+      font-weight: 200;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.7;
+      max-width: 480px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease 0.22s, transform 0.5s ease 0.22s;
+    }
+    .svc-card.in .svc-desc { opacity: 1; transform: none; }
+    .svc-services-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .svc-services-label {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      opacity: 0;
+      transition: opacity 0.5s ease 0.25s;
+    }
+    .svc-card.in .svc-services-label { opacity: 1; }
+    .svc-services {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      column-gap: 52px;
+    }
+    .svc-service {
+      font-size: 14px;
+      font-weight: 200;
+      color: rgba(255,255,255,0.38);
+      padding: 3px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16,1,0.3,1);
+    }
+    .svc-card.in .svc-service:nth-child(1) { opacity:1; transform:none; transition-delay:0.28s; }
+    .svc-card.in .svc-service:nth-child(2) { opacity:1; transform:none; transition-delay:0.32s; }
+    .svc-card.in .svc-service:nth-child(3) { opacity:1; transform:none; transition-delay:0.35s; }
+    .svc-card.in .svc-service:nth-child(4) { opacity:1; transform:none; transition-delay:0.38s; }
+    .svc-card.in .svc-service:nth-child(5) { opacity:1; transform:none; transition-delay:0.41s; }
+    .svc-card.in .svc-service:nth-child(6) { opacity:1; transform:none; transition-delay:0.44s; }
+    .svc-service::before {
+      content: '—';
+      color: #e5623e;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    @keyframes iconSlowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .svc-icon {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      opacity: 0;
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;
+    }
+    .svc-card.in .svc-icon { opacity: 0.5; }
+    .svc-icon svg { width: 200px; height: 200px; }
+
+    /* ── ICON PATH REVEAL (staggered, re-triggers on scroll back) ── */
+    .svc-icon svg path {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .svc-card.in .svc-icon svg path:nth-child(1) { opacity: 1; transition-delay: 0.1s; }
+    .svc-card.in .svc-icon svg path:nth-child(2) { opacity: 1; transition-delay: 0.25s; }
+    .svc-card.in .svc-icon svg path:nth-child(3) { opacity: 1; transition-delay: 0.4s; }
+    .svc-card.in .svc-icon svg path:nth-child(4) { opacity: 1; transition-delay: 0.55s; }
+    .svc-card.in .svc-icon svg path:nth-child(5) { opacity: 1; transition-delay: 0.7s; }
+    .svc-card.in .svc-icon svg path:nth-child(6) { opacity: 1; transition-delay: 0.85s; }
+    .svc-card.in .svc-icon svg path:nth-child(7) { opacity: 1; transition-delay: 1s; }
+    .svc-card.in .svc-icon svg path:nth-child(8) { opacity: 1; transition-delay: 1.15s; }
+    .svc-card.in .svc-icon svg path:nth-child(9) { opacity: 1; transition-delay: 1.3s; }
+
+    /* Final card — CTA instead of a service card (no icon, no services
+       list), so it needs its own single-column, centered layout. */
+    .svc-card.svc-card-cta {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+    .svc-card-cta .svc-body { align-items: center; }
+    .svc-card-cta .svc-desc { max-width: 480px; }
+    /* The scroll-jacked wrap sets pointer-events:none on itself so wheel/touch
+       scroll passes through to the page underneath (see .grow-cards-wrap.active) —
+       but that also blocked clicks on real links inside a card. Re-enable
+       pointer-events just for this card's own interactive group. */
+    .svc-cta-group {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease 0.3s, transform 0.5s ease 0.3s;
+      pointer-events: none;
+    }
+    .svc-card.in .svc-cta-group { opacity: 1; transform: none; pointer-events: auto; }
+    /* Match the header "Отримати консультацію" button — same text size and
+       inner padding as .nav-cta — instead of the larger cert-panel sizing. */
+    .svc-cta-group .cert-panel-cta,
+    .svc-cta-btn-outline {
+      font-size: clamp(13px, 1.2vw, 16px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: clamp(10px, 1.2vw, 14px);
+    }
+    .svc-cta-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .svc-cta-btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+    .svc-cta-btn-outline .svc-cta-arr {
+      display: inline-flex;
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .svc-cta-btn-outline .svc-cta-arr .arr-icon { width: 16px; height: 16px; }
+    .svc-cta-btn-outline:hover .svc-cta-arr { transform: translateX(4px); }
+
+    /* ══════════════════════════════
+       SECTION 4 — SELECTED CASES
+    ══════════════════════════════ */
+    .faq-section {
+      position: relative;
+      background: #ededed;
+      padding: clamp(80px, 9.4vw, 180px) var(--side) clamp(80px, 8.3vw, 160px);
+    }
+    .faq-top-label {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(26,26,26,0.55);
+      margin-bottom: 56px;
+    }
+    .faq-list {
+      border-bottom: 1px solid rgba(26,26,26,.08);
+    }
+    .faq-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 30px 0;
+      border-top: 1px solid rgba(26,26,26,.08);
+      transition: opacity 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .faq-q-wrap {
+      overflow: hidden;
+      flex: 1;
+    }
+    .faq-n,
+    .faq-q {
+      transform: translateY(110%);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq-item.faq-revealed .faq-n,
+    .faq-item.faq-revealed .faq-q { transform: translateY(0); }
+    .faq-item.faq-revealed .faq-q { transition-delay: 0.05s; }
+    .faq-item::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 0; right: 0;
+      height: 1px;
+      background: #1a1a1a;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .faq-item.hovered::before { transform: scaleX(1); }
+    .faq-list.has-hover .faq-item:not(.hovered) { opacity: 0.28; }
+    .faq-n {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: rgba(26,26,26,0.55);
+      width: 28px;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .faq-q {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(26px, 3.4vw, 52px);
+      font-weight: 300;
+      color: #1a1a1a;
+      line-height: 1.1;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .faq-item.hovered .faq-n,
+    .faq-item.hovered .faq-q { transform: translateX(12px); }
+    .faq-arr {
+      color: rgba(26,26,26,0.55);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+    .faq-item.hovered .faq-arr { opacity: 1; transform: translateX(0); }
+    /* Simple stroke-only arrow icon (replaces the old "→" text glyph)
+       everywhere an arrow appears — colors via currentColor. */
+    .arr-icon { display: block; width: 22px; height: 22px; }
+    .faq-thumb { display: none; }
+    .faq-float {
+      position: fixed;
+      top: 0; left: 0;
+      width: 240px;
+      height: 320px;
+      border-radius: 3px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .faq-float.show { opacity: 1; }
+    .faq-float img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ══════════════════════════════
+       FACTS — dark scroll section
+    ══════════════════════════════ */
+    .facts-section {
+      position: relative;
+      background: #111;
+      height: 300vh;
+    }
+    .facts-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .facts-section.in .facts-sticky { opacity: 1; }
+    .photo-orbit {
+      position: relative;
+      overflow: hidden;
+    }
+    .orbit-photo {
+      position: absolute;
+      top: 0; left: 0;
+      width: clamp(200px, 22vw, 340px);
+      height: clamp(250px, 28vw, 430px);
+      overflow: hidden;
+      border-radius: 2px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.75);
+      will-change: transform, opacity;
+    }
+    .orbit-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .facts-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0 var(--side) 0 clamp(24px, 2.5vw, 48px);
+      overflow: hidden;
+      position: relative;
+    }
+    #statsInner { display: flex; flex-direction: column; width: 100%; will-change: transform; }
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0;
+      opacity: 0.08;
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fact-item.active { opacity: 1; }
+    .fact-num {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(60px, 9vw, 130px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+    }
+    .fact-label {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(42px, 6vw, 86px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.08;
+      margin-top: 8px;
+    }
+
+    /* ══════════════════════════════
+       PHOTO GALLERY — orbit around text
+    ══════════════════════════════ */
+    .gallery-section {
+      background: #111;
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .gallery-big-text {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(52px, 7.5vw, 118px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+    }
+    .gallery-sub-cols {
+      display: flex;
+      gap: 80px;
+      justify-content: center;
+      margin-top: 52px;
+    }
+    .gallery-sub-cols p {
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.7;
+      letter-spacing: 0.03em;
+      max-width: 260px;
+      text-align: center;
+    }
+    /* Floating photos */
+    .gal-photo {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 3px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.7);
+      opacity: 0;
+      transform: translate(var(--sx,0), var(--sy,0)) rotate(var(--sr,0deg)) scale(0.8);
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i,0) * 0.1s),
+                  opacity 0.7s ease calc(var(--i,0) * 0.1s);
+      will-change: transform, opacity;
+    }
+    .gallery-section.in .gal-photo {
+      opacity: 1;
+      transform: translate(0,0) rotate(var(--er,0deg)) scale(1);
+    }
+    .gal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Individual photo sizes & positions */
+    .gp-1 { width: 180px; height: 230px; top: 4%;  left: 4%;  --sx:-50vw; --sy:-30vh; --sr:-8deg;  --er:-8deg;  --i:0; }
+    .gp-2 { width: 155px; height: 200px; top: 2%;  left: 22%; --sx:-20vw; --sy:-50vh; --sr: 5deg;  --er: 5deg;  --i:1; }
+    .gp-3 { width: 200px; height: 255px; top: 3%;  right: 18%;--sx: 20vw; --sy:-50vh; --sr:-6deg;  --er:-6deg;  --i:2; }
+    .gp-4 { width: 170px; height: 220px; top: 5%;  right: 3%; --sx: 50vw; --sy:-30vh; --sr: 9deg;  --er: 9deg;  --i:3; }
+    .gp-5 { width: 165px; height: 215px; top: 38%; left: 1%;  --sx:-55vw; --sy:  0vh; --sr:-12deg; --er:-12deg; --i:1; }
+    .gp-6 { width: 175px; height: 225px; top: 38%; right: 1%; --sx: 55vw; --sy:  0vh; --sr: 11deg; --er: 11deg; --i:2; }
+    .gp-7 { width: 160px; height: 205px; bottom:4%;left: 10%; --sx:-30vw; --sy: 50vh; --sr: 7deg;  --er: 7deg;  --i:3; }
+    .gp-8 { width: 185px; height: 240px; bottom:3%;right: 8%; --sx: 30vw; --sy: 50vh; --sr:-10deg; --er:-10deg; --i:2; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    .site-footer {
+      background: #111;
+      color: #fff;
+      overflow: hidden;
+      position: relative; z-index: 10;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 340px 1fr 1fr 1fr 1fr;
+      gap: 0 56px;
+      padding: clamp(32px, 2.7vw, 52px) var(--side) clamp(32px, 2.9vw, 56px);
+      border-bottom: none;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: flex-start;
+    }
+    .footer-logo-icon { filter: invert(1); margin-top: 2px; }
+    .footer-brand .logo-name { color: #fff; }
+    .footer-brand .logo-sub { color: rgba(255,255,255,0.3); }
+    .footer-col { display: flex; flex-direction: column; }
+    .footer-col-label {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 16px;
+    }
+    .footer-col a,
+    .footer-col span {
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      line-height: 2;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover, .footer-col a:focus, .footer-col a:active,
+    .footer-col a:hover span, .footer-col a:focus span, .footer-col a:active span { color: #fff; }
+    /* Big word */
+    .footer-big-word {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 0 8px;
+      line-height: 0.82;
+      margin-top: 80px;
+    }
+    .fbw-letter {
+      font-family: 'Geologica', sans-serif;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+      transform: translateY(115%);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--i) * 0.07s);
+      user-select: none;
+    }
+    .site-footer.in .fbw-letter { transform: translateY(0); }
+
+    /* ══════════════════════════════
+       SECTION 5 — CLOSING STATEMENT
+    ══════════════════════════════ */
+    .spark-section {
+      position: relative;
+      width: 100%;
+      height: 220vh;
+      background: #ededed;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.7s ease;
+    }
+    .spark-section.in { opacity: 1; transform: none; }
+    .spark-section.dark { background-color: #111; }
+
+    .spark-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .spark-wrap {
+      position: relative;
+      width: 1px;
+      height: 1px;
+    }
+
+    .spark-center {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Geologica', sans-serif;
+      font-weight: 600;
+      font-size: clamp(30px, 5.6vw, 88px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #1a1a1a;
+      text-align: center;
+      white-space: nowrap;
+      z-index: 2;
+      transition: opacity 0.35s ease, color 0.6s ease;
+    }
+    .spark-center.fading { opacity: 0; }
+    .spark-section.dark .spark-center { color: #fff; }
+
+    .spark-center .line-mask {
+      display: block;
+      overflow: hidden;
+    }
+    .spark-center .line-inner {
+      display: inline-block;
+      transform: translateY(115%);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.6s ease;
+    }
+    .spark-center .line-inner.revealed {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .spark-center .line-inner.exit {
+      transform: translateY(-115%);
+      opacity: 0;
+    }
+    .spark-center .line-inner.no-transition {
+      transition: none;
+    }
+
+    .spark-ray {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      --r: 380px;
+      --gap: 160px;
+    }
+    .ray-line {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--r);
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent 0,
+        transparent var(--gap),
+        rgba(26,26,26,0) var(--gap),
+        rgba(26,26,26,0.4) 100%
+      );
+      transform-origin: left center;
+      transition: background 0.7s ease;
+    }
+    .ray-num {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: 'Geologica', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: #1a1a1a;
+      white-space: nowrap;
+      transition: color 0.7s ease;
+    }
+
+    .spark-section.dark .ray-line {
+      background: linear-gradient(
+        to right,
+        transparent 0,
+        transparent var(--gap),
+        rgba(255,255,255,0) var(--gap),
+        rgba(255,255,255,0.4) 100%
+      );
+    }
+    .spark-section.dark .ray-num { color: #fff; }
+
+    /* ── Intermediate breakpoint: tablet / narrow desktop ──
+       Was forcing the title into a stacked column (button below the
+       2-line title) as a one-off composition just for this range — looked
+       inconsistent with the row layout used everywhere else. Now that
+       .hero-title is capped via clamp(), it's small enough at this width
+       to keep the same row layout (button beside "наш принцип") as
+       desktop — just let it inherit the base .hero-title-l2 rule.
+       font-size override removed: the base clamp(56px, 7.5vw, 122px) was
+       tested across 1025–1350px and stays on one line with healthy margin
+       (35–137px of slack before the button+text row or the title line
+       would overflow/wrap), so there's no need to shrink it further —
+       inheriting the base size keeps the hero looking consistent with
+       wider viewports instead of visibly smaller here. */
+    @media (max-width: 1350px) and (min-width: 1025px) {
+      .hero-lower { opacity: 1; animation: none; }
+      /* Title now inherits the base font-size (see comment above), so
+         "наш принцип" is large enough here too — no need to override
+         .hero-title-l2's justify-content:space-between; let it right-align
+         the text against the row edge same as every other desktop width. */
+    }
+
+    /* ══════════════════════════════
+       CERTIFICATES — SCROLL PANELS
+    ══════════════════════════════ */
+    .certs-section { position: relative; }
+
+    /* Each panel sticks at top:0 within the shared container.
+       Higher z-index panels slide up from below and cover previous ones. */
+    .cert-panel {
+      position: sticky;
+      top: 0;
+      will-change: transform;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(24px, 1.9vw, 36px) var(--side) clamp(32px, 2.7vw, 52px);
+      overflow: hidden;
+    }
+    .cert-panel:nth-child(1) { z-index: 1; }
+    .cert-panel:nth-child(2) { z-index: 2; }
+    .cert-panel:nth-child(3) { z-index: 3; }
+    .cert-panel:nth-child(4) { z-index: 4; }
+    .cp-1 { background: #111111; }
+    .cp-2 { background: #E5623E; }
+    .cp-3 { background: #fff; }
+    .cp-3 .cert-panel-label { color: rgba(0,0,0,0.25); }
+    .cp-3 .cert-panel-num { color: rgba(0,0,0,0.06); }
+    .cp-3 .cert-panel-heading { color: #111; }
+    .cp-3 .cert-panel-features { border-top-color: rgba(26,26,26,.08); border-bottom-color: rgba(26,26,26,.08); }
+    .cp-3 .cert-panel-feature { color: rgba(0,0,0,0.5); }
+    .cp-3 .cert-panel-feature:first-child { border-right-color: rgba(26,26,26,.08); }
+    .cp-3 .cert-panel-feature::before { color: rgba(0,0,0,0.28); }
+    .cp-3 .cert-panel-desc { color: rgba(0,0,0,0.45); }
+    .cp-3 .cert-panel-cta { background: #111; color: #fff; }
+    .cp-3 .cert-panel-cta:hover { background: #333; }
+    .cp-4 { background: #111; }
+
+    .cert-panel-label {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 0;
+    }
+
+    .cert-panel-num {
+      position: absolute;
+      top: 28px;
+      right: 52px;
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(100px, 15vw, 220px);
+      font-weight: 800;
+      color: rgba(255,255,255,0.045);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .cert-panel-heading {
+      font-family: 'Geologica', sans-serif;
+      font-size: clamp(48px, 5.5vw, 80px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      margin-top: 48px;
+      max-width: 760px;
+    }
+
+    .cert-panel-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-top: 36px;
+    }
+    .cert-panel-feature {
+      padding: 18px 0;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cert-panel-feature:first-child {
+      border-right: 1px solid rgba(255,255,255,.08);
+      padding-right: 48px;
+    }
+    .cert-panel-feature:last-child { padding-left: 48px; }
+    .cert-panel-feature::before {
+      content: '▪';
+      font-size: 10px;
+      color: rgba(255,255,255,0.28);
+      flex-shrink: 0;
+    }
+
+    .cert-panel-desc {
+      margin-top: 28px;
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.75;
+      max-width: 540px;
+      font-style: italic;
+    }
+
+    .cert-panel-cta-wrap {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+    }
+    .cert-panel-cta {
+      display: inline-block;
+      background: rgba(255,255,255,0.96);
+      color: #111;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 20px 28px;
+      border-radius: 0;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .cert-panel-cta:hover { background: rgba(255,255,255,0.80); }
+
+    .cert-panel-visual {
+      position: absolute;
+      right: var(--side);
+      bottom: 88px;
+      width: clamp(180px, 20vw, 290px);
+      border-radius: 6px 6px 0 0;
+      overflow: hidden;
+    }
+    .cert-panel-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 34%),
+        linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 40%);
+      pointer-events: none;
+    }
+    .cert-panel-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Expand-to-fullscreen button on the certificate image */
+    .cert-visual-expand {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17,17,17,0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s;
+    }
+    .cert-visual-expand:hover { background: rgba(17,17,17,0.82); }
+    .cert-visual-expand svg { width: 16px; height: 16px; display: block; }
+
+    /* Fullscreen image lightbox */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10,10,10,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      box-sizing: border-box;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .img-lightbox.open { opacity: 1; pointer-events: all; }
+    .img-lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    .img-lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .img-lightbox-close:hover { background: rgba(255,255,255,0.22); }
+
+    /* Tablet card sizing — icon above text */
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .svc-card {
+        padding: 32px 8px;
+        min-width: 240px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .svc-body { width: 100%; }
+      .svc-icon { order: -1; }
+      .svc-icon svg { width: 140px; height: 140px; }
+      .grow-cards-wrap { top: clamp(120px, 16vh, 200px); bottom: clamp(80px, 9vh, 110px); }
+      .cards-prog-strip { bottom: 32px; }
+
+      /* Cert panels — small fixed-width image, in normal flow under the text */
+      .cert-panel { padding-bottom: 0; }
+      .cert-panel-desc { order: 1; }
+      .cert-panel-visual {
+        display: block;
+        position: relative;
+        inset: auto;
+        order: 2;
+        width: 100%;
+        max-width: 360px;
+        flex: 1 1 0;
+        min-height: min(160px, 26vh);
+        margin: 18px auto 0;
+        border-radius: 8px 8px 0 0;
+        overflow: hidden;
+      }
+      .cert-panel-visual::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(160deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 34%),
+          linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 40%);
+        pointer-events: none;
+      }
+      .cert-panel-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .cert-panel-cta-wrap {
+        order: 3;
+        position: absolute;
+        left: var(--side);
+        right: var(--side);
+        bottom: 20px;
+        display: flex;
+        justify-content: center;
+        z-index: 3;
+      }
+      .cert-panel-cta { white-space: normal; width: 100%; text-align: center; box-sizing: border-box; font-size: 18px; padding: 20px 28px; }
+    }
+
+    /* Short viewport: reduce hero void + fix card overflow */
+    @media (max-height: 700px) and (min-width: 1025px) {
+      .hero-wrap { height: auto; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; }
+      .hero-content { position: relative; bottom: auto; }
+      /* Shrink cards so icon fits in reduced-height container */
+      .svc-icon svg { width: 150px; height: 150px; }
+      .svc-card { padding: 16px 32px; gap: 0 24px; }
+      .grow-cards-wrap { top: 110px; bottom: 56px; }
+      .cards-prog-strip { bottom: 8px; }
+    }
+
+    /* Short + narrower viewport (tablet-width window that's also short):
+       keep the desktop-style side-by-side layout with the icon on the
+       right, instead of the tablet's stacked icon-on-top arrangement —
+       stacking doesn't leave enough vertical room here and causes the
+       neighbouring card's text to bleed in on the sides. */
+    @media (max-height: 700px) and (min-width: 769px) and (max-width: 1024px) {
+      .svc-card {
+        display: grid;
+        grid-template-columns: 58% 1fr;
+        flex-direction: row;
+        align-items: center;
+        padding: 24px 32px;
+        gap: 0 24px;
+      }
+      .svc-body { width: auto; }
+      .svc-icon { order: 0; justify-content: flex-end; }
+      .svc-icon svg { width: 120px; height: 120px; }
+      .svc-title { font-size: 34px; }
+      .svc-desc { font-size: 16px; line-height: 1.55; }
+    }
+
+    /* ── Hero mobile layout — applies on tablet + phone ── */
+    @media (max-width: 1024px) {
+      body { cursor: auto; }
+      #cursor { display: none !important; }
+
+      .hero-float-img, .hero-line-v, .hero-line-h,
+      .hero-label-l, .hero-label-r,
+      .hero-content { display: none !important; }
+
+      .hero-wrap {
+        display: flex;
+        flex-direction: column;
+        padding-top: 68px;
+        /* Small (stable) viewport height instead of 100vh — 100vh includes
+           the area hidden behind the mobile browser's address bar, so as
+           it shows/hides on scroll the box kept resizing and shoving the
+           title/button around ("улітає кудись"). 100svh always matches the
+           smallest, already-settled visible area, so nothing ever ends up
+           below the fold. */
+        height: 100svh;
+        box-sizing: border-box;
+      }
+      .hero-wrap::before {
+        content: '';
+        flex: 1;
+        min-height: 20px;
+      }
+      .hero-mobile-photo {
+        display: block;
+        position: relative;
+        margin: 0 12px;
+        height: 28vh;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .hero-mobile-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+      .hero-mobile-photo img.mob-active { opacity: 1; }
+      .hero-mobile-caption {
+        display: block;
+        padding: 10px var(--side) 0;
+        font-size: 12px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(26,26,26,0.55);
+        flex-shrink: 0;
+      }
+      .hero-mobile-caption::after { content: none; }
+      /* Mirrors .hero-wrap::before (same flex/min, no cap) — with both
+         spacers uncapped and equal flex-grow, they always split whatever
+         space is left between the header and the title 50/50, so the
+         photo+caption block sits truly centered (equal gap above and
+         below) at every phone height instead of maxing out at a fixed
+         80px and dumping all the extra height into just one side. Because
+         these two flex-grow items absorb 100% of the leftover space
+         between them, the rest of the column (photo, caption, title,
+         button) still ends up flush against the wrap's bottom edge with
+         no extra margin needed on the title. */
+      .hero-mobile-gap {
+        display: block;
+        flex: 1;
+        min-height: 20px;
+      }
+      .hero-mobile-title {
+        display: block;
+        padding: 0 var(--side);
+        font-family: 'Geologica', sans-serif;
+        font-size: clamp(48px, 8vw, 80px);
+        font-weight: 300;
+        line-height: 1.0;
+        letter-spacing: -0.025em;
+        color: #1a1a1a;
+        flex-shrink: 0;
+      }
+      /* Flows right after the title — a fixed 32px top margin keeps it
+         close under the title. Since the two flex-grow spacers above
+         already consume all the leftover vertical space between the
+         header and the title, this flow-based block (title + button)
+         naturally lands flush against the bottom of the wrap, no matter
+         how tall the phone is. align-items:stretch (hero-wrap's flex
+         default) plus this 16px side margin gives the same side inset as
+         the rest of the mobile site. */
+      .hero-mobile-btn {
+        display: flex !important;
+        margin: 32px 16px 24px;
+        background: #e85d26;
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        padding: 22px 32px;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Fine-tune for small phones */
+      /* Fixed px instead of vh — vh scales with each phone's own screen
+         height, so the photo came out a different size on every device.
+         A fixed height keeps it consistent everywhere on phone. */
+      .hero-mobile-photo { height: 200px; }
+      .hero-mobile-title { font-size: clamp(40px, 12vw, 72px); padding: 0 var(--side); padding-top: 24px; }
+      .hero-mobile-btn { font-size: 16px; padding: 20px 24px; }
+
+      /* Grow scene — text centers within the space from nav to dark-origin
+         (0–76vh). Height is tied to ORIGIN (matches desktop rule) so the
+         box always ends exactly at the dark line's start on every viewport
+         height — no more fixed 26vh reserve that under/over-shoots on
+         short vs. tall phones/tablets. */
+      .reveal-wrap {
+        padding: 70px var(--side) 0;
+        align-items: center;
+        height: 76%;
+        box-sizing: border-box;
+      }
+      /* No longer stretched to the wrap's full height with
+         justify-content:space-between — that spread leftover vertical
+         room (from the width-driven, smaller-than-box font size) out as
+         big gaps between every line. Instead just stack lines with a
+         small fixed gap and let .reveal-wrap's align-items:center
+         (above) center the whole block vertically, so any leftover
+         room goes above/below the block, not between lines. */
+      .reveal-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .rl-inner {
+        font-size: clamp(28px, 9vw, 44px);
+        line-height: 1.02;
+      }
+
+      /* Dark cards — icon above text */
+      .cards-content { padding: 40px var(--side) 0; }
+      /* Center each card (auto height, sized to its own content) within the
+         wrap instead of stretching it to full height and pinning content
+         to the top — otherwise cards with more content (e.g. the CTA
+         card's extra button row) end up closer to the title and farther
+         from the progress strip than the others. Centering keeps every
+         card's gap to the title above and the progress strip below equal,
+         regardless of its own height, on every phone height. */
+      .cards-track { align-items: center; }
+      /* Override the desktop flex-basis (0 0 70%) too, not just width — a
+         flex item's flex-basis wins over width when it isn't auto, so
+         widening only "width" here would have had no visible effect.
+         min(max(88%, 320px), 100%): use 320px as a floor on typical
+         phones, scale up past it as the wrap gets wider, but the outer
+         min(...,100%) stops it from ever exceeding the wrap's own width —
+         a plain min-width:320px clipped the card on very narrow phones
+         (~320px wide) where 320px alone is wider than the whole wrap. */
+      .svc-card { height: auto; flex: 0 0 min(max(88%, 320px), 100%); width: min(max(88%, 320px), 100%); min-width: 0; padding: 28px 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+      .svc-body { width: 100%; }
+      .svc-title { font-size: 34px; }
+      .svc-desc { font-size: 16px; line-height: 1.55; }
+      .svc-icon { order: -1; }
+      .svc-icon svg { width: 128px; height: 128px; }
+      .svc-services { grid-template-columns: 1fr; }
+      .cards-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .cards-prog-strip { padding: 0 var(--side); }
+      .svc-cta-group { flex-direction: column; align-items: stretch; width: 100%; gap: 10px; }
+      .svc-cta-btn-outline, .svc-card-cta .cert-panel-cta {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      /* .svc-cta-btn-outline is inline-flex, so text-align:center above has
+         no effect on its own (flex) content — it was left-aligned inside
+         the full-width button. Center the flex content explicitly. */
+      .svc-cta-btn-outline { justify-content: center; }
+      .svc-title-br { display: block; }
+      /* At the base 34px mobile title size, "Потрібна юридична" (the text
+         before the manual <br>) is itself too wide for the card and wraps
+         to a 2nd line on its own — 3 lines total instead of the intended
+         2. Shrink just this card's title enough that the pre-<br> segment
+         fits on one line, so the manual break is what actually splits it
+         into 2. */
+      .svc-card-cta .svc-title { font-size: 26px; }
+
+      /* The section title sits at top: clamp(48px,7vh,96px), which on
+         phones collapses toward the 48px floor — too close to the fixed
+         nav bar (~70px tall) and can get visually covered by it. Push
+         it down to a safe fixed offset on mobile. */
+      .grow-dark-title { top: 92px; }
+
+      /* The edge fade/darkening overlays default to clamp(60px,8vw,160px) —
+         on narrow phones that 60px floor eats a big chunk of the now much
+         narrower card, hiding too much of its content behind the fade.
+         Shrink the floor and the vw scale so it stays a subtle edge hint
+         instead of a wide dark band. */
+      .grow-cards-wrap::before,
+      .grow-cards-wrap::after {
+        width: clamp(24px, 5vw, 60px);
+      }
+
+    }
+
+    /* Same "top: clamp(48px, 7vh, 96px)" collapse can happen at ANY width
+       once the viewport is short (e.g. a wide-but-short laptop/DevTools
+       window like 1309x677, not just phones) — 7vh of a short viewport
+       drops to the 48px floor, which sits under the fixed nav bar and
+       visually clips the heading. Apply the same safe offset whenever
+       the viewport is short, regardless of width. */
+    @media (max-height: 700px) {
+      .grow-dark-title { top: 92px; }
+    }
+
+    @media (max-width: 768px) {
+      /* Selected cases — no real hover on touch, so don't rely on it:
+         show the arrow + a small thumbnail always, and never dim items. */
+      .faq-section { padding: 80px var(--side) 60px; }
+      .faq-top-label { margin-bottom: 24px; }
+      .faq-float { display: none !important; }
+      .faq-item { gap: 16px; }
+      .faq-q { font-size: 20px; }
+      .faq-n { width: 24px; font-size: 12px; }
+      .faq-arr { opacity: 1 !important; transform: translateX(0) !important; }
+      .faq-list.has-hover .faq-item:not(.hovered) { opacity: 1 !important; }
+      .faq-item.hovered .faq-n,
+      .faq-item.hovered .faq-q { transform: none; }
+      .faq-thumb {
+        display: block;
+        width: 52px;
+        height: 52px;
+        border-radius: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .faq-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      /* Facts */
+      .facts-sticky { grid-template-columns: 1fr; }
+      .photo-orbit { display: none; }
+      .facts-stats { padding: 40px var(--side); }
+      .fact-num { font-size: clamp(52px, 13vw, 90px); }
+      .fact-label { font-size: clamp(28px, 7vw, 52px); }
+
+      /* Gallery */
+      .gallery-section { min-height: auto; padding: 60px 0; }
+      .gallery-big-text { font-size: clamp(36px, 10vw, 64px); }
+      .gallery-sub-cols { flex-direction: column; gap: 20px; align-items: center; padding: 0 24px; }
+      .gal-photo { display: none !important; }
+
+      /* Spark — must stay taller than the 100vh sticky inner so the
+         section actually pins while scrolling (100vh here collapsed
+         the pin to 0 extra scroll, so the next section showed through
+         immediately instead of holding on the ray/text animation). */
+      .spark-section { height: 220vh; }
+      .spark-center { font-size: clamp(28px, 8vw, 52px); white-space: normal; text-align: center; padding: 0 24px; }
+      .spark-ray { display: block; --r: 160px; --gap: 50px; }
+      .ray-num { font-size: 12px; }
+
+      /* Cert panels */
+      .cert-panel-wrapper { height: 100svh; }
+      .cert-panel { padding: 28px var(--side) 0; height: 100svh; }
+      .cert-panel-num { font-size: clamp(80px, 22vw, 140px); right: 24px; top: 20px; }
+      .cert-panel-heading { font-size: clamp(40px, 11vw, 72px); margin-top: 36px; }
+      .cert-panel-feature:last-child { padding-left: 24px; }
+      .cert-panel-feature:first-child { padding-right: 24px; }
+      .cert-panel-desc { order: 1; }
+      .cert-panel-visual {
+        display: block;
+        position: relative;
+        inset: auto;
+        order: 2;
+        width: 100%;
+        max-width: 288px;
+        flex: 1 1 0;
+        min-height: min(130px, 22vh);
+        margin: 30px auto 0;
+        border-radius: 8px 8px 0 0;
+        overflow: hidden;
+      }
+      .cert-panel-visual::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(160deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 34%),
+          linear-gradient(to top, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 40%);
+        pointer-events: none;
+      }
+      .cert-panel-visual img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+      .cert-panel-cta-wrap {
+        order: 3;
+        position: absolute;
+        left: var(--side);
+        right: var(--side);
+        bottom: 20px;
+        display: flex;
+        justify-content: center;
+        z-index: 3;
+      }
+      .cert-panel-cta { white-space: normal; width: 100%; text-align: center; box-sizing: border-box; font-size: 16px; padding: 18px 20px; }
+
+      /* Footer — single column so narrow address/hours text (e.g. "офіс 4,
+         1 поверх") gets its own full-width line instead of being squeezed
+         into a half-width cell. */
+      .footer-top { grid-template-columns: 1fr; gap: 28px; padding: 36px var(--side) 40px; }
+      .footer-big-word { display: none; }
+    }
+
+    /* Short mobile viewports (small phones, or browser chrome eating into
+       the visible height) — the fixed-height cards box needs to shrink or
+       the description text gets clipped by overflow:hidden. */
+    @media (max-width: 768px) and (max-height: 800px) {
+      /* Card centering (align-items:center + height:auto) now lives in the
+         general max-width:768px block above and applies at every phone
+         height. This wrap position is tuned so the card's gap to the title
+         above equals its gap to the progress strip below — the title/strip
+         both sit at fixed (height-independent) px offsets, so this same
+         179/86 pair keeps the gaps equal at every height, not just ≤800px. */
+      .grow-cards-wrap { top: 179px; bottom: 86px; }
+    }
+
+    /* Full-size icon/title/desc already fit comfortably in the wrap height
+       above down to ~700px tall (534px of wrap space at 799px, ~435px at
+       700px). Only shrink the card content for genuinely short screens
+       below that, where the full size would start clipping. */
+    @media (max-width: 768px) and (max-height: 700px) {
+      .svc-card { padding: 16px 8px; gap: 12px; }
+      .svc-icon svg { width: 80px; height: 80px; }
+      .svc-title { font-size: 26px; }
+      .svc-desc { font-size: 14px; line-height: 1.4; }
+    }
+
+    /* Short-viewport cert panels (short/landscape phones & tablets) — the
+       text above the image (heading/features/desc) doesn't shrink, so on
+       cramped heights it can eat the whole panel and squeeze the
+       certificate image toward 0px, leaving bare background behind the
+       floating CTA button. Compact the text and floor the image height so
+       there's always a real photo behind the button. */
+    @media (max-width: 1024px) and (max-height: 600px) {
+      .cert-panel-label { display: none; }
+      .cert-panel-num { display: none; }
+      .cert-panel-heading { font-size: clamp(28px, 8vw, 44px); margin-top: 12px; }
+      .cert-panel-features { margin-top: 12px; }
+      .cert-panel-feature { padding: 8px 0; font-size: 12px; }
+      .cert-panel-feature:first-child { padding-right: 16px; }
+      .cert-panel-feature:last-child { padding-left: 16px; }
+      .cert-panel-desc {
+        margin-top: 10px;
+        font-size: 14px;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+      .cert-panel-visual { min-height: min(110px, 20vh); flex-shrink: 0; margin-top: 8px; }
+      .cert-panel { padding-top: 14px; padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <script src="transitions.js"></script>
+
+  <!-- ══ CURSOR ══ -->
+  <div id="cursor">
+    <div class="c-ring">
+      <div class="c-label">затисни<br>та веди</div>
+    </div>
+    <div class="c-spin">
+      <div class="c-spin-scale">
+        <div class="c-spin-rotate">
+          <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1787685258/Vector_bnbxtk.svg" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 1: HERO ══ -->
+  <div class="hero-wrap" id="heroWrap">
+
+    <!-- Mobile slideshow photo (with caption) -->
+    <div class="hero-mobile-photo" id="heroMobilePhoto">
+      <img class="mob-active" src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789824033/b6551720-fd5c-4d5f-bb8a-7f01942530d8_pqrks9.webp" alt="Адвокат Пономаренко Вікторія" data-caption="Юрист · Адвокат · Павлоград" fetchpriority="high" />
+      <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789824033/1715b311-9437-4cc2-983f-0a2910d3d05c_nwj84d.webp" alt="Захист інтересів клієнта у суді" data-caption="Захист ваших інтересів у суді" />
+      <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789824192/80789844-0d8c-4edd-8ed1-3deae6095124_uadk3a.webp" alt="Терези правосуддя — символ справедливості" data-caption="Справедливість та верховенство права" />
+    </div>
+    <div class="hero-mobile-caption" id="heroMobileCaption">Юрист · Адвокат · Павлоград</div>
+
+    <!-- Flexible spacer — mirrors hero-wrap::before so the photo block gets
+         an equal gap to the nav above and to the title below -->
+    <div class="hero-mobile-gap" aria-hidden="true"></div>
+
+    <!-- Mobile title (separate from desktop title) -->
+    <div class="hero-mobile-title">Ваша справа<br>— наш принцип</div>
+
+    <!-- Mobile full-width CTA button -->
+    <a href="kontakty.html" class="hero-mobile-btn" id="heroMobileBtn">Отримати консультацію</a>
+
+    <!-- Dashed crosshair lines -->
+    <div class="hero-line-v" id="heroLineV"></div>
+    <div class="hero-line-h" id="heroLineH"></div>
+    <div class="hero-label-l" id="heroLabelL">Військове · Цивільне · Сімейне · +6</div>
+    <!-- Floating image follows cursor -->
+    <div class="hero-float-img" id="heroFloatImg">
+      <div class="hero-float-photos">
+        <img id="floatImg0" src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789824033/b6551720-fd5c-4d5f-bb8a-7f01942530d8_pqrks9.webp" alt="Адвокат Пономаренко Вікторія" style="opacity:1;" fetchpriority="high" />
+        <img id="floatImg1" src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789824033/1715b311-9437-4cc2-983f-0a2910d3d05c_nwj84d.webp" alt="Захист інтересів клієнта у суді" style="opacity:0;" />
+        <img id="floatImg2" src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789824192/80789844-0d8c-4edd-8ed1-3deae6095124_uadk3a.webp" alt="Терези правосуддя — символ справедливості" style="opacity:0;" />
+      </div>
+      <div class="hero-float-caption">
+        <div class="hero-float-caption-top">Юрист, адвокат</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="logo">
+        <img class="logo-icon" src="logo-spin.svg" alt="" />
+        <div class="logo-text">
+          <div class="logo-name">Пономаренко Вікторія</div>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Головна</a></li>
+        <li><a href="praktyka.html">Практика</a></li>
+        <li><a href="spravy.html">Справи</a></li>
+        <li><a href="pro-nas.html">Про нас</a></li>
+        <li><a href="kontakty.html">Контакти</a></li>
+        <li><a href="kontakty.html" class="nav-cta">Отримати консультацію</a></li>
+      </ul>
+    </nav>
+
+    <!-- Headline + CTA at bottom -->
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <div class="hero-title-l1">Ваша справа —</div>
+        <div class="hero-title-l2">
+          <div class="hero-lower">
+            <a href="kontakty.html" class="btn-pill">Отримати консультацію</a>
+          </div>
+          <div class="hero-title-l2-text">наш принцип</div>
+        </div>
+      </h1>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 2: SPLIT GROW ══ -->
+  <section class="grow-scene" id="growScene">
+    <div class="grow-sticky">
+
+      <!-- About panel (slides up as dark grows) -->
+      <div class="grow-about" id="growAbout">
+        <canvas id="water-cv"></canvas>
+        <div class="reveal-wrap">
+          <div class="reveal-text" id="revealText"></div>
+        </div>
+      </div>
+
+      <!-- Selected Cases peek (slides down as dark grows) -->
+      <div class="grow-faq-peek" id="growFaqPeek">
+        <h2 class="faq-top-label">Вибрані справи</h2>
+        <div class="faq-item" style="pointer-events:none;">
+          <span class="faq-n">01</span>
+          <h3 class="faq-q">Корпоративний спір між акціонерами</h3>
+          <span class="faq-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="faq-item" style="pointer-events:none;">
+          <span class="faq-n">02</span>
+          <h3 class="faq-q">Захист активів бізнесу від рейдерства</h3>
+          <span class="faq-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+
+      <!-- Dark line — grows from 76% in both directions -->
+      <div class="grow-dark" id="growDark"></div>
+
+      <!-- Section title that fades in as dark panel expands -->
+      <div class="grow-dark-title" id="growDarkTitle">
+        <div class="gdt-eyebrow">Наша практика</div>
+        <h2 class="gdt-heading">Що ми робимо</h2>
+      </div>
+
+      <!-- Cards — scroll horizontally during phase 3 -->
+      <div class="grow-cards-wrap" id="growCardsWrap">
+        <div class="cards-track" id="cardsTrack">
+
+          <!-- 01 Військові -->
+          <div class="svc-card">
+            <div class="svc-body">
+              <span class="svc-num">01 / Військові</span>
+              <h3 class="svc-title"><span class="svc-title-inner">Військові питання,<br>РТЦК та СП</span></h3>
+              <p class="svc-desc">Оскарження рішень ТЦК та СП, супровід під час мобілізації, отримання відстрочки або бронювання. Захист прав військовослужбовців та членів їхніх сімей.</p>
+            </div>
+            <div class="svc-icon">
+              <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M78 322L77.8261 255H42V358H145V322H78Z" fill="white"/>
+                <path d="M322 78L322.174 145H358V42L255 42V78L322 78Z" fill="white"/>
+                <path d="M78 78L145 77.8261L145 42L42 42L42 145H78L78 78Z" fill="white"/>
+                <path d="M322 322L255 322.174L255 358L358 358L358 255H322L322 322Z" fill="white"/>
+                <path d="M158 200.427L200.426 158L242.853 200.427L200.426 242.853L158 200.427Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 02 Цивільне -->
+          <div class="svc-card">
+            <div class="svc-body">
+              <span class="svc-num">02 / Цивільне</span>
+              <h3 class="svc-title"><span class="svc-title-inner">Цивільне право</span></h3>
+              <p class="svc-desc">Вирішення майнових спорів, захист прав споживачів, стягнення боргів, спадкові питання та складання договорів будь-якої складності.</p>
+            </div>
+            <div class="svc-icon">
+              <svg viewBox="0 0 432 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M186 170H246V230H186V170Z" fill="white"/>
+                <path d="M33.9411 166L67.8822 199.941L33.9411 233.882L0 199.941L33.9411 166Z" fill="white"/>
+                <path d="M397.941 166L431.882 199.941L397.941 233.882L364 199.941L397.941 166Z" fill="white"/>
+                <path d="M106.649 251.861C126.07 292.738 167.734 321 216 321C263.845 321 305.202 293.229 324.837 252.929L363 263.155L365.099 258.159C341.83 317.769 283.848 360 216 360C149.652 360 92.7369 319.615 68.4934 262.086L106.649 251.861Z" fill="white"/>
+                <path d="M216 40C281.837 40 338.385 79.7656 362.94 136.588L324.719 146.828C305.036 106.659 263.749 79 216 79C168.58 79 127.532 106.279 107.69 146L69.424 135.747C94.1714 79.3732 150.488 40 216 40Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 03 Сімейне -->
+          <div class="svc-card">
+            <div class="svc-body">
+              <span class="svc-num">03 / Сімейне</span>
+              <h3 class="svc-title"><span class="svc-title-inner">Сімейне право</span></h3>
+              <p class="svc-desc">Розлучення та поділ майна, визначення місця проживання дітей, аліменти. Медіація сімейних конфліктів та шлюбні договори.</p>
+            </div>
+            <div class="svc-icon">
+              <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M200.941 42L234.882 75.9411L200.941 109.882L167 75.9411L200.941 42Z" fill="white"/>
+                <path d="M177 311H225V359H177V311Z" fill="white"/>
+                <path d="M58.5 344.5L30 316L199.5 146.5L369 316L341.598 344.5L200.438 204L58.5 344.5Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 04 Банки -->
+          <div class="svc-card">
+            <div class="svc-body">
+              <span class="svc-num">04 / Банки</span>
+              <h3 class="svc-title"><span class="svc-title-inner">Спори з банками</span></h3>
+              <p class="svc-desc">Захист від незаконного стягнення боргів, реструктуризація кредитів, оскарження дій банків та колекторів у переговорах і суді.</p>
+            </div>
+            <div class="svc-icon">
+              <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M201.575 167.268L235.163 200.855L201.221 234.796L167.634 201.209L201.575 167.268Z" fill="white"/>
+                <path d="M64.634 91.259L92.8931 63L161.911 132.018L133.652 160.277L64.634 91.259Z" fill="white"/>
+                <path d="M238.634 268.527L266.893 240.268L335.911 309.285L307.652 337.544L238.634 268.527Z" fill="white"/>
+                <path d="M309.286 64.6338L337.545 92.8928L268.527 161.911L240.268 133.652L309.286 64.6338Z" fill="white"/>
+                <path d="M132.018 238.634L160.277 266.893L91.259 335.911L63 307.652L132.018 238.634Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 05 Трудові -->
+          <div class="svc-card">
+            <div class="svc-body">
+              <span class="svc-num">05 / Трудові</span>
+              <h3 class="svc-title"><span class="svc-title-inner">Трудові спори</span></h3>
+              <p class="svc-desc">Захист від незаконного звільнення, стягнення заборгованої заробітної плати, поновлення на роботі, оскарження стягнень через суд.</p>
+            </div>
+            <div class="svc-icon">
+              <svg viewBox="0 0 434 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M193 176H240.5V224H193V176Z" fill="white"/>
+                <path d="M193 56H240.5V104H193V56Z" fill="white"/>
+                <path d="M193 296H240.5V344H193V296Z" fill="white"/>
+                <path d="M144.5 287L116 315.5L0 199.5L114.402 85.0978L142.902 112.5L57.5 198.562L144.5 287Z" fill="white"/>
+                <path d="M289 113.598L317.5 85.0977L433.5 201.098L319.098 315.5L290.598 288.098L376 202.036L289 113.598Z" fill="white"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 06 CTA — replaces the old 06–09 cards so this section doesn't
+               take forever to scroll through; ends on a call to action
+               instead of 4 more service cards. -->
+          <div class="svc-card svc-card-cta">
+            <div class="svc-body">
+              <span class="svc-num">06 / Консультація</span>
+              <h3 class="svc-title"><span class="svc-title-inner">Потрібна юридична<br class="svc-title-br">допомога?</span></h3>
+              <p class="svc-desc">Розкажіть про вашу ситуацію — ми оцінимо перспективи справи та запропонуємо рішення протягом робочого дня.</p>
+              <div class="svc-cta-group">
+                <a href="praktyka.html" class="svc-cta-btn-outline">Усі напрямки <span class="svc-cta-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                <a href="kontakty.html" class="cert-panel-cta">Отримати консультацію</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Progress strip — shown during phase 3 -->
+      <div class="cards-prog-strip" id="cardsProgStrip">
+        <div class="cards-prog-track">
+          <div class="cards-prog-fill" id="cardsFill"></div>
+        </div>
+        <div class="cards-prog-count"><span id="cardsVisible">0</span> / 6</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SECTION 4: SELECTED CASES ══ -->
+  <section class="faq-section" id="selected-cases">
+    <h2 class="faq-top-label">Вибрані справи</h2>
+    <div class="faq-list" id="faqList">
+
+      <a href="sprava-template.html" class="faq-item" data-img="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%B8%D0%B8%CC%86_%D1%81%D0%BF%D1%96%D1%80_%D0%BC%D1%96%D0%B6_%D0%B0%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_jot9o9.webp">
+        <span class="faq-n">01</span>
+        <div class="faq-q-wrap"><h3 class="faq-q">Корпоративний спір між акціонерами</h3></div>
+        <span class="faq-thumb"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%B8%D0%B8%CC%86_%D1%81%D0%BF%D1%96%D1%80_%D0%BC%D1%96%D0%B6_%D0%B0%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_jot9o9.webp" alt="Корпоративний спір між акціонерами" loading="lazy" /></span>
+        <span class="faq-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a href="sprava-template.html" class="faq-item" data-img="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%92%D0%B8%D0%B7%D0%BD%D0%B0%D0%BD%D0%BD%D1%8F_%D0%BF%D1%80%D0%B0%D0%B2%D0%B0_%D0%B2%D0%BB%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%96_%D0%BD%D0%B0_%D0%BD%D0%B5%D1%80%D1%83%D1%85%D0%BE%D0%BC%D1%96%D1%81%D1%82%D1%8C_idsgmj.webp">
+        <span class="faq-n">02</span>
+        <div class="faq-q-wrap"><h3 class="faq-q">Захист активів бізнесу від рейдерства</h3></div>
+        <span class="faq-thumb"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%92%D0%B8%D0%B7%D0%BD%D0%B0%D0%BD%D0%BD%D1%8F_%D0%BF%D1%80%D0%B0%D0%B2%D0%B0_%D0%B2%D0%BB%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%96_%D0%BD%D0%B0_%D0%BD%D0%B5%D1%80%D1%83%D1%85%D0%BE%D0%BC%D1%96%D1%81%D1%82%D1%8C_idsgmj.webp" alt="Захист активів бізнесу від рейдерства" loading="lazy" /></span>
+        <span class="faq-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a href="sprava-template.html" class="faq-item" data-img="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%9C%D1%96%D0%B6%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B8%D0%B8%CC%86_%D0%BA%D0%BE%D0%BC%D0%B5%D1%80%D1%86%D1%96%D0%B8%CC%86%D0%BD%D0%B8%D0%B8%CC%86_%D1%81%D0%BF%D1%96%D1%80_cekwpw.webp">
+        <span class="faq-n">03</span>
+        <div class="faq-q-wrap"><h3 class="faq-q">Визнання права власності на нерухомість</h3></div>
+        <span class="faq-thumb"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%9C%D1%96%D0%B6%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B8%D0%B8%CC%86_%D0%BA%D0%BE%D0%BC%D0%B5%D1%80%D1%86%D1%96%D0%B8%CC%86%D0%BD%D0%B8%D0%B8%CC%86_%D1%81%D0%BF%D1%96%D1%80_cekwpw.webp" alt="Визнання права власності на нерухомість" loading="lazy" /></span>
+        <span class="faq-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a href="sprava-template.html" class="faq-item" data-img="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%93%D1%83%D1%87%D0%BD%D0%B0_%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B0_%D0%BF%D1%80%D0%BE_%D1%81%D0%BF%D0%B0%D0%B4%D1%89%D0%B8%D0%BD%D1%83_rkyq6h.webp">
+        <span class="faq-n">04</span>
+        <div class="faq-q-wrap"><h3 class="faq-q">Міжнародний комерційний спір</h3></div>
+        <span class="faq-thumb"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%93%D1%83%D1%87%D0%BD%D0%B0_%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B0_%D0%BF%D1%80%D0%BE_%D1%81%D0%BF%D0%B0%D0%B4%D1%89%D0%B8%D0%BD%D1%83_rkyq6h.webp" alt="Міжнародний комерційний спір" loading="lazy" /></span>
+        <span class="faq-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <a href="sprava-template.html" class="faq-item" data-img="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826480/%D0%97%D0%B0%D1%85%D0%B8%D1%81%D1%82_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D1%96%D0%B2_%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81%D1%83_%D0%B2%D1%96%D0%B4_%D1%80%D0%B5%D0%B8%CC%86%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%B0_x4j5a9.webp">
+        <span class="faq-n">05</span>
+        <div class="faq-q-wrap"><h3 class="faq-q">Гучна справа про спадщину</h3></div>
+        <span class="faq-thumb"><img src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826480/%D0%97%D0%B0%D1%85%D0%B8%D1%81%D1%82_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D1%96%D0%B2_%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81%D1%83_%D0%B2%D1%96%D0%B4_%D1%80%D0%B5%D0%B8%CC%86%D0%B4%D0%B5%D1%80%D1%81%D1%82%D0%B2%D0%B0_x4j5a9.webp" alt="Гучна справа про спадщину" loading="lazy" /></span>
+        <span class="faq-arr"><svg class="arr-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Floating image (follows cursor on hover; src swapped per-item via data-img, see faqFloat JS) -->
+  <div class="faq-float" id="faqFloat">
+    <img id="faqFloatImg" src="https://res.cloudinary.com/dbvoxbebo/image/upload/f_auto,q_auto,w_1200/v1789826479/%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D0%B8%D0%B8%CC%86_%D1%81%D0%BF%D1%96%D1%80_%D0%BC%D1%96%D0%B6_%D0%B0%D0%BA%D1%86%D1%96%D0%BE%D0%BD%D0%B5%D1%80%D0%B0%D0%BC%D0%B8_jot9o9.webp" alt="" loading="lazy" />
+  </div>
+
+  <!-- ══ SECTION 5: CLOSING STATEMENT ══ -->
+  <section class="spark-section" id="contacts">
+    <div class="spark-sticky">
+      <div class="spark-wrap">
+        <div class="spark-ray ray-1"><span class="ray-line"></span><span class="ray-num">01</span></div>
+        <div class="spark-ray ray-2"><span class="ray-line"></span><span class="ray-num">02</span></div>
+        <div class="spark-ray ray-3"><span class="ray-line"></span><span class="ray-num">03</span></div>
+        <div class="spark-ray ray-4"><span class="ray-line"></span><span class="ray-num">04</span></div>
+        <div class="spark-ray ray-5"><span class="ray-line"></span><span class="ray-num">05</span></div>
+        <div class="spark-ray ray-6"><span class="ray-line"></span><span class="ray-num">06</span></div>
+        <div class="spark-ray ray-7"><span class="ray-line"></span><span class="ray-num">07</span></div>
+        <div class="spark-ray ray-8"><span class="ray-line"></span><span class="ray-num">08</span></div>
+        <div class="spark-center" id="sparkCenter">
+          <span class="line-mask"><span class="line-inner revealed" id="sparkL1">Знання &amp; Досвід</span></span>
+          <span class="line-mask"><span class="line-inner revealed" id="sparkL2">Результат</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CERTIFICATES ══ -->
+  <section class="certs-section" id="certificates">
+
+    <div class="cert-panel cp-1">
+      <div class="cert-panel-label">(АС)</div>
+      <div class="cert-panel-num">01</div>
+      <h3 class="cert-panel-heading">Адвокатський<br>сертифікат.</h3>
+      <div class="cert-panel-features">
+        <div class="cert-panel-feature">Право практики по всій Україні</div>
+        <div class="cert-panel-feature">Представництво в усіх судах</div>
+      </div>
+      <p class="cert-panel-desc">Виданий Національною асоціацією адвокатів України — підтверджує право на повноцінну адвокатську діяльність і захист клієнтів у будь-якій інстанції.</p>
+      <div class="cert-panel-cta-wrap">
+        <a href="kontakty.html" class="cert-panel-cta">Отримати консультацію</a>
+      </div>
+      <div class="cert-panel-visual">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923535/36696fcf-ace9-43ee-a908-5fab89f399d4_flis7c.png" alt="Адвокатський сертифікат" loading="lazy" />
+        <button class="cert-visual-expand" type="button" aria-label="Розгорнути зображення" data-lightbox-src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923535/36696fcf-ace9-43ee-a908-5fab89f399d4_flis7c.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cert-panel cp-2">
+      <div class="cert-panel-label">(МА)</div>
+      <div class="cert-panel-num">02</div>
+      <h3 class="cert-panel-heading">Міжнародна<br>акредитація.</h3>
+      <div class="cert-panel-features">
+        <div class="cert-panel-feature">International Bar Association</div>
+        <div class="cert-panel-feature">Глобальна мережа правників</div>
+      </div>
+      <p class="cert-panel-desc">Відповідність міжнародним стандартам юридичної практики та доступ до провідної світової спільноти адвокатів і юристів.</p>
+      <div class="cert-panel-cta-wrap">
+        <a href="kontakty.html" class="cert-panel-cta">Отримати консультацію</a>
+      </div>
+      <div class="cert-panel-visual">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923536/283a2977-03ca-4a52-bfaf-3c3036339ddf_aldpzj.png" alt="Міжнародна акредитація" loading="lazy" />
+        <button class="cert-visual-expand" type="button" aria-label="Розгорнути зображення" data-lightbox-src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923536/283a2977-03ca-4a52-bfaf-3c3036339ddf_aldpzj.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cert-panel cp-3">
+      <div class="cert-panel-label">(МД)</div>
+      <div class="cert-panel-num">03</div>
+      <h3 class="cert-panel-heading">Медіація<br>та арбітраж.</h3>
+      <div class="cert-panel-features">
+        <div class="cert-panel-feature">Центр медіації при ТПП України</div>
+        <div class="cert-panel-feature">Досудове врегулювання спорів</div>
+      </div>
+      <p class="cert-panel-desc">Сертифікований медіатор, уповноважений вирішувати корпоративні й господарські конфлікти поза судом — швидше, дешевше, конфіденційно.</p>
+      <div class="cert-panel-cta-wrap">
+        <a href="kontakty.html" class="cert-panel-cta">Отримати консультацію</a>
+      </div>
+      <div class="cert-panel-visual">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923536/8fbc625b-4105-42cf-8ff9-17db3cd28d1b_ja0ibm.png" alt="Медіація та арбітраж" loading="lazy" />
+        <button class="cert-visual-expand" type="button" aria-label="Розгорнути зображення" data-lightbox-src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923536/8fbc625b-4105-42cf-8ff9-17db3cd28d1b_ja0ibm.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cert-panel cp-4">
+      <div class="cert-panel-label">(ЗД)</div>
+      <div class="cert-panel-num">04</div>
+      <h3 class="cert-panel-heading">Захист даних<br>та GDPR.</h3>
+      <div class="cert-panel-features">
+        <div class="cert-panel-feature">European Data Protection Board</div>
+        <div class="cert-panel-feature">Відповідність GDPR та ЗУ «Про захист ПД»</div>
+      </div>
+      <p class="cert-panel-desc">Кваліфікація у сфері захисту персональних даних — консультування бізнесу з питань privacy, compliance та відповідальності за витоки.</p>
+      <div class="cert-panel-cta-wrap">
+        <a href="kontakty.html" class="cert-panel-cta">Отримати консультацію</a>
+      </div>
+      <div class="cert-panel-visual">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923536/7f59acd9-aae7-4945-bc92-6cc6019a727a_rajymy.png" alt="Захист даних та GDPR" loading="lazy" />
+        <button class="cert-visual-expand" type="button" aria-label="Розгорнути зображення" data-lightbox-src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789923536/7f59acd9-aae7-4945-bc92-6cc6019a727a_rajymy.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="site-footer" id="siteFooter"></footer>
+
+
+  <script src="footer.js"></script>
+  <script>
+  /* ════════════════════════════════
+     HERO — crosshair lines + floating image follow cursor
+  ════════════════════════════════ */
+  (function () {
+    var lineV    = document.getElementById('heroLineV');
+    var lineH    = document.getElementById('heroLineH');
+    var labelL   = document.getElementById('heroLabelL');
+    var floatImg = document.getElementById('heroFloatImg');
+    var cursorEl = document.getElementById('cursor');
+
+    /* This whole effect (custom cursor dot + mouse-follow hero photo)
+       only makes sense on devices with a real hover-capable pointer.
+       On touch devices mousemove never fires, so without this guard
+       the RAF loops below would still spin forever from page load,
+       burning CPU/battery for zero visual effect. */
+    var supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    var IMG_W = 260, IMG_H = 185;
+    /* Resting position: ~65% x, 38% y */
+    var mx = window.innerWidth  * 0.65;
+    var my = window.innerHeight * 0.38;
+    var fx = mx, fy = my;
+    /* Custom cursor stays off-screen until the real mouse actually moves —
+       it must NOT default to the hero image's resting spot, or it sits
+       there as a stray mark over content (e.g. the cards section) whenever
+       the user scrolls without moving the mouse. */
+    var cx = -300, cy = -300, tx = -300, ty = -300;
+
+    /* The floating photo/line/label are all driven by mx — if the mouse
+       moves far enough left, the photo's box lands directly on top of
+       .hero-label-l (the "Військове · Цивільне..." tag text), which
+       stays put at a fixed left offset. Keep a floor on mx so the photo
+       can never slide over the label, no matter where the cursor goes —
+       this is what keeps the "tags left / photo right" composition intact
+       at every desktop width, not just the resting position. */
+    var minMX = 0;
+    function updateMinMX() {
+      var r = labelL.getBoundingClientRect();
+      minMX = r.right + 40 + IMG_W / 2;
+    }
+    updateMinMX();
+    window.addEventListener('resize', updateMinMX);
+
+    document.addEventListener('mousemove', function (e) {
+      // The custom cursor dot must keep following the real mouse everywhere,
+      // including over the open modal — only the hero parallax (background
+      // image/lines) should freeze while the modal is open.
+      tx = e.clientX; ty = e.clientY;
+      if (document.body.classList.contains('lf-modal-open')) return;
+      mx = Math.max(minMX, e.clientX); my = e.clientY;
+    });
+
+    /* Custom cursor dot (smooth) */
+    function tickCursor() {
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      if (cursorEl) { cursorEl.style.left = cx + 'px'; cursorEl.style.top = cy + 'px'; }
+      requestAnimationFrame(tickCursor);
+    }
+    if (supportsHover) requestAnimationFrame(tickCursor);
+
+    /* Fade image + lines + labels on nav/button hover */
+    var heroWrap = document.getElementById('heroWrap');
+    var heroEls = [floatImg, lineV, lineH, labelL];
+    var FADE_SEL = 'a, button, .btn-pill, .nav-cta, .logo';
+    heroWrap.addEventListener('mouseover', function (e) {
+      if (e.target.closest(FADE_SEL)) {
+        heroEls.forEach(function (el) { el.classList.add('hidden'); });
+      }
+    });
+    heroWrap.addEventListener('mouseout', function (e) {
+      if (e.target.closest(FADE_SEL) && !e.relatedTarget?.closest(FADE_SEL)) {
+        heroEls.forEach(function (el) { el.classList.remove('hidden'); });
+      }
+    });
+
+    /* Image cycling */
+    var cycleImgs = [
+      document.getElementById('floatImg0'),
+      document.getElementById('floatImg1'),
+      document.getElementById('floatImg2')
+    ];
+    var cycleIdx = 0;
+    var cycleDist = 0, lastCX = mx, lastCY = my;
+    var CYCLE_THRESHOLD = 200;
+    var needCycle = false;
+
+    /* Accumulate distance only — no DOM writes in mousemove */
+    document.addEventListener('mousemove', function (e) {
+      if (document.body.classList.contains('lf-modal-open')) return;
+      var dx = e.clientX - lastCX, dy = e.clientY - lastCY;
+      cycleDist += Math.sqrt(dx * dx + dy * dy);
+      lastCX = e.clientX; lastCY = e.clientY;
+      if (cycleDist >= CYCLE_THRESHOLD) {
+        cycleDist = 0;
+        needCycle = true;
+      }
+    });
+
+    /* These are position:absolute with no CSS top/left of their own — they
+       rely entirely on JS to be placed. The continuous follow-cursor loop
+       below only starts when supportsHover is true, but on a desktop-width
+       (>1024px) device that reports no fine hover pointer — a touchscreen
+       laptop, a hybrid 2-in-1, or DevTools' Responsive mode with touch
+       simulation on — that loop never runs, so these elements were being
+       left completely unpositioned and collapsing to their raw top-left
+       flow position, breaking the whole hero. Set the resting position
+       once immediately, unconditionally, so the hero always looks right;
+       only the ongoing cursor-follow animation is gated on hover support. */
+    floatImg.style.left = (fx - IMG_W / 2) + 'px';
+    floatImg.style.top  = (fy - IMG_H / 2) + 'px';
+    lineV.style.left = fx + 'px';
+    lineH.style.top  = fy + 'px';
+    labelL.style.top = fy + 'px';
+
+    /* Lines + image (slower lerp) — all DOM writes happen here */
+    function tick() {
+      fx += (mx - fx) * 0.09;
+      fy += (my - fy) * 0.09;
+
+      floatImg.style.left = (fx - IMG_W / 2) + 'px';
+      floatImg.style.top  = (fy - IMG_H / 2) + 'px';
+
+      lineV.style.left = fx + 'px';
+      lineH.style.top  = fy + 'px';
+
+      labelL.style.top = fy + 'px';
+
+      if (needCycle) {
+        needCycle = false;
+        cycleImgs[cycleIdx].style.opacity = '0';
+        cycleIdx = (cycleIdx + 1) % cycleImgs.length;
+        cycleImgs[cycleIdx].style.opacity = '1';
+      }
+
+      requestAnimationFrame(tick);
+    }
+    if (supportsHover) requestAnimationFrame(tick);
+
+
+  })();
+
+  /* ════════════════════════════════
+     SPLIT GROW — dark line at 76% grows in both directions.
+     grow-scene = 3×vH + cardTravel (height set by JS).
+     Phase 1 (scrolled 0 → vH):         lines slide up one by one.
+     Phase 2 (scrolled vH → 2vH):       dark panel grows to full screen.
+     Phase 3 (scrolled 2vH → 2vH + td): cards scroll horizontally.
+  ════════════════════════════════ */
+  (function () {
+    var scene      = document.getElementById('growScene');
+    var about      = document.getElementById('growAbout');
+    var dark       = document.getElementById('growDark');
+    var faqPeek    = document.getElementById('growFaqPeek');
+    var darkTitle  = document.getElementById('growDarkTitle');
+    var cardsWrap  = document.getElementById('growCardsWrap');
+    var cardsTrack = document.getElementById('cardsTrack');
+    var progStrip  = document.getElementById('cardsProgStrip');
+    var progFill   = document.getElementById('cardsFill');
+    var progCount  = document.getElementById('cardsVisible');
+    var ORIGIN   = 0.76;
+    var cardEls  = Array.from(cardsTrack.querySelectorAll('.svc-card'));
+    var CARDS_N  = cardEls.length;
+    var cardStep     = 0; /* px distance between two consecutive cards (card width + gap) */
+    var centerOffset = 0; /* px shift so the active card sits centered, not flush-left */
+    function measureCardStep() {
+      if (!cardEls.length) return;
+      var wrapRect = cardsWrap.getBoundingClientRect();
+      var r0 = cardEls[0].getBoundingClientRect();
+      centerOffset = Math.max(0, (wrapRect.width - r0.width) / 2);
+      if (cardEls.length > 1) {
+        var r1 = cardEls[1].getBoundingClientRect();
+        cardStep = r1.left - r0.left;
+      } else {
+        cardStep = r0.width;
+      }
+    }
+    var cardRev  = new Array(CARDS_N).fill(false);
+
+    function setSceneHeight() {
+      var vH = window.innerHeight;
+      /* Phase 1 now takes 1.5×vH instead of 1×vH (see update() below), so
+         the base budget grows from 3×vH to 3.5×vH to give it that extra
+         0.5×vH without shrinking phase 2 or phase 3's own scroll room.
+         Phase 3: each card gets 1.3×vH of scroll to flip through (slower,
+         easier to read), plus a 0.6×vH hold before card 0 starts sliding away. */
+      scene.style.height = (3.5 * vH + Math.round(vH * 0.6) + CARDS_N * Math.round(vH * 1.3)) + 'px';
+    }
+
+    /* ── Build line DOM ── */
+    var LINES_DESKTOP = [
+      'Досвід та принциповість у кожній справі:',
+      'захист інтересів клієнтів у найскладніших',
+      'правових ситуаціях, цивільні та кримінальні',
+      'провадження, господарські спори, сімейне',
+      'право та захист власності — від першої',
+      'консультації до фінального рішення суду.',
+    ];
+    var LINES_MOBILE = [
+      'Досвід та принциповість',
+      'у кожній справі:',
+      'захист інтересів',
+      'клієнтів у найскладніших',
+      'правових ситуаціях,',
+      'цивільні та кримінальні',
+      'провадження,',
+      'господарські спори,',
+      'сімейне право та захист',
+      'власності — від першої',
+      'консультації до рішення.',
+    ];
+    var container = document.getElementById('revealText');
+    var inners = [];
+    var words  = []; // flat list of every .rl-word span, in reading order, across all lines
+    var N = 0;
+    var isMobileLines = null; // tracks which LINES array is currently built, so a resize across the 768px breakpoint rebuilds instead of just re-fitting stale content
+
+    /* Build (or rebuild) the line spans for the current breakpoint.
+       Each line is split into individual .rl-word spans (gray by default,
+       CSS above turns them black one at a time via the .filled class) so
+       the paragraph fills in like ink as the user scrolls, instead of the
+       old slide-up-per-line reveal. */
+    function buildLines() {
+      var mobile = window.innerWidth <= 768;
+      if (isMobileLines === mobile) return false; // already built for this breakpoint
+      isMobileLines = mobile;
+      container.innerHTML = '';
+      words = [];
+      var LINES = mobile ? LINES_MOBILE : LINES_DESKTOP;
+      inners = LINES.map(function (text) {
+        var outer = document.createElement('div');
+        outer.className = 'rl-outer';
+        var inner = document.createElement('span');
+        inner.className = 'rl-inner';
+        var parts = text.split(' ');
+        parts.forEach(function (word, idx) {
+          var w = document.createElement('span');
+          w.className = 'rl-word';
+          w.textContent = word;
+          inner.appendChild(w);
+          words.push(w);
+          if (idx < parts.length - 1) inner.appendChild(document.createTextNode(' '));
+        });
+        outer.appendChild(inner);
+        container.appendChild(outer);
+        return inner;
+      });
+      N = inners.length;
+      return true;
+    }
+    buildLines();
+
+    /* Fit the whole block to one shared font-size so it fills the reveal
+       box in BOTH directions: no line's width exceeds the container width,
+       and the stacked lines' total height fills the container height (so
+       there's no leftover blank space above/below on short viewports). We
+       take the smaller of the two candidate sizes — whichever constraint
+       is tighter wins, so text never overflows either way. */
+    function fitRevealLines() {
+      var wrap = container.closest('.reveal-wrap');
+      var contW = container.offsetWidth;
+      var contH = wrap ? wrap.clientHeight : 0;
+      if (!contW || !inners.length) return;
+      inners.forEach(function(inner) {
+        inner.style.whiteSpace = 'nowrap';
+        inner.style.fontSize = '';           // reset to CSS base
+      });
+      var baseFs = parseFloat(getComputedStyle(inners[0]).fontSize);
+      if (!baseFs) return;
+
+      /* Width constraint — longest line must fit the container width. */
+      var minRatio = Infinity;
+      inners.forEach(function(inner) {
+        var tw = inner.scrollWidth;
+        if (tw > 0) {
+          var ratio = contW / tw;
+          if (ratio < minRatio) minRatio = ratio;
+        }
+      });
+      var widthFitFs = minRatio === Infinity ? baseFs : baseFs * minRatio;
+
+      /* Height constraint — stacked lines (+ gaps) should fill the box. */
+      var heightFitFs = widthFitFs;
+      if (contH) {
+        var computedStyle = getComputedStyle(container);
+        var gap = parseFloat(computedStyle.gap) || 0;
+        var lineHeightPx = parseFloat(getComputedStyle(inners[0]).lineHeight) || baseFs * 1.1;
+        var lhRatio = lineHeightPx / baseFs;
+        var totalGap = gap * Math.max(0, N - 1);
+        heightFitFs = (contH - totalGap) / (N * lhRatio);
+      }
+
+      var finalFs = Math.max(14, Math.min(widthFitFs, heightFitFs));
+      var sharedFs = Math.floor(finalFs) + 'px';
+      inners.forEach(function(inner) {
+        inner.style.fontSize = sharedFs;
+      });
+    }
+    /* Each word fills in (gray → black) at evenly spaced scroll thresholds
+       across phase 1, in reading order. Recomputed whenever the line set is
+       rebuilt (breakpoint change), since the words array changes with it. */
+    var WORD_THRESHOLDS = [];
+    function updateThresholds() {
+      var total = words.length;
+      WORD_THRESHOLDS = words.map(function (_, i) {
+        return (i + 0.5) / (total + 1);
+      });
+    }
+    updateThresholds();
+
+    fitRevealLines();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitRevealLines);
+    }
+    var _fitTimer;
+    window.addEventListener('resize', function() {
+      clearTimeout(_fitTimer);
+      _fitTimer = setTimeout(function () {
+        var rebuilt = buildLines();
+        fitRevealLines();
+        if (rebuilt) updateThresholds();
+      }, 60);
+    });
+
+    function update() {
+      var vH       = window.innerHeight;
+      var rect     = scene.getBoundingClientRect();
+      var scrolled = -rect.top;
+
+      /* Phase 1: word-by-word gray → black fill (scrolled 0 → 1.5vH).
+         Was scrolled/vH — every word filled in within exactly one
+         viewport of scroll, which read as rushed. Stretched to 1.5× that
+         distance so it reads slower. Phase 2 below is shifted to start
+         at the same scrolled=1.5vH point this now ends at, so the dark
+         panel no longer starts growing in before the text finishes
+         filling (it was still starting at the old scrolled=vH mark,
+         which visibly overlapped the slower fill). */
+      var p1 = Math.min(1, Math.max(0, scrolled / (vH * 1.5)));
+      for (var i = 0; i < words.length; i++) {
+        if (p1 >= WORD_THRESHOLDS[i]) {
+          words[i].classList.add('filled');
+        } else {
+          words[i].classList.remove('filled');
+        }
+      }
+
+      /* Phase 2: grow dark panel (scrolled 1.5vH → 2.5vH) */
+      var p2 = Math.min(1, Math.max(0, (scrolled - vH * 1.5) / vH));
+      var h      = 2 + p2 * (vH - 2);
+      var origin = vH * ORIGIN;
+      dark.style.opacity = p2 > 0 ? '1' : '0';
+      dark.style.height = h + 'px';
+      dark.style.top    = (origin - h * ORIGIN) + 'px';
+      about.style.transform   = 'translateY(' + (-p2 * vH) + 'px)';
+      faqPeek.style.transform = 'translateY(' + (p2 * vH * (1 - ORIGIN)) + 'px)';
+
+      /* Phase 3: card sequence — one card per 1.3×vH of scroll, track slides horizontally */
+      if (p2 >= 1) {
+        darkTitle.classList.add('visible');
+        dark.style.height = vH + 'px';
+        dark.style.top    = '0px';
+
+        var perCard    = Math.round(vH * 1.3);
+        /* Extra scroll distance held on card 0 before the track starts
+           moving, so the first card doesn't fly by on scroll momentum
+           carried in from phase 2. */
+        var FIRST_HOLD = Math.round(vH * 0.6);
+        var p3scrollRaw = Math.max(0, scrolled - 2.5 * vH);
+        var p3scroll    = Math.max(0, p3scrollRaw - FIRST_HOLD);
+
+        /* Continuous, smooth mapping — no stop/hold on any card past the
+           first. Cards are narrower than the wrap (see .svc-card width in
+           CSS), so the next card is always partly visible peeking in from
+           the side while the current one is still on screen. */
+        var trackProg  = Math.min(CARDS_N - 1, Math.max(0, p3scroll / perCard));
+        var activeIdx  = Math.min(CARDS_N - 1, Math.round(trackProg));
+
+        if (!cardStep) measureCardStep();
+        cardsTrack.style.transform = 'translateX(' + Math.round(centerOffset - trackProg * cardStep) + 'px)';
+
+        /* Reveal both the card we're leaving and the one peeking in next,
+           since two cards can be partly on screen at once. */
+        var lowIdx  = Math.max(0, Math.min(CARDS_N - 1, Math.floor(trackProg)));
+        var highIdx = Math.max(0, Math.min(CARDS_N - 1, Math.ceil(trackProg)));
+        for (var j = 0; j < CARDS_N; j++) {
+          if (j === lowIdx || j === highIdx) {
+            cardEls[j].classList.add('in');
+            cardRev[j] = true;
+          } else {
+            cardEls[j].classList.remove('in');
+          }
+        }
+
+        cardsWrap.classList.add('active');
+        progStrip.classList.add('active');
+        if (progFill)  progFill.style.width  = ((trackProg + 1) / CARDS_N * 100) + '%';
+        if (progCount) progCount.textContent = activeIdx + 1;
+      } else {
+        darkTitle.classList.remove('visible');
+        cardsWrap.classList.remove('active');
+        progStrip.classList.remove('active');
+        cardEls.forEach(function(c) { c.classList.remove('in'); });
+      }
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', function () { setSceneHeight(); cardStep = 0; update(); });
+    requestAnimationFrame(function () { setSceneHeight(); measureCardStep(); update(); });
+  })();
+
+
+  /* ════════════════════════════════
+     SECTION 4 — SELECTED CASES
+     hover floating image + reveal
+  ════════════════════════════════ */
+  (function () {
+    var faqList  = document.getElementById('faqList');
+    var faqFloat = document.getElementById('faqFloat');
+    var faqFloatImg = document.getElementById('faqFloatImg');
+    if (!faqList || !faqFloat) return;
+
+    /* Touch devices fire synthetic mouseenter on tap with no matching
+       mouseleave, which left items permanently "hovered" (and the rest
+       permanently dimmed). Only wire up hover behaviour on devices that
+       actually have a real hover-capable pointer (i.e. not touch). */
+    var supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    var items = Array.from(faqList.querySelectorAll('.faq-item'));
+    var my = 0, fx = 0, fy = 0, targetX = 0;
+    var hoveredItem = null;
+    var showTimer = null;
+
+    if (supportsHover) {
+      document.addEventListener('mousemove', function (e) { my = e.clientY; });
+
+      items.forEach(function (item) {
+        item.addEventListener('mouseenter', function () {
+          faqList.classList.add('has-hover');
+          item.classList.add('hovered');
+          hoveredItem = item;
+          if (faqFloatImg && item.dataset.img) faqFloatImg.src = item.dataset.img;
+          clearTimeout(showTimer);
+          showTimer = setTimeout(function () { faqFloat.classList.add('show'); }, 260);
+        });
+        item.addEventListener('mouseleave', function () {
+          item.classList.remove('hovered');
+          faqList.classList.remove('has-hover');
+          if (hoveredItem === item) hoveredItem = null;
+          clearTimeout(showTimer);
+          faqFloat.classList.remove('show');
+        });
+      });
+    }
+
+    function tick() {
+      /* Anchor the photo horizontally just to the left of the row's arrow
+         icon instead of trailing the cursor's X position — the cursor can
+         sit anywhere over the row's text while hovering, and following it
+         horizontally dragged the photo on top of the words. Only the
+         vertical position still follows the cursor. */
+      if (hoveredItem) {
+        var arr = hoveredItem.querySelector('.faq-arr');
+        if (arr) {
+          var rect = arr.getBoundingClientRect();
+          targetX = rect.left - 240 - 40;
+        }
+      }
+      fx += (targetX - fx) * 0.1;
+      fy += (my - fy) * 0.1;
+      faqFloat.style.transform = 'translate(' + fx + 'px, ' + (fy - 240) + 'px) rotate(-2deg)';
+      requestAnimationFrame(tick);
+    }
+    if (supportsHover) requestAnimationFrame(tick);
+  })();
+
+  /* SELECTED CASES — scroll reveal */
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll('#selected-cases .faq-item'));
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var item = entry.target;
+          var idx  = items.indexOf(item);
+          setTimeout(function () { item.classList.add('faq-revealed'); }, idx * 100);
+          io.unobserve(item);
+        }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(function (item) { io.observe(item); });
+  })();
+
+  /* ════════════════════════════════
+     FACTS — elliptical photo orbit + stats scroll-through (RAF)
+  ════════════════════════════════ */
+  (function () {
+    var section    = document.getElementById('about-facts');
+    if (!section) return;
+
+    var orbitEl    = section.querySelector('.photo-orbit');
+    var statsInner = document.getElementById('statsInner');
+    var photos     = Array.from(section.querySelectorAll('.orbit-photo'));
+    var items      = Array.from(section.querySelectorAll('.fact-item'));
+    var N          = photos.length; /* 6 */
+
+    /* ── Orbit geometry ── */
+    var RX          = 440;
+    var RY          = 660;
+    var CX_OFFSET   = -150;
+    var TILTS       = [-10, 7, -15, 5, -8, 13];
+    var BASE_ANGLES = photos.map(function (_, i) { return (i / N) * Math.PI * 2; });
+
+    /* ── Cache item centers within statsInner (computed once after layout) ── */
+    var itemCenters = null;
+    function cacheItemCenters() {
+      var innerRect = statsInner.getBoundingClientRect();
+      itemCenters = items.map(function (item) {
+        var r = item.getBoundingClientRect();
+        return (r.top - innerRect.top) + r.height / 2;
+      });
+    }
+
+    function getProgress() {
+      var rect       = section.getBoundingClientRect();
+      var scrolled   = Math.max(0, -rect.top);
+      var scrollable = section.offsetHeight - window.innerHeight;
+      return scrollable > 0 ? Math.min(1, scrolled / scrollable) : 0;
+    }
+
+    function draw(progress) {
+      var rot = progress * Math.PI * 2;
+      var cy  = orbitEl.offsetHeight / 2;
+      var pw  = photos[0].offsetWidth  || 170;
+      var ph  = photos[0].offsetHeight || 210;
+
+      /* ── Photos orbit ── */
+      photos.forEach(function (photo, i) {
+        var angle = BASE_ANGLES[i] + rot;
+        var x     = CX_OFFSET + Math.cos(angle) * RX;
+        var y     = cy + Math.sin(angle) * RY;
+        var vis   = Math.max(0, Math.min(1, x / 80));
+        var scale = 0.72 + 0.28 * vis;
+
+        photo.style.opacity   = vis;
+        photo.style.transform =
+          'translate(' + (x - pw / 2).toFixed(1) + 'px,' +
+                         (y - ph / 2).toFixed(1) + 'px)' +
+          ' rotate(' + TILTS[i % TILTS.length] + 'deg)' +
+          ' scale(' + scale.toFixed(3) + ')';
+      });
+
+      /* ── Stats: translate inner so active item is centered ── */
+      if (itemCenters && itemCenters.length === items.length) {
+        var panelH  = orbitEl.offsetHeight;
+        var smooth  = progress * (items.length - 1); /* 0 → 3 */
+        var lo      = Math.min(items.length - 2, Math.floor(smooth));
+        var t       = smooth - lo;
+        var midY    = itemCenters[lo] + t * (itemCenters[lo + 1] - itemCenters[lo]);
+        statsInner.style.transform = 'translateY(' + (panelH / 2 - midY).toFixed(1) + 'px)';
+
+        var ai = Math.round(smooth);
+        items.forEach(function (item, i) { item.classList.toggle('active', i === ai); });
+      }
+    }
+
+    /* ── IntersectionObserver: reveal facts section ── */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) section.classList.add('in'); });
+      }, { threshold: 0.08 });
+      io.observe(section);
+    }
+
+    /* ── Scroll-driven update (was an unconditional RAF loop running
+       forever from page load — switched to the same scroll+rAF-throttle
+       pattern used elsewhere on the site, so it only does work while
+       the page is actually being scrolled). ── */
+    var lastP = -1;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (!itemCenters) cacheItemCenters();
+      var p = getProgress();
+      if (Math.abs(p - lastP) > 0.00005) { lastP = p; draw(p); }
+    }
+    function onScroll() {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  /* ════════════════════════════════
+     PHOTO GALLERY — tile reveal + orbit fade-out
+  ════════════════════════════════ */
+  (function () {
+    var section   = document.getElementById('photoGallery');
+    var orbitEl   = document.getElementById('photoOrbit');
+    if (!section || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          section.classList.add('in');
+          /* Fade out orbit photos so it looks like they flew to gallery */
+          if (orbitEl) {
+            orbitEl.style.transition = 'opacity 0.6s ease';
+            orbitEl.style.opacity = '0';
+            orbitEl.style.pointerEvents = 'none';
+          }
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.12 });
+    io.observe(section);
+  })();
+
+  /* ════════════════════════════════
+     FOOTER — fit word + letter reveal
+  ════════════════════════════════ */
+  (function () {
+    var footer  = document.getElementById('siteFooter');
+    var wordEl  = document.getElementById('footerBigWord');
+    if (!footer || !wordEl) return;
+
+    /* Fit font-size so letters fill full width */
+    var letters = Array.from(wordEl.querySelectorAll('.fbw-letter'));
+    function fitWord() {
+      var containerW = footer.offsetWidth;
+      /* Set test size, measure natural text width as inline */
+      wordEl.style.fontSize = '300px';
+      /* scrollWidth at test size */
+      var testW = wordEl.scrollWidth;
+      if (testW === 0) testW = containerW; /* fallback */
+      var fs = Math.floor(300 * containerW / testW * 0.99);
+      wordEl.style.fontSize = fs + 'px';
+    }
+    fitWord();
+    window.addEventListener('resize', fitWord);
+
+    /* Reveal on scroll */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { footer.classList.add('in'); io.disconnect(); }
+        });
+      }, { threshold: 0.15 });
+      io.observe(footer);
+    }
+  })();
+
+
+  /* ════════════════════════════════
+     SECTION 5 — closing statement fade-in
+  ════════════════════════════════ */
+  (function () {
+    var section = document.getElementById('contacts');
+    if (!section || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) section.classList.add('in');
+      });
+    }, { threshold: 0.08 });
+    io.observe(section);
+  })();
+
+  /* ════════════════════════════════
+     SECTION 5 — words + background swap
+  ════════════════════════════════ */
+  (function () {
+    var section = document.getElementById('contacts');
+    var center  = document.getElementById('sparkCenter');
+    var l1      = document.getElementById('sparkL1');
+    var l2      = document.getElementById('sparkL2');
+    if (!section || !center || !l1 || !l2) return;
+
+    var LIGHT_TEXT = { l1: 'Знання &amp; Досвід', l2: 'Результат' };
+    var DARK_TEXT  = { l1: 'Довіра &amp; Захист', l2: 'Перемога' };
+    var THRESHOLD  = 140;
+    var STAGGER    = 260;
+    var EXIT_WAIT  = 600;
+
+    var isDark = false;
+    var timers = [];
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    function swapLine(el, html) {
+      el.classList.remove('revealed');
+      el.classList.add('exit');
+      timers.push(setTimeout(function () {
+        el.innerHTML = html;
+        el.classList.remove('exit');
+        el.classList.add('no-transition');
+        void el.offsetWidth;
+        el.classList.remove('no-transition');
+        requestAnimationFrame(function () {
+          el.classList.add('revealed');
+        });
+      }, EXIT_WAIT));
+    }
+
+    function update() {
+      var rect = section.getBoundingClientRect();
+      var scrolledPast = -rect.top;
+      var shouldBeDark = scrolledPast > THRESHOLD && rect.bottom > 0;
+
+      if (shouldBeDark === isDark) return;
+      isDark = shouldBeDark;
+
+      section.classList.toggle('dark', isDark);
+      var pair = isDark ? DARK_TEXT : LIGHT_TEXT;
+
+      clearTimers();
+      swapLine(l1, pair.l1);
+      timers.push(setTimeout(function () {
+        swapLine(l2, pair.l2);
+      }, STAGGER));
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+
+  /* ════════════════════════════════
+     SECTION 5 — strings spin clockwise on scroll,
+     numbers hang off them like weights
+  ════════════════════════════════ */
+  (function () {
+    var rayGroups = Array.from(document.querySelectorAll('.spark-ray'));
+    var N = rayGroups.length;
+    if (!N) return;
+
+    var lines = rayGroups.map(function (g) { return g.querySelector('.ray-line'); });
+    var nums  = rayGroups.map(function (g) { return g.querySelector('.ray-num'); });
+
+    var BASE_SPEED = 0.06;
+    var baseAngle  = rayGroups.map(function (_, i) { return -157.5 + i * 45; });
+
+    var lineEase    = rayGroups.map(function (_, i) { return 0.10 + (i % 4) * 0.03; });
+    var lineCurrent = baseAngle.slice();
+    var target      = 0;
+
+    var STIFFNESS  = 0.06;
+    var DAMPING    = 0.88;
+    var numCurrent = baseAngle.slice();
+    var numVel     = new Array(N).fill(0);
+
+    var raf = null;
+
+    function step() {
+      var moving = false;
+
+      for (var i = 0; i < N; i++) {
+        var lineTarget = baseAngle[i] + target;
+        var lineDiff = lineTarget - lineCurrent[i];
+        if (Math.abs(lineDiff) > 0.01) {
+          moving = true;
+          lineCurrent[i] += lineDiff * lineEase[i];
+        } else {
+          lineCurrent[i] = lineTarget;
+        }
+        lines[i].style.transform = 'rotate(' + lineCurrent[i].toFixed(2) + 'deg)';
+
+        var pull = (lineCurrent[i] - numCurrent[i]) * STIFFNESS;
+        numVel[i] = (numVel[i] + pull) * DAMPING;
+        numCurrent[i] += numVel[i];
+        if (Math.abs(numVel[i]) > 0.01 || Math.abs(lineCurrent[i] - numCurrent[i]) > 0.01) moving = true;
+
+        var a = numCurrent[i];
+        nums[i].style.transform =
+          'rotate(' + a.toFixed(2) + 'deg) translateX(calc(var(--r) + 26px)) rotate(' + (-a).toFixed(2) + 'deg) translate(-50%, -50%)';
+      }
+
+      raf = moving ? requestAnimationFrame(step) : null;
+    }
+
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset;
+      target = y * BASE_SPEED;
+      if (!raf) raf = requestAnimationFrame(step);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    step();
+  })();
+
+  /* ════════════════════════════════
+     CURSOR — switch to spinner
+  ════════════════════════════════ */
+  (function () {
+    var body     = document.body;
+    var heroWrap = document.querySelector('.hero-wrap');
+
+    function updateSection() {
+      var stillInHero = heroWrap.getBoundingClientRect().bottom > 0;
+      body.classList.toggle('post-hero', !stillInHero);
+    }
+    window.addEventListener('scroll', updateSection, { passive: true });
+    updateSection();
+
+  })();
+  </script>
+
+  <script>
+
+  /* ════════════════════════════════
+     CERT PANELS — "fall back" on scroll-out
+  ════════════════════════════════ */
+  (function () {
+    var panels = Array.from(document.querySelectorAll('.cert-panel'));
+    if (panels.length < 2) return;
+
+    function update() {
+      var vh = window.innerHeight;
+      for (var i = 0; i < panels.length - 1; i++) {
+        var next    = panels[i + 1];
+        var nextTop = next.getBoundingClientRect().top;
+        /* 0 = наступна панель ще не входить, 1 = повністю зайшла */
+        var coverage = Math.max(0, Math.min(1, (vh - nextTop) / vh));
+
+        if (coverage > 0) {
+          var scale  = 1 - coverage * 0.15;
+          var radius = 0;
+          var bright = 1 - coverage * 0.38;
+          panels[i].style.transform       = 'scale(' + scale.toFixed(4) + ')';
+          panels[i].style.borderRadius    = radius.toFixed(1) + 'px';
+          panels[i].style.filter          = 'brightness(' + bright.toFixed(3) + ')';
+          panels[i].style.transformOrigin = '50% 50%';
+        } else {
+          panels[i].style.transform    = '';
+          panels[i].style.borderRadius = '';
+          panels[i].style.filter       = '';
+        }
+      }
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+  </script>
+  <!-- Mobile hero photo cycling -->
+  <script>
+    (function() {
+      if (window.innerWidth > 768) return;
+      var imgs = document.querySelectorAll('.hero-mobile-photo img');
+      var caption = document.getElementById('heroMobileCaption');
+      if (!imgs.length) return;
+      var cur = 0;
+      setInterval(function() {
+        imgs[cur].classList.remove('mob-active');
+        cur = (cur + 1) % imgs.length;
+        imgs[cur].classList.add('mob-active');
+        if (caption) caption.textContent = imgs[cur].getAttribute('data-caption') || '';
+      }, 3500);
+    })();
+  </script>
+  <script src="smooth-scroll.js"></script>
+  <script src="header.js"></script>
+  <script src="char-hover.js"></script>
+  <script src="lead-form.js"></script>
+  <script src="nav.js"></script>
+  <script src="cursor.js"></script>
+  <script src="footer-word.js"></script>
+
+  <!-- ══ Certificate image lightbox ══ -->
+  <div class="img-lightbox" id="imgLightbox">
+    <button class="img-lightbox-close" id="imgLightboxClose" type="button" aria-label="Закрити">&times;</button>
+    <img id="imgLightboxImg" src="" alt="" />
+  </div>
+  <script>
+    (function () {
+      var lightbox = document.getElementById('imgLightbox');
+      var lightboxImg = document.getElementById('imgLightboxImg');
+      var closeBtn = document.getElementById('imgLightboxClose');
+      if (!lightbox) return;
+
+      function openLightbox(src) {
+        lightboxImg.src = src;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.cert-visual-expand').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openLightbox(btn.getAttribute('data-lightbox-src'));
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════
+   SCROLL CTA BANNER — shared styles
+   Linked by every page except index.
+═══════════════════════════════════ */
+
+.cta-scene {
+  position: relative;
+  height: 220vh;
+}
+
+/* Footer starts translated so JS jump is invisible */
+.site-footer {
+  transform: translateY(80px);
+}
+
+.cta-sticky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #E5623E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+.cta-sticky.active {
+  pointer-events: all;
+}
+
+.cta-bg-text {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(40px, 7vw, 110px); font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: rgba(255,255,255,0.18); white-space: nowrap;
+  pointer-events: none; z-index: 4; user-select: none;
+  will-change: opacity, transform, filter;
+}
+
+/* Photo: full-screen parent with clip-path mask.
+   The img inside is sized by JS so the full photo is always visible
+   within the clip window (Phase A), then grows to cover (Phase B).
+   width/left/transform default to full-bleed here but are overridden by
+   JS (setCoverSize) to a centered, capped-width box on screens wider than
+   the banner's MAX_VW content cap — that keeps the frame itself narrower
+   than the viewport (orange visible on the sides) while still stretching
+   top-to-bottom, so the photo crops on its sides instead of leaving empty
+   letterboxed gaps above/below. */
+.cta-photo-img {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  z-index: 2;
+  will-change: clip-path;
+  /* clip-path set by JS */
+}
+.cta-photo-img img {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  will-change: transform;
+  /* width / height set by JS once; scale animated via transform */
+}
+
+/* Content — top/left set by JS based on MARGIN2 */
+.cta-content {
+  position: absolute;
+  top: 0; left: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.cta-content h2 {
+  font-size: clamp(24px, 3vw, 48px);
+  font-weight: 700; color: #fff;
+  line-height: 1.05; max-width: 640px;
+  margin-bottom: 18px;
+}
+.cta-rl-outer { display: block; overflow: hidden; padding-bottom: 0.06em; } /* prevent descender clipping */
+.cta-rl-inner {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 0.9s cubic-bezier(0.16,1,0.3,1) var(--d,0s);
+}
+.cta-rl-inner.in { transform: translateY(0); }
+
+.cta-outline-btn {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.5);
+  color: #fff; text-decoration: none;
+  font-size: 16px; font-weight: 500;
+  letter-spacing: 0.04em; padding: 14px;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 0.5s ease,
+              transform 0.5s cubic-bezier(0.16,1,0.3,1),
+              background 0.2s, border-color 0.2s;
+}
+.cta-outline-btn.in { opacity: 1; transform: none; }
+.cta-outline-btn:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+@media (max-width: 768px) {
+  .cta-content { left: 24px; top: 8vh; right: 17px; }
+  .cta-content h2 { font-size: clamp(28px, 8vw, 44px); max-width: none; margin-bottom: 8px; }
+  .cta-outline-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
+/* .cta-mobile kept hidden — CTA banner reverted to the original
+   desktop scroll-driven animation on every breakpoint. */
+.cta-mobile { display: none; }

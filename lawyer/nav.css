@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════
+   SHARED NAV — single source of truth
+   Linked by every page. Mobile styles
+   are in mobile-nav.css.
+═══════════════════════════════════ */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: max(0px, calc(50vw - 872px));
+  right: max(0px, calc(50vw - 872px));
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 1.5vw, 28px) clamp(24px, 3vw, 58px);
+  pointer-events: all;
+  background: transparent;
+  transition: background 0.35s ease,
+              backdrop-filter 0.35s ease;
+}
+.nav--scrolled { background: transparent; }
+
+/* Compact (scrolled-down) state — the nav's own padding/size never
+   changes (so nothing about the bar moves toward the screen edge); only
+   the nav-links/logo-name fade out, driven directly by nav.js every
+   animation frame (a continuous lerp toward a target) so the fade stays
+   smooth even if the compact class flips quickly during real scrolling. */
+
+/* Logo */
+.logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 30px; height: 30px;
+  flex-shrink: 0;
+  display: block;
+  transition: filter 0.35s ease;
+}
+.logo-icon svg { display: block; width: 100%; height: 100%; }
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.logo-name {
+  font-family: 'Geologica', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #1a1a1a;
+  transition: color 0.35s ease;
+}
+.logo-sub {
+  font-family: 'Geologica', sans-serif;
+  font-size: 8px;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(26,26,26,0.35);
+  transition: color 0.35s ease;
+}
+.nav--on-dark .logo-sub { color: rgba(255,255,255,0.35); }
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 34px);
+  list-style: none;
+}
+.nav-links li { flex-shrink: 0; }
+.nav-links a {
+  color: rgba(26,26,26,0.6);
+  text-decoration: none;
+  font-size: clamp(11px, 1vw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  padding: 14px 10px;
+  margin: -14px -10px;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: #1a1a1a; }
+.nav-links a.active {
+  color: #1a1a1a;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* CTA button */
+.nav-cta {
+  /* Anchors default to display:inline, so a plain <a>'s top/bottom
+     padding + border paint outside the line box without adding to it —
+     the parent <li>/<ul> never actually grows to contain the button's
+     real height. inline-block makes the button a proper box that its
+     container is sized around (the .nav-links a hit-area trick below
+     relies on staying display:inline, so this override is scoped to
+     .nav-cta only). */
+  display: inline-block;
+  border: 1px solid rgba(26,26,26,0.4);
+  padding: clamp(10px, 1.2vw, 14px) !important;
+  margin: 0 !important;
+  border-radius: 0;
+  color: #1a1a1a !important;
+  font-size: clamp(13px, 1.2vw, 16px) !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.35s ease, border-color 0.35s ease, background 0.2s !important;
+}
+.nav-cta:hover { background: rgba(26,26,26,0.07) !important; }
+
+/* ── Dark-section palette ── */
+.nav--on-dark .logo-name  { color: #fff; }
+.nav--on-dark .logo-icon  { filter: invert(1); }
+.nav--on-dark .nav-links a { color: rgba(255,255,255,0.6); }
+.nav--on-dark .nav-links a:hover { color: #fff; }
+.nav--on-dark .nav-links a.active {
+  color: #fff;
+  pointer-events: none;
+  cursor: default;
+}
+.nav--on-dark .nav-cta { color: #fff !important; border-color: rgba(255,255,255,0.5); }
+.nav--on-dark .nav-cta:hover { background: rgba(255,255,255,0.1) !important; }

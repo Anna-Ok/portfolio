@@ -1,0 +1,3500 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Civora</title>
+<meta name="description" content="Civora — a governed Legal & Compliance Frontdoor that runs every request from intake to decision, with a full audit trail.">
+<script>document.documentElement.classList.add('js-reveal');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..500&family=Inter:wght@400;500;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
+
+<style>
+  :root{
+    --navy-deep:#1c3357;
+    --navy-mid:#3a5680;
+    --sand-light:#e7dcc7;
+    --sand-warm:#cbb896;
+    --ink:#14171c;
+    --paper:#f7f3ea;
+    --white:#ffffff;
+    --line: rgba(255,255,255,0.06);
+    --line-dark: rgba(20,23,28,0.12);
+    --guide-line: rgba(20,23,28,0.11);
+    --text-body:#3a362e;
+    --text-muted:#6b6558;
+
+    /* Layout stage: content stops growing past this width — extra
+       viewport space on large screens becomes side margin ("ears")
+       instead of the design continuing to scale up. --ear is the single
+       source of truth for that side margin, used identically by the
+       guide lines and the content so they always move as one block. */
+    --stage-max: 1920px;
+    --edge-gutter: 100px;
+    --content-inset: 24px;
+    --ear: max(0px, calc((100vw - var(--stage-max)) / 2));
+    --stage-inset: calc(var(--ear) + var(--edge-gutter) + var(--content-inset));
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{
+    font-size:16px;
+    overflow-x:clip;
+  }
+
+  html.lenis, html.lenis body{
+    height:auto;
+  }
+
+  html.lenis.lenis-smooth{
+    scroll-behavior:auto;
+  }
+
+  .schibsted-grotesk{
+    font-family:"Schibsted Grotesk", sans-serif;
+    font-optical-sizing:auto;
+    font-style:normal;
+  }
+
+  @font-face{
+    font-family:"Scto Grotesk A";
+    src:url("fonts/SctoGroteskA.woff2") format("woff2"),
+        url("fonts/SctoGroteskA.woff") format("woff"),
+        url("fonts/SctoGroteskA.ttf") format("truetype");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+  }
+
+  .scto-grotesk{
+    font-family:"Scto Grotesk A", sans-serif;
+  }
+
+  body{
+    margin:0;
+    position:relative;
+    background:var(--paper);
+    font-family:'Scto Grotesk A', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color:var(--text-body);
+    overflow-x:clip;
+  }
+
+  img{ max-width:100%; display:block; }
+
+  a{ color:inherit; }
+
+  .wrap{
+    margin-inline:var(--ear);
+    padding-inline:calc(var(--edge-gutter) + var(--content-inset));
+  }
+
+  /* ---------- Grid guide lines (run the full height of the site) ---------- */
+  .grid-lines{
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:var(--ear);
+    right:var(--ear);
+    pointer-events:none;
+    z-index:40;
+  }
+  .grid-lines::before,
+  .grid-lines::after{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:linear-gradient(to bottom,
+      rgba(255,255,255,0.06) 0rem,
+      rgba(255,255,255,0.06) 43.75rem,
+      var(--guide-line) 56.25rem,
+      var(--guide-line) 100%);
+  }
+  .grid-lines::before{ left:var(--edge-gutter); }
+  .grid-lines::after{ right:var(--edge-gutter); }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:inherit;
+    font-size:16px;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .btn-dark{
+    position:relative;
+    z-index:0;
+    overflow:hidden;
+    background:var(--ink);
+    border:none;
+    color:var(--white);
+    padding:14px 20px;
+    border-radius:0;
+    transition:color .35s ease;
+  }
+  .btn-dark::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:var(--white);
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+    pointer-events:none;
+  }
+  .btn-dark:hover::before{ transform:scaleX(1); }
+  .btn-dark:hover{ color:var(--ink); }
+  .btn-dark:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
+
+  /* ============================================
+     HERO
+     ============================================ */
+
+  .hero{
+    position:relative;
+    min-height:57.5rem;
+    display:flex;
+    flex-direction:column;
+    background:linear-gradient(180deg,
+      var(--navy-deep) 0%,
+      var(--navy-mid) 32%,
+      #8b93a0 52%,
+      #b9ac95 68%,
+      var(--sand-warm) 82%,
+      var(--sand-light) 100%);
+    overflow:hidden;
+    color:var(--white);
+  }
+
+  .hero-inner{
+    margin-inline:var(--ear);
+    padding-inline:calc(var(--edge-gutter) + var(--content-inset));
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+
+  nav{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    padding-block:1.25rem 1.25rem;
+    margin-inline:calc(-1 * var(--stage-inset));
+    padding-inline:var(--stage-inset);
+    border-bottom:1px solid var(--line);
+    position:relative;
+    z-index:2;
+    gap:1rem;
+  }
+
+  .logo{
+    font-family:'Scto Grotesk A', Georgia, 'Times New Roman', serif;
+    font-size:1.375rem;
+    letter-spacing:0.14em;
+    font-weight:500;
+    text-decoration:none;
+    color:var(--white);
+  }
+
+  .nav-links{
+    display:flex;
+    gap:2.25rem;
+    list-style:none;
+    margin:0;
+    padding:0;
+    font-size:0.90625rem;
+    color:rgba(255,255,255,0.88);
+    grid-column:2;
+    justify-self:center;
+    white-space:nowrap;
+  }
+  .nav-links a{ text-decoration:none; }
+  .nav-links a:hover{ color:var(--white); }
+  .nav-links a:focus-visible{ outline:2px solid var(--white); outline-offset:4px; border-radius:2px; }
+
+  .nav-right{
+    display:flex;
+    align-items:center;
+    gap:1.375rem;
+    font-size:16px;
+    grid-column:3;
+    justify-self:end;
+  }
+  .careers{
+    color:rgba(255,255,255,0.88);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:0.25rem;
+  }
+  .careers:hover{ color:var(--white); }
+  .careers:focus-visible{ outline:2px solid var(--white); outline-offset:4px; border-radius:2px; }
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--white);
+    cursor:pointer;
+    padding:0.375rem;
+  }
+
+  .hero-copy{
+    position:relative;
+    z-index:2;
+    margin-top:min(9vw, 6rem);
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  h1{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:700;
+    font-size:72px;
+    letter-spacing:-2.16px;
+    line-height:1.06;
+    margin:0;
+    text-wrap:balance;
+    color:var(--white);
+  }
+
+  /* Hero title line-break control: "for" sits at the end of line 1 on
+     desktop ("One Frontdoor for" / "Legal and Compliance") but moves to
+     the start of line 2 on mobile ("One Frontdoor" / "for Legal" /
+     "and Compliance") — toggled per breakpoint instead of duplicated
+     markup logic living in JS. */
+  .hero-word-for-mobile,
+  .hero-br-mobile{ display:none; }
+
+  .lede{
+    max-width:40rem;
+    margin:1.625rem 0 0;
+    font-size:0.98rem;
+    font-weight:400;
+    letter-spacing:normal;
+    line-height:1.5;
+    color:rgba(255,255,255,0.86);
+    text-wrap:pretty;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .cta-row{ margin-top:2.125rem; }
+
+  .art-wrap{
+    position:relative;
+    z-index:1;
+    margin-top:3.25rem;
+    flex:1;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+
+  .art-placeholder{
+    width:min(47.5rem, 92%);
+    aspect-ratio:16/11;
+    border:1.5px dashed rgba(28,25,20,0.35);
+    border-radius:1.125rem 1.125rem 0 0;
+    border-bottom:none;
+    background:rgba(255,255,255,0.22);
+    backdrop-filter:blur(2px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:0.625rem;
+    color:rgba(28,25,20,0.62);
+    text-align:center;
+  }
+
+  .art-frame{
+    position:relative;
+    width:min(32.3rem, 62.4%);
+    aspect-ratio:25/24;
+    overflow:hidden;
+    border-radius:1.125rem 1.125rem 0 0;
+  }
+
+  .art-image{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+
+  .hero-fade{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:16.25rem;
+    pointer-events:none;
+    z-index:3;
+    background:linear-gradient(to bottom, rgba(247,243,234,0) 0%, var(--paper) 100%);
+  }
+
+  .hero-hline{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:1px;
+    background:var(--guide-line);
+    pointer-events:none;
+    z-index:41;
+  }
+
+  .art-placeholder svg{ width:2.5rem; height:2.5rem; opacity:0.7; }
+  .art-placeholder .ph-label{
+    font-size:0.8125rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .art-placeholder .ph-sub{
+    font-size:0.78125rem;
+    color:rgba(28,25,20,0.5);
+  }
+
+  /* ============================================
+     Partners strip
+     ============================================ */
+
+  .partners{
+    padding-inline:var(--edge-gutter);
+    border-bottom:1px solid var(--line-dark);
+  }
+
+  .partners-grid{
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+  }
+
+  .partner-logo{
+    grid-column:span 3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem;
+    padding-block:2rem;
+    color:var(--ink);
+    opacity:0.55;
+    border-right:1px solid var(--line-dark);
+    border-bottom:1px solid var(--line-dark);
+  }
+
+  /* rightmost column in each row: no right divider */
+  .partner-logo:nth-child(4n){
+    border-right:none;
+  }
+
+  /* bottom row: no bottom divider, section border-bottom closes it */
+  .partner-logo:nth-child(n+5){
+    border-bottom:none;
+  }
+
+  .partner-logo svg{
+    width:1.125rem;
+    height:1.125rem;
+    flex:none;
+  }
+
+  .partner-logo span{
+    font-size:1.0625rem;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    white-space:nowrap;
+  }
+
+  /* ============================================
+     Overview visual — image breaks to full-bleed on
+     scroll, stat blocks slide in from the right edge
+     ============================================ */
+
+  .overview-head-band{
+    margin-inline:var(--edge-gutter);
+    border-bottom:1px solid var(--line-dark);
+    padding-top:3rem;
+    padding-bottom:3rem;
+    margin-bottom:0;
+  }
+
+  .overview-head{
+    padding-inline:var(--content-inset);
+    margin-bottom:0;
+  }
+
+  #overview.section{
+    padding-top:0;
+    padding-bottom:0;
+  }
+
+  .overview-visual{
+    position:relative;
+    margin-inline:var(--ear);
+    padding-inline:calc(var(--edge-gutter) + var(--content-inset));
+    padding-top:var(--content-inset);
+    margin-bottom:var(--content-inset);
+  }
+
+  .overview-image-frame{
+    position:relative;
+    display:flex;
+    align-items:stretch;
+    height:clamp(320px, 42vw, 720px);
+    overflow:hidden;
+    border-radius:0;
+    background:var(--sand-light);
+  }
+
+  .overview-image{
+    flex:1;
+    min-width:0;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    object-position:50% center;
+    transform:scale(1.15);
+    transition:object-position 1.5s cubic-bezier(.45,0,.15,1), transform 1.5s cubic-bezier(.45,0,.15,1);
+  }
+
+  .overview-visual.is-full .overview-image{
+    object-position:32% center;
+    transform:scale(1);
+  }
+
+  .overview-image-frame.is-placeholder{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:0.625rem;
+    color:rgba(28,25,20,0.55);
+    border:1.5px dashed var(--line-dark);
+    text-align:center;
+  }
+  .overview-image-frame.is-placeholder .ph-label{
+    font-size:0.8125rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .overview-image-frame.is-placeholder .ph-sub{
+    font-size:0.78125rem;
+    color:rgba(28,25,20,0.45);
+  }
+
+  .overview-stats{
+    flex:0 0 0px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:flex-basis 1s cubic-bezier(.16,.8,.24,1);
+  }
+
+  .overview-visual.is-full .overview-stats{
+    flex-basis:26rem;
+  }
+
+  .stat-block{
+    flex:1 1 0;
+    width:26rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:0.625rem;
+    padding:20px;
+  }
+
+  .stat-a{ background:#526D95; }
+  .stat-b{ background:#DFC9A3; }
+
+  .stat-a .stat-number,
+  .stat-a .stat-label{ color:var(--white); }
+
+  .stat-number,
+  .stat-label{
+    transform:translateX(3rem);
+    transition:transform 0.4s ease;
+  }
+
+  .overview-visual.is-full .stat-number{
+    transform:translateX(0);
+    transition:transform 0.5s cubic-bezier(.16,.8,.24,1) 0.55s;
+  }
+
+  .overview-visual.is-full .stat-label{
+    transform:translateX(0);
+    transition:transform 0.5s cubic-bezier(.16,.8,.24,1) 0.72s;
+  }
+
+  .stat-number{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:80px;
+    font-weight:500;
+    color:var(--ink);
+    letter-spacing:-2.4px;
+    line-height:1;
+  }
+
+  .stat-label{
+    font-size:0.9375rem;
+    line-height:1.5;
+    color:var(--ink);
+    margin:0;
+    text-wrap:pretty;
+  }
+
+  /* ============================================
+     Chapter sections — stack in a pinned viewport;
+     each chapter sits in place until scrolled past,
+     then drives away upward to reveal the next one
+     already waiting underneath it.
+     ============================================ */
+
+  .chapters-stack{
+    position:relative;
+    height:calc(var(--chapters-count, 4) * 100vh);
+  }
+
+  .chapters-viewport{
+    position:sticky;
+    top:0;
+    height:100vh;
+    overflow:hidden;
+    isolation:isolate;
+  }
+
+  .chapter{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:-2px;
+    background:var(--paper);
+    padding-inline:var(--stage-inset);
+    padding-block:var(--content-inset);
+    display:flex;
+    flex-direction:column;
+    will-change:transform;
+  }
+
+  .chapters-viewport > .chapter:nth-child(1){ z-index:4; }
+  .chapters-viewport > .chapter:nth-child(2){ z-index:3; }
+  .chapters-viewport > .chapter:nth-child(3){ z-index:2; }
+  .chapters-viewport > .chapter:nth-child(4){ z-index:1; }
+
+  .chapter-card{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    background:var(--chapter-bg);
+    color:var(--chapter-fg);
+    padding:20px;
+  }
+
+  .chapter-theme-dark{
+    --chapter-bg: #526D95;
+    --chapter-fg: var(--white);
+    --chapter-fg-muted: rgba(255,255,255,0.7);
+    --chapter-fg-faint: rgba(255,255,255,0.55);
+    --chapter-accent: #DFC9A3;
+    --chapter-divider: rgba(255,255,255,0.14);
+    --chapter-ph-border: rgba(255,255,255,0.25);
+    --chapter-ph-bg: rgba(255,255,255,0.04);
+    --chapter-ph-fg: rgba(255,255,255,0.4);
+    --chapter-cta-bg: var(--paper);
+    --chapter-cta-fg: var(--ink);
+    --chapter-cta-hover: var(--white);
+  }
+
+  .chapter-theme-light{
+    --chapter-bg: #DFC9A3;
+    --chapter-fg: var(--ink);
+    --chapter-fg-muted: rgba(20,23,28,0.68);
+    --chapter-fg-faint: rgba(20,23,28,0.55);
+    --chapter-accent: #526D95;
+    --chapter-divider: rgba(20,23,28,0.16);
+    --chapter-ph-border: rgba(20,23,28,0.28);
+    --chapter-ph-bg: rgba(20,23,28,0.05);
+    --chapter-ph-fg: rgba(20,23,28,0.45);
+    --chapter-cta-bg: var(--ink);
+    --chapter-cta-fg: var(--white);
+    --chapter-cta-hover: #252a33;
+  }
+
+  .chapter-top{
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+    gap:20px;
+    align-items:start;
+  }
+
+  .chapter-num{
+    grid-column:1 / 5;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0.375rem;
+  }
+
+  .chapter-num-index{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:80px;
+    font-weight:500;
+    color:var(--chapter-fg);
+    letter-spacing:-2.4px;
+    line-height:0.92;
+  }
+
+  .chapter-num-label{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:80px;
+    font-weight:500;
+    color:var(--chapter-fg);
+    letter-spacing:-2.4px;
+    line-height:0.92;
+  }
+
+  .chapter-intro{
+    grid-column:6 / span 4;
+    padding-top:0.5rem;
+  }
+
+  .chapter-intro h2{
+    color:var(--chapter-fg);
+    font-size:40px;
+    font-weight:500;
+    letter-spacing:-1.2px;
+    line-height:1.1;
+    margin:0 0 1rem;
+  }
+
+  .chapter-intro p{
+    color:var(--chapter-fg-muted);
+    max-width:34rem;
+  }
+
+  .chapter-bottom{
+    margin-top:auto;
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+    gap:20px;
+    align-items:stretch;
+    padding:4rem 0 0;
+  }
+
+  .chapter-image-frame{
+    grid-column:span 5;
+    min-width:0;
+    height:100%;
+    overflow:hidden;
+    background:var(--chapter-ph-bg);
+  }
+
+  .chapter-image-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .chapter-image-frame.is-placeholder{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:0.625rem;
+    color:var(--chapter-fg-faint);
+    border:1.5px dashed var(--chapter-ph-border);
+    text-align:center;
+    background:var(--chapter-ph-bg);
+  }
+
+  .chapter-image-frame.is-placeholder .ph-label{
+    font-size:0.8125rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+
+  .chapter-image-frame.is-placeholder .ph-sub{
+    font-size:0.78125rem;
+    color:var(--chapter-ph-fg);
+  }
+
+  .chapter-panel{
+    grid-column:span 7;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:2rem;
+  }
+
+  .chapter-eyebrow{
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--chapter-fg-faint);
+    margin:0 0 1.25rem;
+  }
+
+  .chapter-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .chapter-list li{
+    padding:1rem 0;
+    border-top:1px solid var(--chapter-divider);
+    font-size:1rem;
+    line-height:1.5;
+    color:var(--chapter-fg);
+  }
+
+  .chapter-list li:last-child{
+    border-bottom:1px solid var(--chapter-divider);
+  }
+
+  .chapter-cta{
+    width:100%;
+    position:relative;
+    z-index:0;
+    overflow:hidden;
+    background:var(--chapter-cta-bg);
+    border:none;
+    color:var(--chapter-cta-fg);
+    padding:1.125rem 1.5rem;
+    border-radius:0;
+    font-size:0.9375rem;
+    justify-content:space-between;
+    gap:0.75rem;
+    transition:color .35s ease;
+  }
+
+  .chapter-cta:hover{ background:var(--chapter-cta-hover); }
+
+  .chapter-cta svg{ flex:0 0 auto; }
+
+  /* Mobile-only CTA, duplicated right under the chapter intro copy so the
+     button sits directly beneath the heading/paragraph instead of far
+     below the image and list. The original .chapter-cta (in
+     .chapter-panel) stays for desktop and is hidden on mobile instead. */
+  .chapter-cta-mobile{ display:none; }
+
+  /* Black-background chapter CTA (light-theme chapters) gets the same
+     left-to-right white sweep as the site's other black buttons. */
+  .chapter-theme-light .chapter-cta::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:var(--white);
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+    pointer-events:none;
+  }
+
+  .chapter-theme-light .chapter-cta:hover::before{ transform:scaleX(1); }
+  .chapter-theme-light .chapter-cta:hover{ background:var(--chapter-cta-bg); color:var(--ink); }
+
+  /* Light-background chapter CTA (dark-theme chapters) gets the reverse
+     sweep — black fills in left-to-right, text flips to white. */
+  .chapter-theme-dark .chapter-cta::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:var(--ink);
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+    pointer-events:none;
+  }
+
+  .chapter-theme-dark .chapter-cta:hover::before{ transform:scaleX(1); }
+  .chapter-theme-dark .chapter-cta:hover{ background:var(--chapter-cta-bg); color:var(--white); }
+
+  /* ============================================
+     Story section — Problem / Solution / Impact
+     ============================================ */
+
+  .story-head-outer{
+    flex:0 0 auto;
+    border-top:1px solid var(--line-dark);
+  }
+
+  .story-head-band{
+    margin-inline:var(--edge-gutter);
+    border-bottom:1px solid var(--line-dark);
+    padding-top:3rem;
+    padding-bottom:3rem;
+  }
+
+  .story-head{
+    padding-inline:var(--content-inset);
+  }
+
+  .story-section{
+    position:relative;
+    height:300vh;
+    border-bottom:1px solid var(--line-dark);
+  }
+
+  /* The pin now carries the section title along with it, so the title
+     stays on screen together with the problem/solution/impact panel
+     while the section scrolls through — the title docks in first, then
+     the row underneath it starts scrubbing between steps. */
+  .story-pin{
+    position:sticky;
+    top:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    min-height:880px;
+    height:100vh;
+    overflow:hidden;
+  }
+
+  .story-row{
+    flex:1;
+    min-height:0;
+    display:flex;
+    align-items:stretch;
+    overflow:hidden;
+  }
+
+  .story-left{
+    order:2;
+    flex:0 0 50%;
+    min-width:0;
+    display:flex;
+    gap:4rem;
+    padding:var(--content-inset) calc(var(--edge-gutter) + var(--content-inset)) 5rem var(--content-inset);
+    background:var(--paper);
+    border-left:1px solid var(--line-dark);
+  }
+
+  .story-nav{
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:1.5rem;
+    padding-top:0.375rem;
+  }
+
+  .story-anchor{
+    all:unset;
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+    cursor:pointer;
+  }
+
+  .story-anchor-index{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:0.8125rem;
+    line-height:1;
+    padding:0.3125rem 0.5rem;
+    border-radius:2px;
+    color:var(--text-muted);
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+
+  .story-anchor-label{
+    font-size:0.8125rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--text-muted);
+    transition:color 0.3s ease;
+  }
+
+  .story-anchor.is-active .story-anchor-index{
+    background:var(--ink);
+    color:var(--white);
+  }
+
+  .story-anchor.is-active .story-anchor-label{
+    color:var(--ink);
+  }
+
+  .story-content{
+    flex:1;
+    min-width:0;
+    max-width:30rem;
+    position:relative;
+    min-height:23.5rem;
+  }
+
+  .story-panel{
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+  }
+
+  .story-panel.is-active,
+  .story-panel.is-leaving{
+    display:block;
+  }
+
+  .story-panel.is-active{
+    animation:storyPanelIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .story-panel h2{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:clamp(1.75rem, 3vw, 2rem);
+    letter-spacing:-0.03em;
+    line-height:1.1;
+    margin:0 0 1.25rem;
+    color:var(--ink);
+  }
+
+  .story-panel p{
+    color:var(--text-muted);
+    line-height:1.6;
+    margin:0 0 1.75rem;
+    max-width:30rem;
+  }
+
+  .story-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:0.875rem;
+  }
+
+  .story-list li{
+    position:relative;
+    padding-left:1.25rem;
+    color:var(--ink);
+    font-size:1rem;
+    line-height:1.5;
+  }
+
+  .story-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0.5em;
+    width:6px;
+    height:6px;
+    background:var(--ink);
+  }
+
+  .story-right{
+    order:1;
+    flex:0 0 50%;
+    min-width:0;
+    padding:var(--content-inset) var(--content-inset) var(--content-inset) calc(var(--edge-gutter) + var(--content-inset));
+  }
+
+  .story-right-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    background:var(--navy-deep);
+    overflow:hidden;
+  }
+
+  .story-image{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:opacity 0.6s ease;
+  }
+
+  .story-image.is-active{
+    opacity:1;
+  }
+
+  .story-image svg{
+    width:56%;
+    max-width:280px;
+    height:auto;
+  }
+
+  .story-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  @keyframes storyPanelIn{
+    from{ opacity:0; transform:translateY(60px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ============================================
+     Title reveal-on-scroll — "curtain" clip-reveal
+     — html.js-reveal is added by an inline head
+     script before paint, so pages with JS off (or
+     the class never applied) always show titles;
+     with JS on, each title sits behind a clip mask
+     that sweeps open left-to-right once as it
+     enters the viewport. The text itself never
+     moves — only the reveal boundary does.
+     ============================================ */
+
+  html.js-reveal h1,
+  html.js-reveal h2{
+    clip-path:inset(0 100% 0 0);
+    transition:clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html.js-reveal h1.is-revealed,
+  html.js-reveal h2.is-revealed{
+    clip-path:inset(0 0 0 0);
+  }
+
+  /* Multi-line headings (h1/h2.reveal-lines, each line wrapped in a
+     .reveal-line span): lines open one after another instead of the
+     whole block sweeping open at once. The parent stays unclipped —
+     only its lines are — and each line's transition-delay staggers
+     off the same .is-revealed class the scroll trigger already adds
+     to the parent. */
+  html.js-reveal h1.reveal-lines,
+  html.js-reveal h2.reveal-lines{
+    clip-path:none;
+  }
+
+  html.js-reveal .reveal-lines .reveal-line{
+    display:inline-block;
+    clip-path:inset(0 100% 0 0);
+    transition:clip-path 1s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html.js-reveal .reveal-lines .reveal-line:nth-of-type(2){ transition-delay:0.22s; }
+  html.js-reveal .reveal-lines .reveal-line:nth-of-type(3){ transition-delay:0.44s; }
+
+  html.js-reveal .reveal-lines.is-revealed .reveal-line{
+    clip-path:inset(0 0 0 0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html.js-reveal h1,
+    html.js-reveal h2,
+    html.js-reveal .reveal-lines .reveal-line{
+      clip-path:none;
+      transition:none;
+    }
+  }
+
+  /* Supporting content (lede copy, CTA rows, etc.) fades/slides up once
+     it enters the viewport, using the same .is-revealed trigger as the
+     titles above. Add .reveal-fade-1 / -2 / -3 for a staggered delay
+     when a few of these sit right under a title. */
+  html.js-reveal .reveal-fade{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.js-reveal .reveal-fade.is-revealed{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  html.js-reveal .reveal-fade-1{ transition-delay:0.32s; }
+  html.js-reveal .reveal-fade-2{ transition-delay:0.5s; }
+  html.js-reveal .reveal-fade-3{ transition-delay:0.68s; }
+
+  @media (prefers-reduced-motion: reduce){
+    html.js-reveal .reveal-fade{
+      opacity:1;
+      transform:none;
+      transition:none;
+    }
+  }
+
+  /* ============================================
+     Placeholder sections below the fold
+     ============================================ */
+
+  .section{
+    padding-block:6rem;
+    border-bottom:1px solid var(--line-dark);
+  }
+
+  .section .eyebrow,
+  .story-head .eyebrow{
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    font-weight:600;
+    margin:0 0 0.75rem;
+  }
+
+  /* Tracks whichever step (Problem/Solution/Impact) is currently active,
+     so the section's own label never reads as generic while the panel
+     underneath is clearly showing one specific step. */
+  .story-eyebrow-step{
+    color:var(--ink);
+  }
+
+  .story-eyebrow-step::before{
+    content:"—";
+    display:inline-block;
+    margin:0 0.5em;
+    color:var(--text-muted);
+  }
+
+  .section h2,
+  .story-head h2{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing:-0.03em;
+    line-height:1.1;
+    margin:0 0 1rem;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+
+  .section p{
+    max-width:40rem;
+    font-size:1rem;
+    line-height:1.65;
+    color:var(--text-muted);
+    margin:0;
+  }
+
+  .section.placeholder{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0.5rem;
+  }
+
+  .section.placeholder::after{
+    content:"Section content coming next";
+    margin-top:1.125rem;
+    font-size:0.8125rem;
+    color:var(--text-muted);
+    border:1px dashed var(--line-dark);
+    padding:0.875rem 1.125rem;
+    border-radius:0.625rem;
+  }
+
+  /* ============================================
+     FAQ
+     ============================================ */
+
+  .faq{
+    padding-inline:var(--edge-gutter);
+    border-bottom:1px solid var(--line-dark);
+    background:var(--paper);
+  }
+
+  .faq-head{
+    padding:4rem var(--content-inset);
+    border-bottom:1px solid var(--line-dark);
+  }
+
+  .faq-head .eyebrow{
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    font-weight:600;
+    margin:0 0 0.75rem;
+  }
+
+  .faq-head h2{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing:-0.03em;
+    line-height:1.1;
+    margin:0;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+
+  .faq-meta{
+    display:grid;
+    grid-template-columns:1.15fr 1fr 1fr 1.15fr;
+    border-bottom:1px solid var(--line-dark);
+  }
+
+  .faq-meta-col{
+    box-sizing:border-box;
+    padding:1.75rem var(--content-inset);
+  }
+
+  .faq-meta-col + .faq-meta-col{
+    border-left:1px solid var(--line-dark);
+  }
+
+  .faq-meta-col-tags{
+    padding-block:0.65rem;
+  }
+
+  .faq-meta-tags{
+    margin:0 calc(-1 * var(--content-inset));
+    padding:0;
+    list-style:none;
+  }
+
+  .faq-meta-tags li{
+    margin:0;
+    padding:0.65rem var(--content-inset);
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:0.9375rem;
+    color:var(--text-body);
+  }
+
+  .faq-meta-tags li + li{
+    border-top:1px solid var(--line-dark);
+  }
+
+  .faq-meta-tags b{
+    font-weight:600;
+    color:var(--ink);
+    margin-right:0.4rem;
+  }
+
+  .faq-meta-updated-label{
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    font-weight:600;
+    margin:0 0 0.5rem;
+  }
+
+  .faq-meta-updated-value{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:1.5rem;
+    font-weight:460;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    margin:0;
+  }
+
+  @media (max-width:900px){
+    .faq-meta{
+      grid-template-columns:1fr;
+    }
+    .faq-meta-col:empty{
+      display:none;
+    }
+    .faq-meta-col{
+      border-left:none !important;
+      border-top:1px solid var(--line-dark);
+    }
+    .faq-meta-col:first-child{
+      border-top:none;
+    }
+  }
+
+  .faq-row{
+    display:grid;
+    grid-template-columns:1.15fr 1fr 1fr 1.15fr;
+    align-items:stretch;
+    border-bottom:1px solid var(--line-dark);
+    cursor:pointer;
+  }
+
+  .faq-row:last-child{
+    border-bottom:none;
+  }
+
+  .faq-row:hover{
+    background:rgba(20,23,28,0.025);
+  }
+
+  .faq-row:focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:-2px;
+  }
+
+  .faq-col{
+    box-sizing:border-box;
+    padding:1.75rem var(--content-inset);
+  }
+
+  .faq-col + .faq-col{
+    border-left:1px solid var(--line-dark);
+  }
+
+  .faq-num{
+    display:block;
+    padding-top:0.5rem;
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:0.8125rem;
+    color:var(--text-muted);
+  }
+
+  .faq-question{
+    margin:0;
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:2rem;
+    letter-spacing:-0.02em;
+    line-height:1.3;
+    color:var(--ink);
+  }
+
+  .faq-col-desc{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows 0.35s ease;
+  }
+
+  .faq-col-desc > div{
+    overflow:hidden;
+  }
+
+  .faq-row.is-open .faq-col-desc{
+    grid-template-rows:1fr;
+  }
+
+  .faq-col-desc p{
+    margin:0;
+    padding-top:0.9rem;
+    font-size:0.9375rem;
+    line-height:1.6;
+    color:var(--text-body);
+  }
+
+  .faq-col-highlights{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows 0.35s ease;
+  }
+
+  .faq-col-highlights > div{
+    overflow:hidden;
+  }
+
+  .faq-row.is-open .faq-col-highlights{
+    grid-template-rows:1fr;
+  }
+
+  .faq-highlights-eyebrow{
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    font-weight:600;
+    margin:0 0 0.75rem;
+  }
+
+  .faq-highlights-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+
+  .faq-highlights-list li{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:1rem;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  .faq-highlights-list li + li{
+    margin-top:0.4rem;
+  }
+
+  .faq-col-icon{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+  }
+
+  .faq-row.is-open .faq-col-icon{
+    align-items:flex-start;
+  }
+
+  .faq-icon{
+    position:relative;
+    display:inline-block;
+    width:1.5rem;
+    height:1.5rem;
+    flex-shrink:0;
+  }
+
+  .faq-icon::before,
+  .faq-icon::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    background:var(--ink);
+    transition:transform 0.35s cubic-bezier(0.65,0,0.35,1);
+  }
+
+  .faq-icon::before{
+    width:100%;
+    height:2px;
+    transform:translate(-50%,-50%) rotate(0deg);
+  }
+
+  .faq-icon::after{
+    width:2px;
+    height:100%;
+    transform:translate(-50%,-50%) rotate(0deg);
+  }
+
+  .faq-row.is-open .faq-icon::after{
+    transform:translate(-50%,-50%) rotate(90deg);
+  }
+
+  .faq-row.is-open .faq-icon::before{
+    transform:translate(-50%,-50%) rotate(180deg);
+  }
+
+  @media (max-width:900px){
+    .faq-row{
+      grid-template-columns:2.5rem 1fr 2rem;
+    }
+
+    .faq-col-info{
+      display:none;
+    }
+
+    .faq-col-icon{
+      padding-inline:0.5rem;
+    }
+
+    .faq-question{ font-size:1.0625rem; }
+  }
+
+  /* ============================================
+     Final CTA — Book a call
+     ============================================ */
+
+  .cta-book{
+    background:var(--paper);
+    color:var(--text-body);
+    padding-inline:var(--stage-inset);
+  }
+
+  .cta-book-top{
+    padding-block:9rem 7rem;
+    max-width:44rem;
+    margin-inline:auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .cta-book .eyebrow{
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    font-weight:600;
+    margin:0 0 0.75rem;
+  }
+
+  .cta-book h2{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing:-0.03em;
+    line-height:1.1;
+    margin:0 0 1rem;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+
+  .cta-book-top p.cta-book-lede{
+    max-width:36rem;
+    font-size:1rem;
+    line-height:1.65;
+    color:var(--text-body);
+    margin:0 0 2rem;
+  }
+
+  .cta-book-top form{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .cta-book-form{
+    display:flex;
+    width:auto;
+  }
+
+  .cta-book-form input[type="email"]{
+    flex:0 0 400px;
+    width:400px;
+    font-family:inherit;
+    font-size:1rem;
+    padding:14px 18px;
+    border:1px solid var(--line-dark);
+    border-right:none;
+    border-radius:0;
+    background:var(--white);
+    color:var(--ink);
+  }
+
+  .cta-book-form input[type="email"]::placeholder{
+    color:var(--text-muted);
+  }
+
+  .cta-book-form input[type="email"]:focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:-2px;
+  }
+
+  .cta-book-submit{
+    position:relative;
+    z-index:0;
+    overflow:hidden;
+    background:var(--ink);
+    border:none;
+    color:var(--white);
+    padding:14px 24px;
+    border-radius:0;
+    flex:0 0 auto;
+    transition:color .35s ease;
+  }
+  .cta-book-submit::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:var(--white);
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+    pointer-events:none;
+  }
+  .cta-book-submit:hover::before{ transform:scaleX(1); }
+  .cta-book-submit:hover{ color:var(--ink); }
+
+  .cta-book-consent{
+    display:flex;
+    align-items:flex-start;
+    gap:0.625rem;
+    margin:1rem 0 0;
+    font-size:0.8125rem;
+    line-height:1.5;
+    color:var(--text-muted);
+    text-align:left;
+    cursor:pointer;
+  }
+
+  .cta-book-consent input[type="checkbox"]{
+    flex-shrink:0;
+    width:16px;
+    height:16px;
+    margin-top:0.15rem;
+    accent-color:var(--ink);
+    cursor:pointer;
+  }
+
+  .cta-book-consent a{
+    color:var(--ink);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+
+  .cta-book-disclaimer{
+    max-width:40rem;
+    font-size:0.8125rem;
+    line-height:1.5;
+    color:var(--text-muted);
+    margin:1rem 0 0;
+  }
+
+  .cta-book-stats{
+    padding-inline:var(--stage-inset);
+    box-shadow:inset 0 1px 0 var(--line-dark), inset 0 -1px 0 var(--line-dark);
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr 1fr;
+    background:linear-gradient(180deg, var(--paper) 0%, var(--sand-light) 100%);
+  }
+
+  .cta-book-stats > div{
+    padding:2.5rem 1.5rem 3rem 0;
+    border-left:1px solid var(--line-dark);
+    padding-left:1.5rem;
+  }
+
+  .cta-book-stats > div:first-child{
+    border-left:none;
+    padding-left:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .cta-book-stats-eyebrow{
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    font-weight:600;
+    margin:0 0 0.5rem;
+  }
+
+  .cta-book-stats-heading{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:2.125rem;
+    font-weight:460;
+    letter-spacing:-0.02em;
+    line-height:1.2;
+    color:var(--ink);
+    margin:0;
+  }
+
+  .cta-book-stat-num{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-size:64px;
+    font-weight:500;
+    letter-spacing:-2px;
+    line-height:0.92;
+    color:var(--ink);
+    margin:0 0 0.75rem;
+  }
+
+  .cta-book-stat-label{
+    font-size:0.9375rem;
+    line-height:1.4;
+    color:var(--text-muted);
+    margin:0;
+  }
+
+  @media (max-width:720px){
+    .cta-book-top form{ display:flex; width:100%; }
+    .cta-book-form{ flex-direction:column; width:100%; }
+    .cta-book-form input[type="email"]{ border-right:1px solid var(--line-dark); flex:1 1 auto; width:100%; }
+    .cta-book-submit{ margin-top:0.75rem; }
+    .cta-book-stats{ grid-template-columns:1fr; }
+    .cta-book-stats > div{
+      border-left:none;
+      border-top:1px solid var(--line-dark);
+      padding:1.75rem 0;
+    }
+    .cta-book-stats > div:first-child{ border-top:none; }
+  }
+
+  /* ============================================
+     CLOSING BANNER — Move forward with confidence
+     ============================================ */
+
+  .closing-banner{
+    position:relative;
+    min-height:34rem;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    color:var(--white);
+    background:var(--navy-deep);
+  }
+
+  .closing-banner-media{
+    position:absolute;
+    inset:0;
+    z-index:0;
+  }
+
+  .closing-banner-media::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, rgba(61,99,156,0.65) 0%, rgba(61,99,156,0.32) 45%, rgba(61,99,156,0) 72%);
+    mix-blend-mode:multiply;
+  }
+
+  .closing-banner-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .closing-banner-inner{
+    position:relative;
+    z-index:1;
+    margin-inline:var(--ear);
+    padding-inline:calc(var(--edge-gutter) + var(--content-inset));
+    width:100%;
+  }
+
+  .closing-banner h2{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:clamp(2rem, 4.2vw, 3.5rem);
+    letter-spacing:-0.02em;
+    line-height:1.1;
+    margin:0 0 2rem;
+    color:rgba(255,255,255,0.88);
+    max-width:20ch;
+    text-wrap:balance;
+  }
+
+  .closing-banner-actions{
+    display:flex;
+    align-items:center;
+    gap:0.875rem;
+  }
+
+  .btn-outline-light{
+    background:transparent;
+    color:var(--white);
+    border:1px solid rgba(255,255,255,0.4);
+    padding:13px 20px;
+    border-radius:0;
+  }
+  .btn-outline-light:hover{ background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.7); }
+  .btn-outline-light:focus-visible{ outline:2px solid var(--white); outline-offset:3px; }
+
+  @media (max-width:720px){
+    .closing-banner{ min-height:26rem; }
+    .closing-banner h2{ max-width:14ch; }
+  }
+
+  .cta-footer-group{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+
+  footer{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(0deg,
+      var(--navy-deep) 0%,
+      var(--navy-mid) 40%,
+      #567199 52%,
+      #7c869c 62%,
+      #9c9994 71%,
+      #b3aa92 79%,
+      var(--sand-warm) 87%,
+      #dccdae 94%,
+      var(--sand-light) 100%);
+    color:rgba(255,255,255,0.85);
+    min-height:40.5rem;
+    flex:1 0 auto;
+    display:flex;
+    flex-direction:column;
+    padding-block:4.5rem 2.5rem;
+  }
+
+  footer::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:0.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:180px 180px;
+  }
+
+  .footer-inner{
+    position:relative;
+    z-index:1;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:4rem;
+    width:100%;
+    margin-inline:var(--ear);
+    padding-inline:calc(var(--edge-gutter) + var(--content-inset));
+  }
+
+  .footer-hero{
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+    gap:20px;
+  }
+
+  .footer-hero-left{
+    grid-column:1 / span 5;
+    max-width:24rem;
+  }
+
+  .footer-heading{
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:clamp(2rem, 4vw, 3.25rem);
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    margin:0 0 1.25rem;
+    color:var(--white);
+  }
+
+  .footer-heading em{
+    font-style:normal;
+    font-weight:400;
+    letter-spacing:-0.02em;
+    color:var(--white);
+  }
+
+  .footer-hero-sub{
+    margin:0 0 1.75rem;
+    font-size:0.9375rem;
+    line-height:1.5;
+    color:rgba(255,255,255,0.8);
+    max-width:22rem;
+  }
+
+  .footer-hero-nav{
+    grid-column:8 / span 5;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:20px;
+  }
+
+  .footer-nav-col ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:0.85rem;
+  }
+
+  .footer-nav-col a{
+    font-size:1.5rem;
+    color:var(--white);
+    text-decoration:none;
+  }
+  .footer-nav-col a:hover{ color:rgba(255,255,255,0.75); }
+  .footer-nav-col a:focus-visible{ outline:2px solid var(--white); outline-offset:3px; border-radius:2px; }
+
+  .footer-bottom{
+    display:grid;
+    grid-template-columns:repeat(12, 1fr);
+    gap:20px;
+    font-size:1.5rem;
+  }
+
+  .footer-bottom-item{
+    grid-column:span 3;
+  }
+
+  .footer-bottom-item:nth-child(1){ grid-column:1 / span 3; }
+  .footer-bottom-item:nth-child(2){ grid-column:5 / span 3; }
+  .footer-bottom-item:nth-child(3){ grid-column:8 / span 3; }
+  .footer-bottom-item:nth-child(4){ grid-column:11 / span 2; }
+
+  .footer-bottom-item{
+    display:flex;
+    flex-direction:column;
+    gap:0.3rem;
+  }
+
+  .footer-bottom-item p{
+    margin:0;
+    font-size:1rem;
+    color:rgba(255,255,255,0.78);
+  }
+
+  .footer-bottom-item p:first-child{
+    color:rgba(255,255,255,0.9);
+  }
+
+  .footer-bottom-item a{
+    color:rgba(255,255,255,0.9);
+    text-decoration:none;
+  }
+  .footer-bottom-item a:hover{ color:var(--white); }
+  .footer-bottom-item a:focus-visible{ outline:2px solid var(--white); outline-offset:3px; border-radius:2px; }
+
+  @media (max-width:720px){
+    .footer-inner{ gap:3rem; }
+    .footer-hero{ grid-template-columns:1fr; gap:2.5rem; }
+    .footer-hero-left{ grid-column:1; max-width:none; }
+    .footer-hero-nav{ grid-column:1; grid-template-columns:1fr; gap:2rem; }
+    .footer-bottom{ grid-template-columns:1fr; gap:1.5rem; }
+    .footer-bottom-item,
+    .footer-bottom-item:nth-child(1),
+    .footer-bottom-item:nth-child(2),
+    .footer-bottom-item:nth-child(3),
+    .footer-bottom-item:nth-child(4){ grid-column:1; }
+  }
+
+  /* ============================================
+     Responsive
+     ============================================ */
+
+  @media (max-width:900px){
+    :root{
+      --edge-gutter: 32px;
+    }
+  }
+
+  @media (max-width:720px){
+    :root{
+      --edge-gutter: 20px;
+    }
+    .hero{
+      min-height:100vh;
+      background-color:var(--sand-light);
+      background-image:linear-gradient(180deg,
+        var(--navy-deep) 0%,
+        var(--navy-mid) 32%,
+        #8b93a0 52%,
+        #b9ac95 68%,
+        var(--sand-warm) 82%,
+        var(--sand-light) 100%);
+      background-repeat:no-repeat;
+      background-size:100% 700px;
+    }
+    nav{ grid-template-columns:auto 1fr; padding-block:1rem; }
+    .logo{ font-size:1.0625rem; }
+    .nav-links,
+    .careers,
+    .nav-toggle{ display:none; }
+    .nav-right{ grid-column:2; gap:0; }
+    .nav-right .btn,
+    .cta-row .btn{ padding:9px 14px; font-size:0.875rem; }
+
+    .hero-copy{ margin-top:2.25rem; }
+    h1{
+      font-size:clamp(2rem, 9vw, 2.75rem);
+      letter-spacing:-0.03em;
+      line-height:1.1;
+    }
+    .hero-word-for-desktop{ display:none; }
+    .hero-word-for-mobile,
+    .hero-br-mobile{ display:inline; }
+    .lede{ font-size:0.9rem; margin-top:1.125rem; }
+    .cta-row{ margin-top:1.5rem; }
+    .art-wrap{ margin-top:1.75rem; }
+    .art-frame{ width:min(32.3rem, 127.5%); flex-shrink:0; }
+    .partners-grid{ grid-template-columns:repeat(2, 1fr); }
+    .partner-logo{
+      grid-column:span 1;
+      border-bottom:1px solid var(--line-dark);
+      padding-top:2rem;
+      padding-bottom:2rem;
+    }
+    .partner-logo:nth-child(2n){
+      border-right:none;
+    }
+    .partner-logo:nth-child(n+5){
+      border-bottom:1px solid var(--line-dark);
+    }
+    .partner-logo:nth-child(n+7){
+      border-bottom:none;
+    }
+    .overview-head-band{ margin-inline:0; padding-inline:var(--edge-gutter); }
+    .overview-visual{
+      padding-inline:var(--edge-gutter);
+      padding-top:0;
+      margin-bottom:var(--content-inset);
+      padding-bottom:0;
+      border-bottom:1px solid var(--line-dark);
+    }    .stat-number{ font-size:4rem; letter-spacing:-0.04em; }
+    .overview-image-frame{
+      flex-direction:column;
+      height:auto;
+      overflow:visible;
+      border-radius:0;
+    }
+    .overview-image{ flex:none; width:100%; height:auto; }
+    .story-section{ height:auto; }
+    .story-pin{
+      position:static;
+      height:auto;
+      max-height:none;
+      flex-direction:column;
+      min-height:auto;
+      overflow:visible;
+    }
+    .story-row{
+      flex-direction:column;
+      overflow:visible;
+    }
+    .story-left{
+      order:0;
+      flex:none;
+      flex-direction:column;
+      gap:2rem;
+      padding:3rem calc(var(--edge-gutter) + var(--content-inset));
+      border-left:none;
+      border-bottom:1px solid var(--line-dark);
+    }
+    .story-nav{
+      flex-direction:row;
+      flex-wrap:nowrap;
+      gap:1.25rem;
+      padding-top:0;
+      /* horizontal tab strip: scrolls sideways, bleeds to the screen edge
+         and fades out into the light background on the right */
+      overflow-x:auto;
+      overflow-y:hidden;
+      margin-inline:calc(-1 * (var(--edge-gutter) + var(--content-inset)));
+      padding-inline:calc(var(--edge-gutter) + var(--content-inset));
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+      -webkit-mask-image:linear-gradient(to right, transparent 0, #000 2.5rem, #000 calc(100% - 3.5rem), transparent);
+      mask-image:linear-gradient(to right, transparent 0, #000 2.5rem, #000 calc(100% - 3.5rem), transparent);
+    }
+    .story-nav::-webkit-scrollbar{ display:none; }
+    .story-anchor{ flex:none; white-space:nowrap; }
+    .story-right{ order:0; flex:none; height:320px; padding:0; }
+    .story-content{ position:static; min-height:auto; }
+    .story-panel{ position:static; width:auto; }
+    .story-panel.is-leaving{ display:none; }
+    .overview-stats{
+      flex:none;
+      width:auto;
+      flex-direction:column;
+    }
+    .stat-block{ width:100%; transform:translateY(1.5rem); padding:1.5rem 1.25rem; }
+    .overview-visual.is-full .stat-block{ transform:translateY(0); }
+    /* Chapters keep the desktop pinned-stack behaviour on mobile: each card
+       fills one screen, and scrolling slides it away to reveal the next.
+       dvh keeps the pin height in step with the visible mobile viewport. */
+    .chapters-stack{ height:calc(var(--chapters-count, 4) * 100vh); height:calc(var(--chapters-count, 4) * 100dvh); }
+    .chapters-viewport{ height:100vh; height:100dvh; }
+    .chapter{ padding-inline:var(--edge-gutter); padding-top:0; padding-bottom:var(--content-inset); }
+    .chapter-card{ min-height:0; overflow:hidden; padding:1.25rem; }
+    /* full-width line right under the last card, mirroring the Overview stats */
+    #security::after{
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:calc(var(--content-inset) - 1px);
+      height:1px;
+      background:var(--line-dark);
+      pointer-events:none;
+    }
+    .chapter-top{ grid-template-columns:1fr; gap:1rem; padding:0; }
+    .chapter-intro{ padding-top:0; }
+    .chapter-intro p{ font-size:0.9375rem; line-height:1.5; margin:0; }
+    .chapter-num{ display:none; }
+    .chapter-intro{ grid-column:auto; }
+    .chapter-intro h2{
+      font-size:clamp(1.75rem, 7vw, 2.25rem);
+      letter-spacing:-0.02em;
+      margin-bottom:0.625rem;
+    }
+    /* bottom half: image soaks up whatever height is left, list stays compact */
+    .chapter-bottom{
+      grid-template-columns:1fr;
+      grid-template-rows:minmax(0, 1fr);
+      flex:1;
+      min-height:0;
+      gap:1rem;
+      padding:1.25rem 0 0;
+    }
+    .chapter-eyebrow,
+    .chapter-list{ display:none; }
+    .chapter-cta-mobile{ display:inline-flex; margin-top:1.5rem; }
+    .chapter-panel > .chapter-cta:not(.chapter-details-btn){ display:none; }
+    /* "View details" — plain centered text link with an icon, no button fill */
+    .chapter-details-btn,
+    .chapter-theme-dark .chapter-details-btn:hover,
+    .chapter-theme-light .chapter-details-btn:hover{
+      background:transparent;
+      color:var(--chapter-fg);
+    }
+    .chapter-intro .chapter-details-btn{
+      justify-content:center;
+      gap:0.5rem;
+      padding:0.5rem 0;
+      margin-top:0.5rem;
+      font-size:1rem;
+    }
+    .chapter-details-btn::before{ display:none; }
+    .chapter-image-frame{ grid-column:auto; height:auto; min-height:0; }
+    .chapter-panel{ display:none; }
+
+    /* ---- FAQ ---- */
+    .faq-head{ padding:2.5rem 1.25rem 2rem; }
+    .faq-head h2{ font-size:1.75rem; }
+    .faq-meta-col{ padding:1.25rem; }
+    .faq-meta-col-tags{ padding-block:0.25rem; }
+    .faq-meta-tags{ margin-inline:-1.25rem; }
+    .faq-meta-tags li{ padding:0.6rem 1.25rem; font-size:0.875rem; }
+    .faq-meta-updated-value{ font-size:1.25rem; }
+    .faq-row{ grid-template-columns:3.25rem 1fr 3.5rem; }
+    .faq-col{ padding:1.125rem 0.75rem; }
+    .faq-col:first-child{ padding-inline:0; text-align:center; }
+    .faq-question{ font-size:1rem; line-height:1.35; }
+    .faq-col-desc p{ font-size:0.875rem; line-height:1.55; padding-top:0.625rem; }
+    .faq-col-icon{ padding-inline:0; justify-content:center; }
+    .faq-icon{ width:0.875rem; height:0.875rem; }
+
+    /* ---- Case study stats ---- */
+    .cta-footer-group{ min-height:0; }
+    .cta-book-stats{
+      grid-template-columns:repeat(3, 1fr);
+      padding-inline:var(--stage-inset);
+    }
+    .cta-book-stats > div:first-child{
+      grid-column:1 / -1;
+      padding:2rem 0 1.5rem;
+      border-top:none;
+    }
+    .cta-book-stats > div{
+      border-top:1px solid var(--line-dark);
+      border-left:1px solid var(--line-dark);
+      padding:1.25rem 0.75rem 1.5rem;
+    }
+    .cta-book-stats > div:nth-child(2){ border-left:none; padding-left:0; }
+    .cta-book-stats-heading{ font-size:1.75rem; }
+    .cta-book-stat-num{ font-size:2.5rem; letter-spacing:-0.04em; margin-bottom:0.5rem; }
+    .cta-book-stat-label{ font-size:0.8125rem; line-height:1.35; }
+
+    /* ---- Footer ---- */
+    footer{ min-height:0; padding-block:3rem 2rem; }
+    .footer-inner{ gap:2.5rem; }
+    .footer-heading{ font-size:clamp(1.875rem, 9vw, 2.5rem); }
+    .footer-hero{ gap:2rem; }
+    .footer-hero-nav{ grid-template-columns:repeat(2, 1fr); gap:1rem; }
+    .footer-nav-col ul{ gap:0.75rem; }
+    .footer-nav-col a{ font-size:1.125rem; }
+    .footer-bottom{
+      grid-template-columns:repeat(2, 1fr);
+      gap:1.5rem 1rem;
+      padding-top:1.5rem;
+      border-top:1px solid rgba(255,255,255,0.18);
+    }
+    .footer-bottom-item,
+    .footer-bottom-item:nth-child(2),
+    .footer-bottom-item:nth-child(3),
+    .footer-bottom-item:nth-child(4){ grid-column:auto; }
+    .footer-bottom-item:nth-child(1){ grid-column:1 / -1; }
+    .footer-bottom-item p{ font-size:0.875rem; }
+    .footer-bottom-item a{ font-size:1rem; overflow-wrap:anywhere; }
+  }
+
+  /* short phones: not enough height for the chapter picture too — drop it
+     so the text always fits inside one pinned screen */
+  @media (max-width:720px) and (max-height:620px){
+    .chapter-image-frame{ display:none; }
+  }
+  /* ---- Chapter details modal (opened from the mobile "View details" button) ---- */
+  .chapter-modal{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .chapter-modal.is-open{ visibility:visible; pointer-events:auto; }
+  .chapter-modal-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(20,23,28,0.55);
+    opacity:0;
+    transition:opacity 0.3s ease;
+  }
+  .chapter-modal.is-open .chapter-modal-backdrop{ opacity:1; }
+  .chapter-modal-sheet{
+    position:relative;
+    width:100%;
+    max-width:32rem;
+    max-height:85vh;
+    max-height:85dvh;
+    overflow-y:auto;
+    background:var(--paper);
+    color:var(--ink);
+    padding:1.75rem 1.5rem 2rem;
+    transform:translateY(100%);
+    transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .chapter-modal.is-open .chapter-modal-sheet{ transform:translateY(0); }
+  .chapter-modal-close{
+    position:absolute;
+    top:0.75rem;
+    right:0.75rem;
+    width:2.5rem;
+    height:2.5rem;
+    border:none;
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .chapter-modal-label{
+    margin:0 0 0.5rem;
+    font-size:0.78125rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--text-muted);
+  }
+  .chapter-modal-title{
+    margin:0 2.5rem 1.25rem 0;
+    font-family:'Scto Grotesk A', Georgia, serif;
+    font-weight:460;
+    font-size:1.5rem;
+    letter-spacing:-0.02em;
+    line-height:1.15;
+  }
+  .chapter-modal-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .chapter-modal-list li{
+    padding:0.875rem 0;
+    border-top:1px solid var(--line-dark);
+    font-size:1rem;
+    line-height:1.45;
+  }
+  .chapter-modal-list li:last-child{ border-bottom:1px solid var(--line-dark); }
+  @media (min-width:721px){ .chapter-modal, .chapter-details-btn{ display:none; } }
+</style>
+</head>
+<body>
+
+<div class="grid-lines" aria-hidden="true"></div>
+
+<section class="hero" id="top">
+ <div class="hero-inner">
+  <nav>
+    <a class="logo" href="#top">CIVORA</a>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn btn-dark" href="#book">Book a call</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="hero-copy">
+    <h1 class="reveal-lines"><span class="reveal-line">One Frontdoor<span class="hero-word-for hero-word-for-desktop"> for</span></span><br><span class="reveal-line"><span class="hero-word-for hero-word-for-mobile">for </span>Legal<br class="hero-br-mobile"> and Compliance</span></h1>
+    <p class="lede reveal-fade reveal-fade-1">Civora turns regulations, policies, and expert know-how into a governed Legal &amp; Compliance Frontdoor that runs every request – from intake to decision, with full audit trail.</p>
+    <div class="cta-row reveal-fade reveal-fade-2">
+      <a class="btn btn-dark" href="#book">Book a call</a>
+    </div>
+  </div>
+
+  <div class="art-wrap">
+    <div class="art-frame">
+      <img class="art-image" src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1789992272/ba1efac5-6cec-453b-a67c-2b2279691840_fzxiv2.png" alt="Civora hero visual">
+    </div>
+  </div>
+ </div>
+ <div class="hero-fade" aria-hidden="true"></div>
+ <div class="hero-hline" aria-hidden="true"></div>
+</section>
+
+<section class="partners wrap" aria-label="Our partners">
+  <div class="partners-grid">
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+      <span>Loomstack</span>
+    </div>
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></svg>
+      <span>Verdanta</span>
+    </div>
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5a10 10 0 1 0 2.5 9.5"/><path d="M22 4v6h-6"/></svg>
+      <span>Pivotloop</span>
+    </div>
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="12,4 20,20 4,20"/></svg>
+      <span>Nettlewood</span>
+    </div>
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="1" transform="rotate(45 12 12)"/></svg>
+      <span>Kestrel Works</span>
+    </div>
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/></svg>
+      <span>Holloway &amp; Vane</span>
+    </div>
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 20l3-6 3 4 3-8 3 10z"/></svg>
+      <span>Cairnpoint</span>
+    </div>
+    <div class="partner-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>
+      <span>Fathomly</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="overview-head-band">
+    <div class="overview-head">
+      <p class="eyebrow">Overview</p>
+      <h2>One Frontdoor for every legal &amp; compliance request.</h2>
+    </div>
+  </div>
+
+  <div class="overview-visual" id="overviewVisual">
+    <div class="overview-image-frame">
+      <img class="overview-image" src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790023224/107fe21c-6a08-42c8-8feb-9b945d52fa40_mzrc9x.png" alt="Civora overview visual">
+      <div class="overview-stats">
+        <div class="stat-block stat-a">
+          <div class="stat-number">900+</div>
+          <p class="stat-label">Requests routed through<br>the&nbsp;Frontdoor last quarter.</p>
+        </div>
+        <div class="stat-block stat-b">
+          <div class="stat-number">25+</div>
+          <p class="stat-label">Compliance teams onboarded across&nbsp;regulated industries.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="chapters-stack" id="chaptersStack" style="--chapters-count:4;">
+ <div class="chapters-viewport">
+
+<section class="chapter chapter-theme-dark" id="impact">
+ <div class="chapter-card">
+  <div class="chapter-top">
+    <div class="chapter-num">
+      <span class="chapter-num-index">01</span>
+      <span class="chapter-num-label">Impact</span>
+    </div>
+    <div class="chapter-intro">
+      <h2>Measured in hours saved and risk caught early.</h2>
+      <p>Every request that moves through the Frontdoor leaves a trace — turnaround time, risk flags caught, decisions made. This is where that trail turns into evidence.</p>
+      <a class="btn chapter-cta chapter-cta-mobile" href="#impact">
+        Read the Impact chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <button type="button" class="btn chapter-cta chapter-details-btn" data-chapter-modal="impact">
+        View details
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chapter-bottom">
+    <div class="chapter-image-frame">
+      <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790065103/f728edf6-7f02-446f-be99-e9f0555bcfba_xx7fq1.png" alt="Impact chapter visual">
+    </div>
+    <div class="chapter-panel">
+      <p class="chapter-eyebrow">In this chapter, we'll cover:</p>
+      <ul class="chapter-list">
+        <li>Time saved per request, benchmarked against manual review</li>
+        <li>Risk flags caught before they reach a decision-maker</li>
+        <li>Case studies from live regulated deployments</li>
+      </ul>
+      <a class="btn chapter-cta" href="#impact">
+        Read the Impact chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter chapter-theme-light" id="industries">
+ <div class="chapter-card">
+  <div class="chapter-top">
+    <div class="chapter-num">
+      <span class="chapter-num-index">02</span>
+      <span class="chapter-num-label">Industries</span>
+    </div>
+    <div class="chapter-intro">
+      <h2>Built for regulated teams.</h2>
+      <p>Banking, insurance, healthcare, fintech — every industry runs compliance differently. The Frontdoor adapts its intake rules to match.</p>
+      <a class="btn chapter-cta chapter-cta-mobile" href="#industries">
+        Read the Industries chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <button type="button" class="btn chapter-cta chapter-details-btn" data-chapter-modal="industries">
+        View details
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chapter-bottom">
+    <div class="chapter-image-frame">
+      <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790065104/677e386b-0076-434e-893f-b2ca5df81f83_n15vvz.png" alt="Industries chapter visual">
+    </div>
+    <div class="chapter-panel">
+      <p class="chapter-eyebrow">In this chapter, we'll cover:</p>
+      <ul class="chapter-list">
+        <li>Pre-built playbooks for banking, insurance, and healthcare</li>
+        <li>Configurable intake rules per regulatory framework</li>
+        <li>Industry-specific escalation paths</li>
+      </ul>
+      <a class="btn chapter-cta" href="#industries">
+        Read the Industries chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter chapter-theme-dark" id="about">
+ <div class="chapter-card">
+  <div class="chapter-top">
+    <div class="chapter-num">
+      <span class="chapter-num-index">03</span>
+      <span class="chapter-num-label">About</span>
+    </div>
+    <div class="chapter-intro">
+      <h2>Why Civora exists.</h2>
+      <p>Compliance teams were drowning in scattered requests with no audit trail. We built the Frontdoor to fix that — one governed entry point for every ask.</p>
+      <a class="btn chapter-cta chapter-cta-mobile" href="#about">
+        Read the About chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <button type="button" class="btn chapter-cta chapter-details-btn" data-chapter-modal="about">
+        View details
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chapter-bottom">
+    <div class="chapter-image-frame">
+      <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790065111/7926ce88-a491-47e7-8650-5f709d99af0f_ownjjt.png" alt="About chapter visual">
+    </div>
+    <div class="chapter-panel">
+      <p class="chapter-eyebrow">In this chapter, we'll cover:</p>
+      <ul class="chapter-list">
+        <li>The problem we set out to solve</li>
+        <li>How the team thinks about governance</li>
+        <li>Where Civora is headed next</li>
+      </ul>
+      <a class="btn chapter-cta" href="#about">
+        Read the About chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter chapter-theme-light" id="security">
+ <div class="chapter-card">
+  <div class="chapter-top">
+    <div class="chapter-num">
+      <span class="chapter-num-index">04</span>
+      <span class="chapter-num-label">Security</span>
+    </div>
+    <div class="chapter-intro">
+      <h2>Enterprise-grade by default.</h2>
+      <p>Every request through the Frontdoor is logged, encrypted, and access-controlled from day one — no bolt-on security later.</p>
+      <a class="btn chapter-cta chapter-cta-mobile" href="#security">
+        Read the Security chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <button type="button" class="btn chapter-cta chapter-details-btn" data-chapter-modal="security">
+        View details
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chapter-bottom">
+    <div class="chapter-image-frame">
+      <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790065115/0b69d008-bd0b-47f3-8308-93f33488f4b8_vhw8ta.png" alt="Security chapter visual">
+    </div>
+    <div class="chapter-panel">
+      <p class="chapter-eyebrow">In this chapter, we'll cover:</p>
+      <ul class="chapter-list">
+        <li>Data handling and encryption standards</li>
+        <li>Certifications and compliance frameworks</li>
+        <li>Full audit-trail architecture</li>
+      </ul>
+      <a class="btn chapter-cta" href="#security">
+        Read the Security chapter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+ </div>
+</section>
+
+ </div>
+</div>
+
+<section class="story-section" id="story" aria-label="Problem, solution, impact">
+ <div class="story-pin">
+  <div class="story-head-outer">
+   <div class="story-head-band">
+    <div class="story-head">
+      <p class="eyebrow">How it works<span class="story-eyebrow-step" data-story-eyebrow>Problem</span></p>
+      <h2>From scattered requests to one clear path forward.</h2>
+    </div>
+   </div>
+  </div>
+
+  <div class="story-row">
+  <div class="story-left">
+    <div class="story-nav">
+      <button class="story-anchor is-active" type="button" data-story="problem">
+        <span class="story-anchor-index">01</span>
+        <span class="story-anchor-label">Problem</span>
+      </button>
+      <button class="story-anchor" type="button" data-story="solution">
+        <span class="story-anchor-index">02</span>
+        <span class="story-anchor-label">Solution</span>
+      </button>
+      <button class="story-anchor" type="button" data-story="impact">
+        <span class="story-anchor-index">03</span>
+        <span class="story-anchor-label">Impact</span>
+      </button>
+    </div>
+
+    <div class="story-content">
+      <div class="story-panel is-active" data-story-panel="problem">
+        <h2 class="reveal-lines"><span class="reveal-line">Business waits.</span><br><span class="reveal-line">Compliance drowns.</span></h2>
+        <p>Rules have become too complex for the first line to apply on its own. Many requests flow to compliance – and routine drowns the capacity meant for real risk.</p>
+        <ul class="story-list">
+          <li>Hunt the right policy. Fill the right form. Wait.</li>
+          <li>Half-baked requests trigger weeks of email ping-pong.</li>
+          <li>Expert hours burned on triage, not on real risk.</li>
+        </ul>
+      </div>
+      <div class="story-panel" data-story-panel="solution">
+        <h2 class="reveal-lines"><span class="reveal-line">One Frontdoor.</span><br><span class="reveal-line">Every request routed right.</span></h2>
+        <p>Civora reads each request, applies the right policy, and sends it where it belongs — self-serve, an expert, or straight to a decision.</p>
+        <ul class="story-list">
+          <li>Structured intake replaces the blank email.</li>
+          <li>Policy match happens before a human sees it.</li>
+          <li>Only real risk reaches your compliance team.</li>
+        </ul>
+      </div>
+      <div class="story-panel" data-story-panel="impact">
+        <h2 class="reveal-lines"><span class="reveal-line">Hours saved.</span><br><span class="reveal-line">Risk caught early.</span></h2>
+        <p>Every request that moves through the Frontdoor leaves a trace — turnaround time, risk flags caught, decisions made.</p>
+        <ul class="story-list">
+          <li>Time saved per request, benchmarked against manual review.</li>
+          <li>Risk flags caught before they reach a decision-maker.</li>
+          <li>Case studies from live regulated deployments.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-right">
+    <div class="story-right-inner">
+      <div class="story-image is-active" data-story-image="problem">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790090952/4e17336d-74d9-4ea0-8759-d3aa7c362d3d_wj7h0k.png" alt="Scattered requests with no clear direction">
+      </div>
+      <div class="story-image" data-story-image="solution">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790113949/cf46b02d-e4e5-4df8-b383-afd6655a9e9a_wqt4da.png" alt="Requests converging through a single Frontdoor">
+      </div>
+      <div class="story-image" data-story-image="impact">
+        <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790091319/fbb00235-e213-4c41-8229-537ff96e563e_mpngwc.png" alt="Upward trend of measurable impact">
+      </div>
+    </div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="faq-head">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered.</h2>
+  </div>
+
+  <div class="faq-meta">
+    <div class="faq-meta-col faq-meta-col-tags">
+      <ul class="faq-meta-tags">
+        <li><b>5</b>Common questions</li>
+        <li><b>4</b>Industries supported</li>
+        <li><b>3</b>Compliance safeguards</li>
+      </ul>
+    </div>
+    <div class="faq-meta-col"></div>
+    <div class="faq-meta-col">
+      <p class="faq-meta-updated-label">Last updated</p>
+      <p class="faq-meta-updated-value">2026</p>
+    </div>
+    <div class="faq-meta-col"></div>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-row is-open" data-faq role="button" tabindex="0" aria-expanded="true">
+      <div class="faq-col faq-col-num">
+        <span class="faq-num">01</span>
+      </div>
+      <div class="faq-col faq-col-question">
+        <p class="faq-question">What exactly is the Frontdoor?</p>
+        <div class="faq-col-desc">
+          <div>
+            <p>A single structured intake point for compliance requests. It reads each request, checks it against the right policy, and routes it to self-serve, an expert, or a decision — instead of dropping into a shared inbox.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-info">
+        <div class="faq-col-highlights">
+          <div>
+            <p class="faq-highlights-eyebrow">In short</p>
+            <ul class="faq-highlights-list">
+              <li>Reads every request</li>
+              <li>Matches the right policy</li>
+              <li>Routes automatically</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-icon">
+        <span class="faq-icon" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="faq-row" data-faq role="button" tabindex="0" aria-expanded="false">
+      <div class="faq-col faq-col-num">
+        <span class="faq-num">02</span>
+      </div>
+      <div class="faq-col faq-col-question">
+        <p class="faq-question">Which industries does it support?</p>
+        <div class="faq-col-desc">
+          <div>
+            <p>Banking, insurance, healthcare, and fintech today, each with its own playbook and escalation path. Intake rules are configurable per regulatory framework, so adding an industry means adding a policy — not rebuilding the system.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-info">
+        <div class="faq-col-highlights">
+          <div>
+            <p class="faq-highlights-eyebrow">Covered today</p>
+            <ul class="faq-highlights-list">
+              <li>Banking</li>
+              <li>Insurance</li>
+              <li>Healthcare &amp; fintech</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-icon">
+        <span class="faq-icon" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="faq-row" data-faq role="button" tabindex="0" aria-expanded="false">
+      <div class="faq-col faq-col-num">
+        <span class="faq-num">03</span>
+      </div>
+      <div class="faq-col faq-col-question">
+        <p class="faq-question">Does it replace our compliance team?</p>
+        <div class="faq-col-desc">
+          <div>
+            <p>No. It clears the routine requests that don't need a human — reference lookups, standard approvals, low-risk asks — so your experts spend their time on requests that actually carry risk.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-info">
+        <div class="faq-col-highlights">
+          <div>
+            <p class="faq-highlights-eyebrow">What changes</p>
+            <ul class="faq-highlights-list">
+              <li>Routine requests auto-cleared</li>
+              <li>Experts handle real risk</li>
+              <li>Team, not replaced</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-icon">
+        <span class="faq-icon" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="faq-row" data-faq role="button" tabindex="0" aria-expanded="false">
+      <div class="faq-col faq-col-num">
+        <span class="faq-num">04</span>
+      </div>
+      <div class="faq-col faq-col-question">
+        <p class="faq-question">How is every decision tracked?</p>
+        <div class="faq-col-desc">
+          <div>
+            <p>Every request leaves a full audit trail: what was asked, which policy applied, who or what decided, and when. Nothing moves through the Frontdoor without a record.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-info">
+        <div class="faq-col-highlights">
+          <div>
+            <p class="faq-highlights-eyebrow">Every request logs</p>
+            <ul class="faq-highlights-list">
+              <li>What was asked</li>
+              <li>Which policy applied</li>
+              <li>Who or what decided</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-icon">
+        <span class="faq-icon" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="faq-row" data-faq role="button" tabindex="0" aria-expanded="false">
+      <div class="faq-col faq-col-num">
+        <span class="faq-num">05</span>
+      </div>
+      <div class="faq-col faq-col-question">
+        <p class="faq-question">Can we try this ourselves?</p>
+        <div class="faq-col-desc">
+          <div>
+            <p>This site is a portfolio case study built to show how the Frontdoor would work end-to-end — not a live product you can sign into. Book a call below to walk through it on your own requests.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-info">
+        <div class="faq-col-highlights">
+          <div>
+            <p class="faq-highlights-eyebrow">Status</p>
+            <ul class="faq-highlights-list">
+              <li>Portfolio case study</li>
+              <li>Not a live product</li>
+              <li>Book a call to see it</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="faq-col faq-col-icon">
+        <span class="faq-icon" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing-banner">
+  <div class="closing-banner-media">
+    <img src="https://res.cloudinary.com/dbvoxbebo/image/upload/v1790156290/a2c26f5f-3c90-49cb-927d-0d080b4cf5e1_cnsbhh.png" alt="" aria-hidden="true">
+  </div>
+  <div class="closing-banner-inner">
+    <h2>Move forward with confidence.</h2>
+    <div class="closing-banner-actions">
+      <a class="btn btn-dark" href="#book">Book a call</a>
+      <button type="button" class="btn btn-outline-light" data-copy-email="hello@civora.co">Copy email</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta-book" id="book">
+  <div class="cta-book-top">
+    <p class="eyebrow">Book a call</p>
+    <h2>See Civora on your own requests.</h2>
+    <p class="cta-book-lede">Walk through a real request end-to-end — intake, policy check, decision, audit trail — mapped to how your team actually works.</p>
+    <form onsubmit="event.preventDefault();">
+      <div class="cta-book-form">
+        <input type="email" placeholder="Your email" required aria-label="Your email">
+        <button type="submit" class="btn cta-book-submit">Book a call</button>
+      </div>
+      <label class="cta-book-consent">
+        <input type="checkbox" required aria-label="I agree to the processing of my personal data">
+        <span>I agree to the processing of my personal data in accordance with the Privacy Policy.</span>
+      </label>
+    </form>
+  </div>
+</section>
+
+<div class="cta-footer-group">
+  <div class="cta-book-stats">
+    <div>
+      <p class="cta-book-stats-eyebrow">About this case study</p>
+      <p class="cta-book-stats-heading">Built to demonstrate</p>
+    </div>
+    <div>
+      <p class="cta-book-stat-num">4</p>
+      <p class="cta-book-stat-label">Regulated industries covered</p>
+    </div>
+    <div>
+      <p class="cta-book-stat-num">3</p>
+      <p class="cta-book-stat-label">Steps from request to resolution</p>
+    </div>
+    <div>
+      <p class="cta-book-stat-num">3</p>
+      <p class="cta-book-stat-label">Compliance safeguards built in</p>
+    </div>
+  </div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-hero">
+      <div class="footer-hero-left">
+        <h2 class="footer-heading reveal-lines"><span class="reveal-line">Move forward,</span><br><span class="reveal-line">with <em>confidence</em>.</span></h2>
+        <p class="footer-hero-sub">Book a 20-minute walkthrough of the Frontdoor.</p>
+        <a class="btn btn-dark" href="#book">Book a call</a>
+      </div>
+
+      <div class="footer-hero-nav">
+        <div class="footer-nav-col">
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#industries">Industries</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-item">
+        <p>© 2026 Civora</p>
+        <p>Portfolio case study — not a live product</p>
+      </div>
+      <div class="footer-bottom-item">
+        <p>Contact</p>
+        <a href="mailto:hello@civora.co">hello@civora.co</a>
+      </div>
+      <div class="footer-bottom-item">
+        <p>Follow</p>
+        <a href="#">LinkedIn ↗</a>
+      </div>
+      <div class="footer-bottom-item">
+        <p>Instagram</p>
+        <a href="#">@civora.co ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<div class="chapter-modal" id="chapterModal" role="dialog" aria-modal="true" aria-labelledby="chapterModalTitle" aria-hidden="true">
+  <div class="chapter-modal-backdrop" data-modal-close></div>
+  <div class="chapter-modal-sheet">
+    <button type="button" class="chapter-modal-close" aria-label="Close" data-modal-close>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <p class="chapter-modal-label" id="chapterModalLabel"></p>
+    <h3 class="chapter-modal-title" id="chapterModalTitle"></h3>
+    <p class="chapter-modal-label" id="chapterModalEyebrow"></p>
+    <ul class="chapter-modal-list" id="chapterModalList"></ul>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+  // Lenis smooth scroll — wraps native window scrolling with eased momentum.
+  // Exposes window.__lenis so other scroll-triggered scripts on this page
+  // (story scrub, chapter stack) can route their own scroll-to calls through
+  // it instead of fighting it with a second, competing native smooth-scroll.
+  (function () {
+    try {
+      if (typeof Lenis === 'undefined') return;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      var lenis = new Lenis({
+        duration: 1.1,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true,
+      });
+      window.__lenis = lenis;
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    } catch (e) {
+      // Fail silently — page still scrolls natively without it.
+    }
+  })();
+
+  // Mobile nav toggle — small progressive enhancement, page works without it.
+  (function () {
+    try {
+      var toggle = document.querySelector('.nav-toggle');
+      var links = document.querySelector('.nav-links');
+      if (!toggle || !links) return;
+
+      toggle.addEventListener('click', function () {
+        var isOpen = links.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    } catch (e) {
+      // Fail silently — nav still works as plain links.
+    }
+  })();
+
+  // FAQ accordion — one row open at a time.
+  (function () {
+    try {
+      var rows = document.querySelectorAll('.faq-row');
+      if (!rows.length) return;
+
+      function openRow(row) {
+        var willOpen = !row.classList.contains('is-open');
+
+        rows.forEach(function (r) {
+          r.classList.remove('is-open');
+          r.setAttribute('aria-expanded', 'false');
+        });
+
+        if (willOpen) {
+          row.classList.add('is-open');
+          row.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          openRow(row);
+        });
+
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+            e.preventDefault();
+            openRow(row);
+          }
+        });
+      });
+    } catch (e) {
+      // Fail silently — content is already visible without JS.
+    }
+  })();
+
+  // Closing banner — copy email to clipboard with a small label swap.
+  (function () {
+    try {
+      var btn = document.querySelector('[data-copy-email]');
+      if (!btn) return;
+      var email = btn.getAttribute('data-copy-email');
+      var defaultLabel = btn.textContent;
+
+      btn.addEventListener('click', function () {
+        function showCopied() {
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = defaultLabel; }, 1800);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(showCopied, showCopied);
+        } else {
+          showCopied();
+        }
+      });
+    } catch (e) {
+      // Fail silently — button still visible, just without the copy behavior.
+    }
+  })();
+
+  // Story section — Problem / Solution / Impact. The section is a tall
+  // scroll track with a pinned (sticky) panel inside it. As the person
+  // scrolls through that track, the active step advances automatically —
+  // the copy slides up in, the illustration cross-fades, and the anchor
+  // nav highlights the current step. Clicking an anchor scrolls straight
+  // to that step's position in the track.
+  (function () {
+    try {
+      var section = document.getElementById('story');
+      if (!section) return;
+      var pin = section.querySelector('.story-pin');
+      var steps = ['problem', 'solution', 'impact'];
+      var anchors = section.querySelectorAll('.story-anchor');
+      var panels = section.querySelectorAll('.story-panel');
+      var images = section.querySelectorAll('.story-image');
+      var eyebrowStep = section.querySelector('[data-story-eyebrow]');
+      var ticking = false;
+      var revealDistances = {};
+      var mobileCurrent = -1; // only used for the non-pinned click-driven fallback
+      var isPinned = function () {
+        return pin && window.getComputedStyle(pin).position === 'sticky';
+      };
+      function setEyebrowStep(target) {
+        if (!eyebrowStep || !target) return;
+        eyebrowStep.textContent = target.charAt(0).toUpperCase() + target.slice(1);
+      }
+      function findPanel(target) {
+        var found = null;
+        panels.forEach(function (panel) {
+          if (panel.getAttribute('data-story-panel') === target) found = panel;
+        });
+        return found;
+      }
+
+      // Distance from a panel's natural resting position down to the bottom
+      // edge of the pin — this is how far it travels when sliding in/out.
+      // Cached per step name since the geometry doesn't change between
+      // forward and backward passes through the same pair of steps.
+      function getDistance(target) {
+        if (revealDistances[target] !== undefined) return revealDistances[target];
+        var panel = findPanel(target);
+        if (!panel) return 220;
+        var prevTransform = panel.style.transform;
+        panel.style.transform = 'none';
+        var panelRect = panel.getBoundingClientRect();
+        var pinRect = pin.getBoundingClientRect();
+        var distance = Math.max(pinRect.bottom - panelRect.top, 0);
+        panel.style.transform = prevTransform;
+        revealDistances[target] = distance;
+        return distance;
+      }
+
+      // Renders the story purely as a function of scroll position — no
+      // leftover state from previous frames, no "this just finished, let it
+      // go" bookkeeping. That statelessness is what makes scrolling backward
+      // retrace the exact same motion in reverse: whatever idxFloat was on
+      // the way down produces the identical visual on the way back up.
+      var revealWindow = 0.7;
+      function render(idxFloat) {
+        var maxIdx = steps.length - 1;
+        if (idxFloat < 0) idxFloat = 0;
+        if (idxFloat > steps.length) idxFloat = steps.length;
+
+        var idx = Math.floor(idxFloat);
+        if (idx > maxIdx) idx = maxIdx;
+        if (idx < 0) idx = 0;
+
+        var target = steps[idx];
+        var prevTarget = idx > 0 ? steps[idx - 1] : null;
+        lastTarget = target;
+        setEyebrowStep(target);
+
+        var frac = idxFloat - idx;
+        if (frac < 0) frac = 0;
+        if (frac > 1) frac = 1;
+        if (!prevTarget) frac = 0; // nothing transitions into the very first step
+
+        anchors.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('data-story') === target);
+        });
+        images.forEach(function (img) {
+          img.classList.toggle('is-active', img.getAttribute('data-story-image') === target);
+        });
+
+        panels.forEach(function (panel) {
+          var panelTarget = panel.getAttribute('data-story-panel');
+          var involved = panelTarget === target || (frac > 0 && panelTarget === prevTarget);
+          panel.classList.toggle('is-active', involved);
+          if (involved) {
+            panel.style.animation = 'none';
+          } else if (panel.style.transform) {
+            panel.style.transform = '';
+          }
+        });
+
+        var targetPanel = findPanel(target);
+        if (!prevTarget || frac <= 0) {
+          if (targetPanel) targetPanel.style.transform = 'translateY(0px)';
+          return;
+        }
+
+        var distance = getDistance(target);
+        var t = frac / revealWindow;
+        if (t < 0) t = 0;
+        if (t > 1) t = 1;
+        // smoothstep ease-in-out — gentle at both ends, no sudden burst of
+        // motion, and just as gentle whichever direction it's played
+        var eased = t * t * (3 - 2 * t);
+
+        if (targetPanel) {
+          targetPanel.style.transform = 'translateY(' + (1 - eased) * distance + 'px)';
+        }
+        var prevPanel = findPanel(prevTarget);
+        if (prevPanel) {
+          prevPanel.style.transform = 'translateY(' + (-eased * distance) + 'px)';
+        }
+      }
+
+      // Whichever step render() last drew, so that if the layout drops out of
+      // pinned mode mid-scroll (e.g. the window is resized narrower past the
+      // mobile breakpoint) the mobile fallback can pick up on the right step
+      // instead of defaulting back to the first one.
+      var lastTarget = steps[0];
+      var wasPinned = null;
+
+      function clearPinnedState() {
+        // Mobile/static layout must never carry a leftover translateY from
+        // the pinned scroll-scrub, or the panel visually detaches from the
+        // nav with a blank gap where it used to sit. Collapse everything
+        // down to exactly one active panel/anchor/image, transform-free.
+        anchors.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('data-story') === lastTarget);
+        });
+        images.forEach(function (img) {
+          img.classList.toggle('is-active', img.getAttribute('data-story-image') === lastTarget);
+        });
+        panels.forEach(function (panel) {
+          var match = panel.getAttribute('data-story-panel') === lastTarget;
+          panel.classList.toggle('is-active', match);
+          panel.style.transform = '';
+          panel.style.animation = '';
+        });
+        setEyebrowStep(lastTarget);
+        mobileCurrent = steps.indexOf(lastTarget);
+      }
+
+      function update() {
+        ticking = false;
+
+        if (!isPinned()) {
+          // Narrow viewports disable the scroll-pin — steps only change on
+          // click. Only sweep away leftover pinned-mode transforms right at
+          // the moment we drop out of pinned mode — otherwise this would
+          // keep stomping on whatever step the user picked via the mobile
+          // click fallback.
+          if (wasPinned !== false) clearPinnedState();
+          wasPinned = false;
+          return;
+        }
+        wasPinned = true;
+
+        var rect = section.getBoundingClientRect();
+        var total = rect.height - window.innerHeight;
+        if (total <= 0) { render(0); return; }
+
+        var progress = -rect.top / total;
+        if (progress < 0) progress = 0;
+        if (progress > 1) progress = 1;
+
+        render(progress * steps.length);
+      }
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+
+      function onResize() {
+        // Layout may have changed (e.g. text reflow), so the cached
+        // travel distances could be stale — drop them and re-measure lazily.
+        revealDistances = {};
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize);
+      update();
+
+      // Non-pinned (mobile) fallback: no scroll segment to scrub through, so
+      // steps just switch on click with a fixed-timing entrance.
+      function setActiveMobile(idx) {
+        if (idx === mobileCurrent) return;
+        mobileCurrent = idx;
+        var target = steps[idx];
+        lastTarget = target;
+        setEyebrowStep(target);
+        anchors.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('data-story') === target);
+        });
+        images.forEach(function (img) {
+          img.classList.toggle('is-active', img.getAttribute('data-story-image') === target);
+        });
+        panels.forEach(function (panel) {
+          var match = panel.getAttribute('data-story-panel') === target;
+          panel.classList.toggle('is-active', match);
+          panel.style.transform = '';
+          if (match) {
+            panel.style.animation = 'none';
+            void panel.offsetWidth;
+            panel.style.animation = '';
+          }
+        });
+      }
+
+      anchors.forEach(function (anchor, idx) {
+        anchor.addEventListener('click', function () {
+          if (!isPinned()) {
+            setActiveMobile(idx);
+            return;
+          }
+          var rect = section.getBoundingClientRect();
+          var total = rect.height - window.innerHeight;
+          if (total <= 0) return;
+          var stepScroll = total / steps.length;
+          var sectionTop = window.pageYOffset + rect.top;
+          var targetTop = sectionTop + idx * stepScroll + 1;
+          if (window.__lenis) { window.__lenis.scrollTo(targetTop); }
+          else { window.scrollTo({ top: targetTop, behavior: 'smooth' }); }
+        });
+      });
+    } catch (e) {
+      // Fail silently — first step stays visible.
+    }
+  })();
+
+  // Overview visual — when it scrolls into view, the image breaks out to
+  // full-bleed and the stat blocks slide in from the right. Stays revealed
+  // if you keep scrolling down past it, but retracts if you scroll back up
+  // above it again.
+  (function () {
+    try {
+      var visual = document.getElementById('overviewVisual');
+      if (!visual || !('IntersectionObserver' in window)) return;
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            visual.classList.add('is-full');
+          } else if (entry.boundingClientRect.top > 0) {
+            // Exited through the bottom of the viewport — scrolled back
+            // up above the section — so reset it.
+            visual.classList.remove('is-full');
+          }
+          // Exited through the top (scrolled further down past it) stays revealed.
+        });
+      }, { threshold: 0.45 });
+
+      io.observe(visual);
+    } catch (e) {
+      // Fail silently — image and stats stay in their end state.
+    }
+  })();
+
+  // Title + supporting-content reveal — every h1/h2 opens like a curtain
+  // (clip-path sweep), and every .reveal-fade element (lede paragraphs,
+  // CTA rows, etc.) fades/slides up, once each enters the viewport.
+  // html.js-reveal (set synchronously in <head>) is what makes the CSS
+  // hide them in the first place, so on any failure here we reveal
+  // everything immediately rather than leaving content invisible.
+  //
+  // Deliberately NOT using IntersectionObserver: Chromium computes a
+  // clip-path'd element's intersection ratio as 0 even when it's fully
+  // in the viewport, so an IO watching these same elements would never
+  // fire — a permanent deadlock. Plain getBoundingClientRect checks on
+  // scroll aren't affected by clip-path (it's paint-only, not layout),
+  // so that's what's used instead.
+  (function () {
+    var titles = Array.prototype.slice.call(document.querySelectorAll('h1, h2, .reveal-fade'));
+    if (!titles.length) return;
+
+    function revealAll() {
+      titles.forEach(function (el) { el.classList.add('is-revealed'); });
+    }
+
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealAll();
+        return;
+      }
+
+      var pending = titles.slice();
+      var ticking = false;
+
+      function checkVisible() {
+        ticking = false;
+        var vh = window.innerHeight;
+        pending = pending.filter(function (el) {
+          var rect = el.getBoundingClientRect();
+          var visible = rect.top < vh * 0.88 && rect.bottom > 0;
+          if (visible) { el.classList.add('is-revealed'); }
+          return !visible;
+        });
+        if (!pending.length) {
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(checkVisible);
+        }
+      }
+
+      checkVisible();
+      if (pending.length) {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+      }
+    } catch (e) {
+      // Fail safe — never leave titles invisible.
+      revealAll();
+    }
+  })();
+
+  // Chapter stack — chapters pin in a shared viewport; as you scroll,
+  // the active (topmost) chapter drives away upward, revealing the
+  // next chapter that's already sitting in place underneath it.
+  (function () {
+    try {
+      var stack = document.getElementById('chaptersStack');
+      if (!stack) return;
+      var viewport = stack.querySelector('.chapters-viewport');
+      var chapters = Array.prototype.slice.call(stack.querySelectorAll('.chapter'));
+      var n = chapters.length;
+      if (!viewport || n < 2) return;
+
+      var ticking = false;
+
+      function update() {
+        ticking = false;
+
+        var vh = window.innerHeight;
+        var stackTop = stack.getBoundingClientRect().top + window.pageYOffset;
+        var raw = (window.pageYOffset - stackTop) / vh;
+        if (raw < 0) raw = 0;
+        if (raw > n - 1) raw = n - 1;
+
+        chapters.forEach(function (chapter, i) {
+          if (i === n - 1) {
+            chapter.style.transform = 'translateY(0)';
+            return;
+          }
+          var local = raw - i;
+          if (local < 0) local = 0;
+          if (local > 1) local = 1;
+          // Pixel-based (not %) so the exit distance always matches this
+          // chapter's real rendered height — avoids a hairline seam at
+          // the bottom edge from percentage/subpixel rounding.
+          chapter.style.transform = 'translateY(' + (-local * vh) + 'px)';
+        });
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+
+      // Nav links to a chapter should land on that chapter's own pinned
+      // segment — every chapter shares the same absolute position, so
+      // the browser's native anchor jump can't otherwise tell them apart.
+      var chapterIds = chapters.map(function (c) { return c.id; });
+      Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (link) {
+        var id = link.getAttribute('href').slice(1);
+        var idx = chapterIds.indexOf(id);
+        if (idx === -1) return;
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var stackTop = stack.getBoundingClientRect().top + window.pageYOffset;
+          var targetTop2 = stackTop + idx * window.innerHeight;
+          if (window.__lenis) { window.__lenis.scrollTo(targetTop2); }
+          else { window.scrollTo({ top: targetTop2, behavior: 'smooth' }); }
+        });
+      });
+    } catch (e) {
+      // Fail silently — chapters fall back to their static stacked layout.
+    }
+  })();
+
+  // Every other in-page link (nav, footer, CTAs) — smooth scroll to the
+  // section instead of jumping. Chapter links are handled above; bare "#"
+  // links (placeholders) are swallowed so they don't snap to the top.
+  (function () {
+    try {
+      var chapterIds = ['impact', 'industries', 'about', 'security'];
+      Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (link) {
+        var href = link.getAttribute('href');
+        if (href === '#') {
+          link.addEventListener('click', function (e) { e.preventDefault(); });
+          return;
+        }
+        var id = href.slice(1);
+        if (chapterIds.indexOf(id) !== -1) return;
+        var target = document.getElementById(id);
+        if (!target) return;
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          var top = target.getBoundingClientRect().top + window.pageYOffset;
+          if (id === 'top') top = 0;
+          if (window.__lenis) { window.__lenis.scrollTo(top); }
+          else { window.scrollTo({ top: top, behavior: 'smooth' }); }
+        });
+      });
+    } catch (e) {
+      // Fail silently — native anchor jumps still work.
+    }
+  })();
+  // Chapter details modal (mobile) — "View details" shows the chapter's
+  // "In this chapter" list in a bottom sheet.
+  (function () {
+    try {
+      var modal = document.getElementById('chapterModal');
+      if (!modal) return;
+      var lastFocus = null;
+
+      function open(id) {
+        var chapter = document.getElementById(id);
+        if (!chapter) return;
+        var label = chapter.querySelector('.chapter-num-label');
+        var h2 = chapter.querySelector('.chapter-intro h2');
+        var eyebrow = chapter.querySelector('.chapter-eyebrow');
+        var list = chapter.querySelector('.chapter-list');
+        document.getElementById('chapterModalLabel').textContent = label ? label.textContent : '';
+        document.getElementById('chapterModalTitle').textContent = h2 ? h2.textContent : '';
+        document.getElementById('chapterModalEyebrow').textContent = eyebrow ? eyebrow.textContent : '';
+        document.getElementById('chapterModalList').innerHTML = list ? list.innerHTML : '';
+        lastFocus = document.activeElement;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+        if (window.__lenis) window.__lenis.stop();
+        modal.querySelector('.chapter-modal-close').focus();
+      }
+
+      function close() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.documentElement.style.overflow = '';
+        if (window.__lenis) window.__lenis.start();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-chapter-modal]'), function (btn) {
+        btn.addEventListener('click', function () { open(btn.getAttribute('data-chapter-modal')); });
+      });
+      Array.prototype.forEach.call(modal.querySelectorAll('[data-modal-close]'), function (el) {
+        el.addEventListener('click', close);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+      });
+    } catch (e) {
+      // Fail silently — page works without the modal.
+    }
+  })();
+</script>
+
+</body>
+</html>
